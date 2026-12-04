@@ -56,6 +56,13 @@ ESSAY_KEYS = {
     "Sport and recreation": "sport",
 }
 
+# Changes whenever a static file changes, so browsers fetch the new CSS and JS after a deploy.
+import hashlib
+ASSET_V = hashlib.sha1(b"".join(f.read_bytes() for f in sorted((SITE_SRC / "static").iterdir()) if f.is_file())).hexdigest()[:8]
+DATA_V = hashlib.sha1(b"".join((ROOT / f).read_bytes() for f in
+                               ("buildings.json", "artworks.json", "footprints-osm.geojson", "building-pages.json"))
+                      + ASSET_V.encode()).hexdigest()[:8]
+
 MD_EXT = ["tables", "footnotes", "sane_lists", "attr_list"]
 
 
@@ -139,6 +146,11 @@ def page(title: str, body: str, depth: int, *, desc: str = "", extra_head: str =
         f'<header class="site-head"><a class="brand" href="{up}index.html">{esc(SITE_NAME)}</a>'
         f'<nav><a href="{up}map/index.html">Map</a><a href="{up}buildings/index.html">Buildings</a>'
         f'<a href="{up}artworks/index.html">Artworks</a><a href="{up}about/index.html">About</a></nav></header>'
+        # Phones: a thumb-height tab bar instead of the top links.
+        f'<nav class="tabbar" aria-label="Main"><a href="{up}map/index.html#locate"><span class="ic" aria-hidden="true">&#9673;</span>Near me</a>'
+        f'<a href="{up}map/index.html"><span class="ic" aria-hidden="true">&#9638;</span>Map</a>'
+        f'<a href="{up}buildings/index.html"><span class="ic" aria-hidden="true">&#9635;</span>Buildings</a>'
+        f'<a href="{up}artworks/index.html"><span class="ic" aria-hidden="true">&#9679;</span>Artworks</a></nav>'
     )
     foot = (
         '<footer class="site-foot"><div class="foot-big" aria-hidden="true">Bentley</div>'
@@ -147,16 +159,17 @@ def page(title: str, body: str, depth: int, *, desc: str = "", extra_head: str =
         'Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). '
         f'Photographs are credited where they appear. <a href="{up}about/index.html">Sources and credits</a>.</p></footer>'
     )
-    js = "".join(f'<script src="{up}assets/{s}"></script>' for s in (scripts or []))
-    cfg = json.dumps({"root": up, "uploadEndpoint": CONFIG.get("upload_endpoint")})
+    js = "".join(f'<script src="{up}assets/{s}?v={ASSET_V}"></script>' for s in (scripts or []))
+    cfg = json.dumps({"root": up, "uploadEndpoint": CONFIG.get("upload_endpoint"), "v": DATA_V})
     return f"""<!DOCTYPE html>
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f3ee">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="stylesheet" href="{up}assets/style.css">
+<link rel="stylesheet" href="{up}assets/style.css?v={ASSET_V}">
 {extra_head}
 <script>window.SITE = {cfg};</script>
 </head>
@@ -389,6 +402,11 @@ def build_buildings(buildings, artworks_by_bldg, locs, art_slugs):
     return pages
 
 
+def jump_nav(items) -> str:
+    links = "".join(f'<a href="{h}">{esc(t)}</a>' for t, h in items)
+    return f'<nav class="jump" aria-label="On this page">{links}</nav>'
+
+
 def first_sentence(text: str, limit: int = 220) -> str:
     t = re.sub(r"\s+", " ", re.sub(r"\[[^\]]*\]\([^)]*\)|\[(\d+|bg)(, ?(\d+|bg))*\]", "", text)).strip()
     m = re.match(r"(.+?[a-z0-9)\]][.!?])(\s+[A-Z\"'(]|$)", t)
@@ -423,6 +441,11 @@ def write_building(p, arts, art_slugs, all_pages):
 </section>""")
 
     parts.append(f'<div class="lead">{md(cite(p["lead"], k))}</div>')
+    jumps = [("On site", "#on-site")] if "### On site" in p["sec"].get("The building", "") else []
+    if p["lat"] is not None or arts:
+        jumps.append(("Map", "#where"))
+    jumps.append(("Add a photo", "#add-photo"))
+    parts.append(jump_nav(jumps))
 
     rows = "".join(f"<div><dt>{esc(a)}</dt><dd>{md_inline(v)}</dd></div>" for a, v in p["glance"] if a != "Building number")
     parts.append(f'<section class="glance"><h2 class="label">At a glance</h2><dl>{rows}</dl></section>')
@@ -433,7 +456,7 @@ def write_building(p, arts, art_slugs, all_pages):
         img = ""
         if fig:
             img = figure(fig["url"], cap(fig), cls="inline" + (" flip" if flip else ""), alt=fig["alt"], width=1280)
-        return (f'<section class="prose-sec"><h2 class="bleed-h">{label}</h2>'
+        return (f'<section class="prose-sec" id="{slugify(label)}"><h2 class="bleed-h">{label}</h2>'
                 f'<div class="cols">{img}<div class="prose">{md(cite(md_text, k))}</div></div></section>')
 
     parts.append(body_section("Architect", p["sec"].get("The architect", ""), figs.pop(0) if figs else None))
@@ -476,7 +499,7 @@ def write_building(p, arts, art_slugs, all_pages):
         mapdiv = ""
         if p["lat"] is not None:
             mapdiv = (f'<div class="minimap" data-num="{esc(p["num"])}" data-lat="{p["lat"]:.6f}" data-lon="{p["lon"]:.6f}"></div>')
-        parts.append(f'<section class="where"><h2 class="bleed-h">Where</h2><div class="where-inner">{mapdiv}{near}</div></section>')
+        parts.append(f'<section class="where" id="where"><h2 class="bleed-h">Where</h2><div class="where-inner">{mapdiv}{near}</div></section>')
 
     parts.append(upload_block("building", p["num"], p["name"], p["lat"], p["lon"], p["radius"]))
     parts.append(f'<section class="sources-sec"><h2 class="bleed-h">Sources</h2>{p["src_html"]}'
@@ -600,6 +623,8 @@ def write_artwork(p, bpages):
     heads = {"The work": "Work", "The artist": "Artist", "The garden": "Garden", "Designers and custodians": "Makers"}
     chunks = re.split(r"<h2>(.*?)</h2>", rest_html)
     parts.append(f'<div class="lead art-lead">{pre_html}</div>')
+    parts.append(jump_nav(([("Listen", "#listen")] if a.get("audio_url") else []) +
+                          ([("Map", "#where")] if a.get("lat") is not None else []) + [("Add a photo", "#add-photo")]))
 
     facts = [("Artist", a.get("artist")), ("Year", a.get("year")), ("Medium", a.get("medium")),
              ("Location", a.get("location")), ("Programme", a.get("program"))]
@@ -624,12 +649,12 @@ def write_artwork(p, bpages):
         parts.append(f'<section class="gallery"><h2 class="bleed-h">Photographs</h2><div class="grid">{g}</div></section>')
 
     if a.get("audio_url"):
-        parts.append(f'<section class="listen"><h2 class="bleed-h">Listen</h2><p class="prose">Curtin\'s own audio description of this stop: '
+        parts.append(f'<section class="listen" id="listen"><h2 class="bleed-h">Listen</h2><p class="prose">Curtin\'s own audio description of this stop: '
                      f'<a href="{esc(a["audio_url"])}">play on SoundCloud</a>.</p></section>')
 
     lat, lon = a.get("lat"), a.get("lon")
     if lat is not None:
-        parts.append(f'<section class="where"><h2 class="bleed-h">Where</h2><div class="where-inner">'
+        parts.append(f'<section class="where" id="where"><h2 class="bleed-h">Where</h2><div class="where-inner">'
                      f'<div class="minimap" data-art="{esc(p["id"])}" data-lat="{lat}" data-lon="{lon}"></div>'
                      f'<p class="prose">Location approximate, read from Curtin\'s 2026 tour map.</p></div></section>')
 
@@ -679,7 +704,7 @@ def write_home(bpages, apages, map_counts):
 </section>
 <section class="home-map">
   <div id="campus-map" class="campus-map" data-src="assets/map-data.json"></div>
-  <p class="map-key"><span class="k k-b"></span>Building with a tour page <span class="k k-o"></span>Other building <span class="k k-a"></span>Artwork or garden <a href="map/index.html">Full screen map</a></p>
+  <p class="map-key"><span><span class="k k-b"></span>Building with a tour page</span> <span><span class="k k-o"></span>Other building</span> <span><span class="k k-a"></span>Artwork or garden</span> <a href="map/index.html">Full screen map</a></p>
 </section>
 <section class="selected">
   <h2 class="bleed-h">Selected buildings</h2>
