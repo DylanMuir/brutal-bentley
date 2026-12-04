@@ -14,7 +14,7 @@ The Centre for Aboriginal Studies, opened in 1994, is built on a circular plan t
 | Date | Opened 4 August 1994 |
 | Architect | Not confirmed |
 | Current use | Teaching and Indigenous student support |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

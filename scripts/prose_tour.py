@@ -137,7 +137,7 @@ T["110"] = ("**Finding it.** The operations and maintenance compound occupies th
             "**Access.** It is a working depot, so it is best seen from outside {bg}. " + NO_PHOTO)
 
 T["111"] = ("**Finding it.** The precinct lies on the north-western side of the campus, between Edinburgh Oval to the south-west and Beazley Avenue to the east, with the beach volleyball courts on its north-east side {osm}. "
-            "Its combined footprint, stadium and dome together, is the largest of any single building number on the main campus, about 6,300 m2 and some 166 metres long {osm}.\n\n"
+            "Its combined footprint, stadium and dome together, is the largest of any single building number on the Bentley campus, about 6,300 m2 and some 166 metres long {osm}.\n\n"
             "**The dome.** Start at the dome, approached across the lawn from the north. "
             "It is a shallow dome of faceted silver aluminium panels, its surface broken into a pattern of triangles and hexagons, resting on a low drum of red brick {photos}. "
             "Grass banks have been mounded up against the base, so the dome seems to rise out of the ground, and arched openings in the brick lead in at ground level {photos}. "
@@ -236,7 +236,7 @@ T["153"] = ("**Finding it.** Building 153 sits in the tight space between the Bu
             "The Sculpture Garden, with David Jones's Mardarburdar Alignment II, is about 40 metres to the west {artworks-json}{osm}.\n\n"
             "**Gaps.** No source gives the date or designer of the present enclosure.")
 
-T["154"] = ("**Finding it.** Building 154 stands near the north-eastern corner of the main campus, between Koorliny Way and Hayman Road, about 30 metres north-east of Building 408 {osm}. "
+T["154"] = ("**Finding it.** Building 154 stands near the north-eastern corner of the Bentley campus, between Koorliny Way and Hayman Road, about 30 metres north-east of Building 408 {osm}. "
             "Its footprint is about 40 by 34 metres {osm}.\n\n" + NO_PHOTO)
 
 T["155"] = ("**Finding it.** Building 155 is a long, narrow building, about 45 by 12 metres, on the south side of Kyle Avenue, between Building 127 and Townsing Drive {osm}.\n\n" + NO_PHOTO)
@@ -654,7 +654,7 @@ T["510"] = ("**Finding it.** The Mushallah is at the southern end of Sir Charles
 
 # ---------------------------------------------------------------- 600s (Technology Park)
 
-TP = ("Technology Park lies north of the main campus, laid out along Brodie-Hall Drive {inherit-02021}{archives-brodiehall}. ")
+TP = ("Technology Park lies north of the Bentley campus, laid out along Brodie-Hall Drive {inherit-02021}{archives-brodiehall}. ")
 
 T["601"] = ("**Finding it.** " + TP + "Building 601 is a block of about 1,200 m2 at the southern end of the Curtin group, about 14 metres from Building 620 {osm}.\n\n" + NO_PHOTO)
 

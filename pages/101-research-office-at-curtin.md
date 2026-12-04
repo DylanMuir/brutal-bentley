@@ -14,7 +14,7 @@ Building 101 is one of the central administrative buildings of the original WAIT
 | Date | Not confirmed |
 | Architect | Original not confirmed; interior by Geyer Design (Curtin Connect) |
 | Current use | Administration / student engagement |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

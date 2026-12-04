@@ -14,7 +14,7 @@ The New Technologies building of 1993 is the most striking work of patterned bri
 | Date | 1993 (per manufacturer); laboratories upgraded 2022 |
 | Architect | Philip Cox Etherington Coulter and Jones (per manufacturer) |
 | Current use | Computer labs |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

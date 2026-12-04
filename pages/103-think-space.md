@@ -14,7 +14,7 @@ Building 103, now the Think Space, is a low pavilion facing Atkinson Forum that 
 | Date | 1977 (Archives: 'likely' B103, facing Atkinson Forum) |
 | Architect | Not confirmed |
 | Current use | Student space (Get Started Hub); Armaguard ATM |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

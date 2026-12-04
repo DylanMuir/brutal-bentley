@@ -14,7 +14,7 @@ The Engineering Pavilion, completed in 2010, was Curtin's first 5 Star Green Sta
 | Date | Completed 2010; opened March 2011 |
 | Architect | TRCB |
 | Current use | Engineering teaching |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

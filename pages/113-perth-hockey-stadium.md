@@ -14,7 +14,7 @@ The Perth Hockey Stadium, opened in 1979, was the first stadium of its type in t
 | Date | Opened 8 April 1979 |
 | Architect | Hobbs, Winning, Leighton and Partners |
 | Current use | Hockey stadium and administration building |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | inHerit place 27333 (child of 14873). Heritage Council: Register of Heritage Places 'Does not warrant assessment' (13 Dec 2024). |
 
 ## The architect

@@ -14,7 +14,7 @@ The Business and Administration building, opened in 1975, was the tallest and la
 | Date | Opened 1975 |
 | Architect | Probably Cameron, Chisholm and Nicol (unconfirmed) |
 | Current use | Business |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

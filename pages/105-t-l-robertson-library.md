@@ -14,7 +14,7 @@ The T.L. Robertson Library, opened in 1971-1972, is the largest and most celebra
 | Date | Opened 1971-1972; extended 1989-91; refurbished 2020-23 |
 | Architect | Vin Davies (PWD); stage two Brand, Deykin and Hay; refurbishment Hames Sharley with Schmidt Hammer Lassen |
 | Current use | Main library |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. Named in inHerit description as an original Brutalist building. |
 
 ## The architect

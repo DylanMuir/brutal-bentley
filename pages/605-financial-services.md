@@ -22,7 +22,7 @@ The building houses the University's Financial Services [2]. No openly licensed 
 
 ### On site: what to look for
 
-**Finding it.** Technology Park lies north of the main campus, laid out along Brodie-Hall Drive [1, 3]. Financial Services is about 12 metres north of Building 604 [4].
+**Finding it.** Technology Park lies north of the Bentley campus, laid out along Brodie-Hall Drive [1, 3]. Financial Services is about 12 metres north of Building 604 [4].
 
 No openly licensed photograph of this building was found, so nothing is said here about its appearance. A site visit, or the Curtin Archives' photograph and plans collections, would be needed to describe its form and materials [2].
 

@@ -14,7 +14,7 @@ The John Curtin Centre, opened in 1997-1998, gave the University a ceremonial we
 | Date | Built 1994-98; opened 1997-1998 |
 | Architect | Brand, Deykin and Hay |
 | Current use | Bankwest Lecture Theatre; John Curtin Gallery; John Curtin Prime Ministerial Library (JCPML) |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

@@ -14,7 +14,7 @@ Building 213 contains the Tim Winton Lecture Theatre, named in 2009 after the Cu
 | Date | Theatre named and opened November 2009 |
 | Architect | Not confirmed |
 | Current use | Lecture theatre |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

@@ -14,7 +14,7 @@ The Curtin Medical School, completed in 2016, is a sculptural five-storey buildi
 | Date | Completed 2016; opened 2017 |
 | Architect | GHD Design |
 | Current use | Medical school |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

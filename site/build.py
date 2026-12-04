@@ -732,7 +732,7 @@ def write_lists(bpages, apages, buildings):
     groups: dict[str, list] = {}
     for p in bpages:
         groups.setdefault(p["zone"] or "Other", []).append(p)
-    order = sorted(groups, key=lambda z: (z != "Main campus", z))
+    order = sorted(groups, key=lambda z: (z != "Bentley campus", z))
     rows = []
     for z in order:
         rows.append(f'<h2 class="zone">{esc(z)}</h2><ol class="index-list">')
@@ -818,7 +818,7 @@ def main():
     bmap = {p["num"]: p for p in bpages}
     apages = build_artworks(art_data, bmap)
 
-    main = [(p["lat"], p["lon"]) for p in bpages if p["lat"] is not None and p["zone"] == "Main campus"]
+    main = [(p["lat"], p["lon"]) for p in bpages if p["lat"] is not None and p["zone"] == "Bentley campus"]
     map_data = {
         "bounds": [[min(a for a, _ in main), min(o for _, o in main)], [max(a for a, _ in main), max(o for _, o in main)]],
         "buildings": {p["num"]: {"name": p["name"], "href": f"buildings/{p['slug']}/index.html",

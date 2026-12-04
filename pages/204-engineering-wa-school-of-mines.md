@@ -14,7 +14,7 @@ Building 204, opened in 1974, houses engineering and the Western Australian Scho
 | Date | Opened November 1974 |
 | Architect | Not confirmed |
 | Current use | Engineering; Shilbury Lecture Theatres; Guild Cafe Basement |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

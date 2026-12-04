@@ -14,7 +14,7 @@ Building 004 is the home of Curtin FM, the community radio station that began on
 | Date | Opened 26 October 1997 |
 | Architect | Not confirmed |
 | Current use | Community radio |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

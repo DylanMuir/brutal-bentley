@@ -14,7 +14,7 @@ The Resources and Chemistry Precinct, opened in 2009, is a $116 million complex 
 | Date | Opened 13 November 2009 |
 | Architect | Not stated in sources found |
 | Current use | Chemistry teaching and research; ChemCentre |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

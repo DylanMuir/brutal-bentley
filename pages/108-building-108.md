@@ -14,7 +14,7 @@ Building 108, opened in 2011, was purpose-built for occupational therapy and soc
 | Date | Opened 22 February 2011 |
 | Architect | The Buchan Group |
 | Current use | Freda Jacob Lecture Theatre |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

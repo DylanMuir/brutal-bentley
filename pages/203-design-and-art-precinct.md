@@ -10,7 +10,7 @@ Building 203 forms part of the Design and Art Precinct at the southern end of Si
 | Date | 1970s; Relife 2019-21 |
 | Architect | Original not confirmed; Relife by Gresley Abas |
 | Current use | Studios, workshops, computer labs (animation, design, fashion, fine art) |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

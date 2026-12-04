@@ -14,7 +14,7 @@ Building 111 combines two of the campus's most unusual structures: a 1970s alumi
 | Date | Dome 1977; Stadium 2009; Dome precinct reopened 2026 |
 | Architect | Dome: Harler Dunne Group Architects; Stadium: not confirmed |
 | Current use | Sport and recreation; graduation/exam hall (seats 2,500) |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect
@@ -29,7 +29,7 @@ Curtin Stadium, the $27 million sport and recreation complex beside the dome, wa
 
 ### On site: what to look for
 
-**Finding it.** The precinct lies on the north-western side of the campus, between Edinburgh Oval to the south-west and Beazley Avenue to the east, with the beach volleyball courts on its north-east side [8]. Its combined footprint, stadium and dome together, is the largest of any single building number on the main campus, about 6,300 m2 and some 166 metres long [8].
+**Finding it.** The precinct lies on the north-western side of the campus, between Edinburgh Oval to the south-west and Beazley Avenue to the east, with the beach volleyball courts on its north-east side [8]. Its combined footprint, stadium and dome together, is the largest of any single building number on the Bentley campus, about 6,300 m2 and some 166 metres long [8].
 
 **The dome.** Start at the dome, approached across the lawn from the north. It is a shallow dome of faceted silver aluminium panels, its surface broken into a pattern of triangles and hexagons, resting on a low drum of red brick [9]. Grass banks have been mounded up against the base, so the dome seems to rise out of the ground, and arched openings in the brick lead in at ground level [9]. Palms and tall pines stand around it [9]. Since its 2026 reopening the dome has been an open pavilion for events and everyday use, so its frame can be seen from inside [1, 4].
 

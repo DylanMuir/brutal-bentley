@@ -22,7 +22,7 @@ No published description of the building's use or history was found for this dra
 
 ### On site: what to look for
 
-**Finding it.** Technology Park lies north of the main campus, laid out along Brodie-Hall Drive [1, 3]. Building 603 is about 16 metres east of Building 604, on the eastern side of the Curtin group [4].
+**Finding it.** Technology Park lies north of the Bentley campus, laid out along Brodie-Hall Drive [1, 3]. Building 603 is about 16 metres east of Building 604, on the eastern side of the Curtin group [4].
 
 No openly licensed photograph of this building was found, so nothing is said here about its appearance. A site visit, or the Curtin Archives' photograph and plans collections, would be needed to describe its form and materials [2].
 

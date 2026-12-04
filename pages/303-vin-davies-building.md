@@ -14,7 +14,7 @@ The Vin Davies Building, a 1960s courtyard building at the heart of the science 
 | Date | 1960s; refurbished 2009-10 |
 | Architect | Probably Vin Davies, PWD; refurbishment MPS Architects |
 | Current use | Science |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

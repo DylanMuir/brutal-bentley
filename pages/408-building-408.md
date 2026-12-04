@@ -14,7 +14,7 @@ Building 408, completed in the early 2000s, houses business and health sciences 
 | Date | c. 2001; officially opened 10 June 2005 |
 | Architect | Not confirmed |
 | Current use | Business and health sciences |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect
@@ -23,7 +23,7 @@ No published source consulted for this draft names the architect or gives a date
 
 ## The building
 
-The building was officially opened by the Governor-General, Michael Jeffery, on 10 June 2005, as recorded on its plaque; the campus dataset dates its construction to 2001 [2, 1]. Its lecture theatre was renamed the Lance Twomey Lecture Theatre in honour of Professor Lance Twomey, a physiotherapist who joined WAIT as a lecturer in 1969 and was Vice-Chancellor from 1997 to 2006 [3]. During his tenure Curtin opened its campus in Miri, Sarawak, and the main campus landscape was substantially enhanced [3, 4]. A redevelopment of the building was under way in 2026 [1].
+The building was officially opened by the Governor-General, Michael Jeffery, on 10 June 2005, as recorded on its plaque; the campus dataset dates its construction to 2001 [2, 1]. Its lecture theatre was renamed the Lance Twomey Lecture Theatre in honour of Professor Lance Twomey, a physiotherapist who joined WAIT as a lecturer in 1969 and was Vice-Chancellor from 1997 to 2006 [3]. During his tenure Curtin opened its campus in Miri, Sarawak, and the Bentley campus landscape was substantially enhanced [3, 4]. A redevelopment of the building was under way in 2026 [1].
 
 ### On site: what to look for
 

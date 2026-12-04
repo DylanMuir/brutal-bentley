@@ -14,7 +14,7 @@ Building 305, originally WAIT's Chemistry building, was remodelled in 2010-12 as
 | Date | 1960s; refurbished 2010-12 |
 | Architect | Original not confirmed; refurbishment documented by MPS Architects |
 | Current use | Research |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

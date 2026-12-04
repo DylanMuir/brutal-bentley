@@ -15,7 +15,7 @@ The Student Guild precinct is a cluster of low, tile-roofed buildings and courty
 | Date | Not confirmed |
 | Architect | Possibly R.J. (Gus) Ferguson (unconfirmed) |
 | Current use | Student Guild, retail and food (sub-buildings 106A-106G incl. The Tav, G-Mart, NTEU, UniSuper) |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

@@ -14,7 +14,7 @@ Building 316, the B316 Sciences building due for completion in 2027, is the larg
 | Date | Under construction, targeting 2027 |
 | Architect | Grimshaw with GHD Design; landscape Aspect Studios |
 | Current use | Future home of John de Laeter Centre and WA School of Mines |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

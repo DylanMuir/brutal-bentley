@@ -14,7 +14,7 @@ Building 201, opened in 1971, housed Curtin's architecture school for half a cen
 | Date | Opened 26 March 1971 |
 | Architect | Vin Davies, PWD (per ArchitectureAU) |
 | Current use | Robertson Lecture Theatres |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

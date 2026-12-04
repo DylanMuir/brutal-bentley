@@ -9,7 +9,7 @@ Building 154 is a minor building on the Bentley campus.
 | Building number | 154 |
 | Date | Not confirmed |
 | Architect | Not confirmed |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect
@@ -22,7 +22,7 @@ No published description of this building's use or history was found for this dr
 
 ### On site: what to look for
 
-**Finding it.** Building 154 stands near the north-eastern corner of the main campus, between Koorliny Way and Hayman Road, about 30 metres north-east of Building 408 [2]. Its footprint is about 40 by 34 metres [2].
+**Finding it.** Building 154 stands near the north-eastern corner of the Bentley campus, between Koorliny Way and Hayman Road, about 30 metres north-east of Building 408 [2]. Its footprint is about 40 by 34 metres [2].
 
 No openly licensed photograph of this building was found, so nothing is said here about its appearance. A site visit, or the Curtin Archives' photograph and plans collections, would be needed to describe its form and materials [1].
 

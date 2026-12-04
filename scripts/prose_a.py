@@ -17,7 +17,7 @@ DAVIES_BIO = ("Vincent Francis Ulick (Vin) Davies (1928-2010) was born in Wagin 
 P = {}
 
 P["003"] = dict(
-    lede="The Early Learning Centre provides childcare on the southern side of the main campus.",
+    lede="The Early Learning Centre provides childcare on the southern side of the Bentley campus.",
     architect=UNKNOWN,
     building="The Early Learning Centre is a childcare facility serving staff, students and the local community {buildings-json}. No openly licensed photograph of it has been found, and no published account of its design or history was located for this draft.",
     context="Childcare centres became a common part of Australian university campuses from the 1970s onward, as universities responded to the growing number of students and staff with young children {bg}. Such buildings are usually single-storey and domestic in scale, organised around secure outdoor play areas, and their design is governed as much by regulation and supervision as by architectural intention {bg}.",
@@ -284,9 +284,9 @@ P["129C"] = dict(
     groups=["services"])
 
 P["135"] = dict(
-    lede="Erica Underwood House is a student residence across the road from the main campus, named after the first woman on the WAIT Council.",
+    lede="Erica Underwood House is a student residence across the road from the Bentley campus, named after the first woman on the WAIT Council.",
     architect=UNKNOWN,
-    building=("Erica Underwood House stands across the road from the main campus, close to shops and restaurants {curtin-kurrajong}. "
+    building=("Erica Underwood House stands across the road from the Bentley campus, close to shops and restaurants {curtin-kurrajong}. "
               "Photographs show a brick residential complex with an external stair to Kent Street and a dedication plaque at the entrance {photos}.\n\n"
               "Erica Underwood was the first psychologist trained in Western Australia. Appointed to the WAIT Council in 1974, she was its first female member and later its first female Deputy Chairman {archives-underwood}. "
               "She contributed to the development of the humanities and social sciences, directed the theatre company and was a founder of the community radio station 6NR, now Curtin FM {archives-underwood}. "

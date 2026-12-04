@@ -22,7 +22,7 @@ The building is one of several in Technology Park Bentley used by the Faculty of
 
 ### On site: what to look for
 
-**Finding it.** Technology Park lies north of the main campus, laid out along Brodie-Hall Drive [1, 3]. Building 611 is a block of about 1,900 m2, adjoining the Brodie Hall Building (610) at its north-west corner [4].
+**Finding it.** Technology Park lies north of the Bentley campus, laid out along Brodie-Hall Drive [1, 3]. Building 611 is a block of about 1,900 m2, adjoining the Brodie Hall Building (610) at its north-west corner [4].
 
 No openly licensed photograph of this building was found, so nothing is said here about its appearance. A site visit, or the Curtin Archives' photograph and plans collections, would be needed to describe its form and materials [2].
 

@@ -14,7 +14,7 @@ Building 404 houses the clinics of the Curtin Health and Wellness Centre.
 | Date | Opened 19 April 1980 |
 | Architect | Not confirmed |
 | Current use | Clinics |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

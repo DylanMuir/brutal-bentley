@@ -14,7 +14,7 @@ Building 205, opened in 1977, houses chemical and mechanical engineering.
 | Date | Opened 6 May 1977 |
 | Architect | Not confirmed |
 | Current use | Engineering |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

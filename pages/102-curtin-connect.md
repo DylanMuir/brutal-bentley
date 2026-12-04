@@ -14,7 +14,7 @@ Building 102 houses Curtin Connect, the University's single gateway for student 
 | Date | Not confirmed |
 | Architect | Original not confirmed; interior by Geyer Design (Curtin Connect) |
 | Current use | Student services hub |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

@@ -9,7 +9,7 @@ Building 125A is a minor service building on the Bentley campus.
 | Building number | 125A |
 | Date | Not confirmed |
 | Architect | Not confirmed |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

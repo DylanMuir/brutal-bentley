@@ -26,7 +26,7 @@ The building houses the Curtin Corrosion Centre, which researches the corrosion 
 
 ### On site: what to look for
 
-**Finding it.** Technology Park lies north of the main campus, laid out along Brodie-Hall Drive [1, 4]. The Corrosion Centre is at the northern end of the Curtin group, about 7 metres north of Building 619 [5].
+**Finding it.** Technology Park lies north of the Bentley campus, laid out along Brodie-Hall Drive [1, 4]. The Corrosion Centre is at the northern end of the Curtin group, about 7 metres north of Building 619 [5].
 
 **What to look at.** The one photograph shows a single-storey, shed-like building under a gently curved metal roof with a deep overhang on slender posts [3]. The walls are clad in ribbed grey metal, with a glazed entry, and a brick-paved forecourt leads to it [3]. A sign by the road names the Curtin Corrosion Centre and the Fuels and Energy Technology Institute [3].
 

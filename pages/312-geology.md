@@ -14,7 +14,7 @@ The Geology building, opened in 1990, belongs to the first wave of buildings ere
 | Date | Opened 15 June 1990 |
 | Architect | Not confirmed |
 | Current use | Science |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

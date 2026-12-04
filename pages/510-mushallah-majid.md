@@ -10,7 +10,7 @@ The Musallah is the campus prayer hall for Muslim students and staff, a recent b
 | Date | Not confirmed |
 | Architect | Not confirmed |
 | Current use | Prayer space |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

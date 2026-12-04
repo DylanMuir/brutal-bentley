@@ -14,7 +14,7 @@ The Cycle Hub of 2019-20 is a semi-subterranean bicycle facility whose curved gr
 | Date | 2019-2020 (Creative Quarter) |
 | Architect | Coniglio Ainsworth Architects with Place Laboratory |
 | Current use | Bicycle facilities |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

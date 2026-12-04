@@ -55,7 +55,7 @@
   function campusMap(el) {
     var full = el.classList.contains("full");
     var map = base(el, { scrollWheelZoom: full && !TOUCH }, !full);
-    // Frame the main campus (Technology Park sits off to the east).
+    // Frame the Bentley campus (Technology Park sits off to the east).
     map.fitBounds(L.latLngBounds([-32.0095, 115.8850], [-31.9990, 115.8990]));
     data().then(function (d) {
       var group = L.featureGroup().addTo(map);

@@ -4,7 +4,7 @@
 
 *Curtin res Erica Underwood House X1. Photo: Orderinchaos, CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Curtin_res_Erica_Underwood_House_X1.jpg).*
 
-Erica Underwood House is a student residence across the road from the main campus, named after the first woman on the WAIT Council.
+Erica Underwood House is a student residence across the road from the Bentley campus, named after the first woman on the WAIT Council.
 
 ## At a glance
 
@@ -23,7 +23,7 @@ No published source consulted for this draft names the architect or gives a date
 
 ## The building
 
-Erica Underwood House stands across the road from the main campus, close to shops and restaurants [2]. Photographs show a brick residential complex with an external stair to Kent Street and a dedication plaque at the entrance [3].
+Erica Underwood House stands across the road from the Bentley campus, close to shops and restaurants [2]. Photographs show a brick residential complex with an external stair to Kent Street and a dedication plaque at the entrance [3].
 
 Erica Underwood was the first psychologist trained in Western Australia. Appointed to the WAIT Council in 1974, she was its first female member and later its first female Deputy Chairman [4]. She contributed to the development of the humanities and social sciences, directed the theatre company and was a founder of the community radio station 6NR, now Curtin FM [4]. In 1981 she became the first woman to receive the Institute's Honorary Doctorate of Technology [4].
 

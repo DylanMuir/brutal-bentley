@@ -26,7 +26,7 @@ Photographs show the Curtin entrance at Unit 4 of the Enterprise building, used 
 
 ### On site: what to look for
 
-**Finding it.** Technology Park lies north of the main campus, laid out along Brodie-Hall Drive [1, 4]. Building 602, the Enterprise building, is about 50 metres north of the Brodie Hall Building (610) [5].
+**Finding it.** Technology Park lies north of the Bentley campus, laid out along Brodie-Hall Drive [1, 4]. Building 602, the Enterprise building, is about 50 metres north of the Brodie Hall Building (610) [5].
 
 **What to look at.** Photographs show a low two-storey building with a red brick lower storey and a pale upper wall under a low-pitched metal roof, its name on a sign at the car park entrance [2]. The Curtin entrance, at Unit 4, is a glazed door in a recessed courtyard with pale rendered walls, paved and furnished with picnic tables under paperbarks and palms [2]. The surrounding brick-paved car park and landscaping are typical of the business-park setting [2, bg].
 

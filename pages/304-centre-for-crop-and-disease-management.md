@@ -14,7 +14,7 @@ Building 304, opened in 2016, is a high-containment research laboratory for crop
 | Date | Opened 7 December 2016 |
 | Architect | Silver Thomas Hanley |
 | Current use | Agricultural research labs (PC2/PC3) |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

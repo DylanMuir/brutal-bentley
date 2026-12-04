@@ -14,7 +14,7 @@ Building 210 contains the Elizabeth Jolley and Norman Dufty Lecture Theatres, na
 | Date | Not confirmed |
 | Architect | Not confirmed |
 | Current use | Lecture theatre; Mallokup cafe (210, 210A) |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

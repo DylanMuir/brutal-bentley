@@ -13,7 +13,7 @@ Building 153 is an electrical substation serving the campus.
 | Building number | 153 |
 | Date | Not confirmed |
 | Architect | Not confirmed |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

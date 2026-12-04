@@ -22,7 +22,7 @@ The building is one of several in Technology Park Bentley used by the Faculty of
 
 ### On site: what to look for
 
-**Finding it.** Technology Park lies north of the main campus, laid out along Brodie-Hall Drive [1, 3]. Building 612 is not matched to a footprint in the OpenStreetMap data used for this project [4].
+**Finding it.** Technology Park lies north of the Bentley campus, laid out along Brodie-Hall Drive [1, 3]. Building 612 is not matched to a footprint in the OpenStreetMap data used for this project [4].
 
 No openly licensed photograph of this building was found, so nothing is said here about its appearance. A site visit, or the Curtin Archives' photograph and plans collections, would be needed to describe its form and materials [2].
 

@@ -14,7 +14,7 @@ Building 216, now the Lyn Beazley Academy, was built in 2012 as the second stage
 | Date | 2012 (per architect) |
 | Architect | TRCB |
 | Current use | Teaching (retail-listed) |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

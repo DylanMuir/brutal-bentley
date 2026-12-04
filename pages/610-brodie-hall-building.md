@@ -28,7 +28,7 @@ Built as the CRA Advanced Technical Development building, it now houses the Curt
 
 ### On site: what to look for
 
-**Finding it.** Technology Park lies north of the main campus, laid out along Brodie-Hall Drive [1, 7]. The Brodie Hall Building is a long block, about 116 by 61 metres, with Building 611 adjoining at its north-west corner [8]. A sign under the pines marks the main entrance [9].
+**Finding it.** Technology Park lies north of the Bentley campus, laid out along Brodie-Hall Drive [1, 7]. The Brodie Hall Building is a long block, about 116 by 61 metres, with Building 611 adjoining at its north-west corner [8]. A sign under the pines marks the main entrance [9].
 
 **What to look at.** Walk the length of the building to see the climate strategy the award juries praised [2]. The ends are massive, almost blank walls of large, smooth grey stone slabs, the "bookends" that close the building to the east and west sun [9, 2]. The long sides, facing north and south, are fully glazed behind a continuous frame of horizontal external sunscreens [9, 2].
 

@@ -14,7 +14,7 @@ Building 309 houses Digital and Technology Solutions, the University's informati
 | Date | Opened 26 November 1971 |
 | Architect | Not confirmed |
 | Current use | IT |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect

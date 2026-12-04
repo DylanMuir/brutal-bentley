@@ -14,7 +14,7 @@ Building 302 contains the Hayman Theatre, a 1960s Brutalist lecture block transf
 | Date | 1960s; upgrade 2020-21 |
 | Architect | Original not confirmed; upgrade by With Architecture Studio |
 | Current use | Teaching; theatre |
-| Location | Main campus |
+| Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
 ## The architect
