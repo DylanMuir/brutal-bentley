@@ -787,7 +787,7 @@ def write_about():
 <h3>Photographs</h3>
 <p>Photographs are openly licensed images from Wikimedia Commons and Flickr, credited where they appear. Images marked "Shown tinted" are displayed with a colour filter; the original files are unaltered at their source.</p>
 <h3>Type</h3>
-<p>Text is set in Helvetica, or the closest font your device has. Building numbers are set in <a href="https://github.com/googlefonts/nunito">Nunito</a>, used under the <a href="../assets/Nunito-OFL.txt">SIL Open Font License</a>, as a free stand-in for Curtin Sansa Soft Pro, the commercial typeface Curtin specifies for its building signs. Nunito is a close match, not the same font.</p>
+<p>Text is set in Helvetica, or the closest font your device has. Building numbers are set in <a href="https://github.com/andrew-paglinawan/QuicksandFamily">Quicksand</a>, used under the <a href="../assets/Quicksand-OFL.txt">SIL Open Font License</a> (cut down to the characters this site needs and renamed "Bentley Sign", as the licence requires for modified copies), as a free stand-in for Curtin Sansa Soft Pro, the commercial typeface Curtin specifies for its building signs. Quicksand is a similar rounded face, not the same font.</p>
 <h3>Not an official site</h3>
 <p>This is an independent project. It is not published or endorsed by Curtin University.</p>
 </div></div></section>"""
