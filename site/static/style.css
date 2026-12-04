@@ -12,6 +12,7 @@
   --grey: #6d6a64;
   --rule: #d8d4cb;
   --accent: #c2431f;
+  --signal: #f23a10;  /* bright title colour over the monochrome hero photos */
   --primary: #111;
   --secondary: #c2431f;
   --tint-dark: #2b1d12;
@@ -109,6 +110,12 @@ section { padding: 0 var(--gutter); }
 .hero-text { position: relative; z-index: 3; max-width: 100%; }
 .hero-text .kicker { background: var(--paper); display: inline-block; padding: .3rem .5rem .3rem 0; }
 .hero .bleed { background: none; max-width: 14ch; }
+/* Titles in a bright signal colour; the photo darkens towards its foot so the part of
+   the title that crosses it stays legible. */
+.hero .bleed { color: var(--signal); }
+.hero-img .scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 30%, color-mix(in srgb, var(--tint-dark, #111) 82%, transparent) 100%); }
+.hero-img:not(.duo) .scrim { background: linear-gradient(to bottom, transparent 30%, rgba(17, 17, 17, .72) 100%); }
 .has-img .hero .bleed, .hero.has-img .bleed { text-shadow: 0 0 0 transparent; }
 .hero.has-img .bleed span { background: var(--paper); }
 .hero-cap { position: relative; z-index: 3; margin: 1rem 0 0 auto; width: 72%; font-size: .78rem; color: var(--grey); }
@@ -326,6 +333,7 @@ a, button, label { -webkit-tap-highlight-color: rgba(194, 67, 31, .15); }
   .hero { min-height: 88vh; }
   .hero-img { width: 100%; height: 62%; }
   .hero-cap { width: 100%; }
+  .hero-img .scrim { display: none; }
   .cols { grid-template-columns: minmax(0, 1fr); }
   .cols > .prose:only-child { margin-left: 0; }
   figure.inline, figure.inline.flip { position: static; order: 0; margin: 0 calc(-1 * var(--gutter)); }

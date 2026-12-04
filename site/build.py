@@ -428,7 +428,7 @@ def write_building(p, arts, art_slugs, all_pages):
     hero_bg = ""
     if hero:
         hero_bg = (f'<div class="hero-img duo"><img src="{esc(commons_width(hero["url"], 1920))}" alt="{esc(hero["alt"])}" '
-                   f'fetchpriority="high"></div>')
+                   f'fetchpriority="high"><span class="scrim"></span></div>')
     parts.append(f"""
 <section class="hero{' has-img' if hero else ''}">
   {hero_bg}
@@ -590,7 +590,7 @@ def write_artwork(p, bpages):
     hero_bg = ""
     if hero:
         duo = " duo" if can_tint(hero) else ""
-        hero_bg = f'<div class="hero-img{duo}"><img src="{esc(hero["img"])}" alt="{esc(p["title"])}" fetchpriority="high"></div>'
+        hero_bg = f'<div class="hero-img{duo}"><img src="{esc(hero["img"])}" alt="{esc(p["title"])}" fetchpriority="high"><span class="scrim"></span></div>'
     stop = a.get("tour_number_2026")
     kicker = " &middot; ".join(esc(x) for x in [
         f"Tour stop {stop}" if stop else ("Former tour stop" if a.get("status") == "removed_from_tour" else ""),
