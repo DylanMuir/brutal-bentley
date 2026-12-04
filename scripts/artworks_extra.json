@@ -1,0 +1,40 @@
+[
+ {
+  "id": "wait-logo",
+  "status": "current",
+  "tour_number_2026": null,
+  "tour_number_2021": null,
+  "type": "sculpture",
+  "title": "WAIT logo",
+  "artist": null,
+  "artist_origin": null,
+  "year": null,
+  "medium": null,
+  "program": null,
+  "collection": null,
+  "nearest_building": "102",
+  "location": "Beside the Koi Pond, on the east side of Building 102 (Curtin Connect)",
+  "lat": -32.004966,
+  "lon": 115.893827,
+  "description": "Logo of the Western Australian Institute of Technology (WAIT), Curtin's predecessor, displayed as an object beside the Koi Pond.",
+  "narrator": null,
+  "audio_url": null,
+  "images": [],
+  "sources": [
+   {
+    "title": "Reported by Dylan (project owner), 2026-12-03",
+    "url": "",
+    "primary": false
+   },
+   {
+    "title": "OpenStreetMap: Koi Pond (way 612459008), used for position",
+    "url": "https://www.openstreetmap.org/way/612459008",
+    "primary": false
+   }
+  ],
+  "notes": "Location from the project owner; not on Curtin's tour maps and not found yet in any primary source. Year, designer and material unknown.",
+  "osm_nearest_building": "102",
+  "osm_nearest_distance_m": 3,
+  "coordinate_method": "Approximate: centre of the OSM Koi Pond (way 612459008), which lies against the east side of Building 102. Treat as within roughly 10-20 m."
+ }
+]

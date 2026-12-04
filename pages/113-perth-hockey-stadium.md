@@ -1,0 +1,61 @@
+# Building 113: Perth Hockey Stadium
+
+![Perth Hockey Centre 1](https://commons.wikimedia.org/wiki/Special:FilePath/Perth_Hockey_Centre_1.jpg?width=1280)
+
+*Perth Hockey Centre 1. Photo: Orderinchaos, CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Perth_Hockey_Centre_1.jpg).*
+
+The Perth Hockey Stadium, opened in 1979, was the first stadium of its type in the Southern Hemisphere.
+
+## At a glance
+
+| | |
+|---|---|
+| Building number | 113 |
+| Date | Opened 8 April 1979 |
+| Architect | Hobbs, Winning, Leighton and Partners |
+| Current use | Hockey stadium and administration building |
+| Location | Main campus |
+| Heritage status | inHerit place 27333 (child of 14873). Heritage Council: Register of Heritage Places 'Does not warrant assessment' (13 Dec 2024). |
+
+## The architect
+
+The stadium was designed by Hobbs, Winning, Leighton and Partners, who were planning the field and facilities by June 1978 [1]. The firm traced its origins to the practice of Sir Talbot Hobbs, and took shape as Hobbs and Winning in 1938 and Hobbs, Winning and Leighton in 1946 under Athol Hobbs, Alex Winning and William Leighton [2, 3]. It was one of Perth's leading commercial practices of the mid-century, responsible for works such as the Fremantle Passenger Terminal (1962) and the Fremantle Port Authority Building (1964), and it was later absorbed into Woods Bagot [2, 3].
+
+## The building
+
+The Perth Hockey Stadium was officially opened on 8 April 1979, with Australia and Pakistan contesting the final of the opening tournament [1]. It comprised an administration building, two synthetic pitches and seating for up to 6,000 spectators [4]. inHerit lists it as a separate place within the campus record (place 27333) [4]. Photographs show the bright blue synthetic pitch framed by a grandstand and floodlight towers [5].
+
+## Architectural and historical context
+
+Synthetic turf transformed hockey in the 1970s, and its adoption for the 1976 Montreal Olympics made artificial pitches essential for international competition [bg]. The Perth stadium placed Western Australia at the forefront of this change, and its architecture is that of a functional sports venue, organised around sightlines, lighting and the pitch [bg].
+
+### Sport and recreation at Bentley
+
+Sport has been part of the Bentley campus since the WAIT years, when ovals and playing fields were laid out alongside the teaching buildings [bg]. The late 1970s brought two buildings of wider significance. The Perth Hockey Stadium, opened in April 1979, was the first stadium of its type in the Southern Hemisphere, with synthetic pitches at a time when international hockey was moving off grass [1, bg]. In the same years Harler Dunne Group Architects built the campus's aluminium geodesic dome, a structure in the lineage of Richard Buckminster Fuller, whose lightweight, prefabricated domes had become an emblem of 1960s technological optimism [6, bg]. In 2009 the $27 million Curtin Stadium added a large multipurpose hall for sport, graduations and examinations [7], and in April 2026 the Dome and Stadium Precinct reopened with the dome reimagined as a pavilion [6, 4]. The smaller sports pavilions on the ovals belong to a long Australian tradition of club pavilions: simple shelters for change rooms, stores and spectators facing the field [bg].
+
+## Further photographs
+
+![Perth Hockey Centre from TDH 2022-08](https://commons.wikimedia.org/wiki/Special:FilePath/Perth_Hockey_Centre_from_TDH_2022-08.jpg?width=960)
+
+*Perth Hockey Centre from TDH 2022-08. Photo: Orderinchaos, CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Perth_Hockey_Centre_from_TDH_2022-08.jpg).*
+
+![Perth Hockey Centre sunrise](https://commons.wikimedia.org/wiki/Special:FilePath/Perth_Hockey_Centre_sunrise.jpg?width=960)
+
+*Perth Hockey Centre sunrise. Photo: Orderinchaos, CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Perth_Hockey_Centre_sunrise.jpg).*
+
+## Sources
+
+**Primary sources**
+
+- [1] [Curtin Archives, Perth Hockey Stadium opening](https://www.curtin.edu.au/archives/perth-hockey-stadium-opening/)
+- [4] [Existing project dataset buildings.json (see its own sources per building)](../buildings.json)
+- [5] [Photographs of the building on Wikimedia Commons (compiler's visual observation)](https://commons.wikimedia.org/wiki/Category:Curtin_University)
+- [6] [Curtin Properties, Dome and Stadium Precinct](https://properties.curtin.edu.au/project/project-dome-and-stadium-precinct/)
+- [7] [Curtin media release, Multi-million dollar sports stadium opens at Curtin (23 Oct 2009)](https://www.curtin.edu.au/news/media-release/multi-million-dollar-sports-stadium-opens-at-curtin/)
+
+**Secondary sources**
+
+- [2] [John J. Taylor, 'Athol Joseph Hobbs (1899-1979)', Western Australian Architect Biographies (2013)](https://www.taylorarchitects.com.au/Biographies/AJ%20Hobbs%20for%20AIA%20(WA).pdf)
+- [3] [John J. Taylor, 'William Thomas Leighton (1905-1990)', Western Australian Architect Biographies (2013)](https://www.taylorarchitects.com.au/Biographies/WT%20Leighton%20for%20AIA%20(WA).pdf)
+
+**Notes on sourcing.** Numbers in square brackets refer to the sources above. [bg] marks statements drawn from the compiler's general architectural and historical knowledge, or from inference, rather than from a source consulted for this page; these should be checked before publication. Photographs are from Wikimedia Commons under the licences shown and must be credited as given. The context essays under "Architectural and historical context" are shared by all buildings of the same period or type.

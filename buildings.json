@@ -1,0 +1,2503 @@
+{
+ "generated": "2026-12-01",
+ "campus": "Curtin University, Bentley (Perth campus), WA",
+ "field_notes": {
+  "sources[].primary": "true = Curtin, inHerit or other official/first-party source; false = third-party (architect, builder, AIA, Wikipedia)",
+  "heritage": "Default text describes whole-campus listing; no individual building is State Register listed."
+ },
+ "buildings": [
+  {
+   "number": "003",
+   "name": "Early Learning Centre",
+   "other_names": [],
+   "use": "Childcare",
+   "zone": "Main campus",
+   "map_grid": "S-11",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "004",
+   "name": "Curtin FM",
+   "other_names": [],
+   "use": "Community radio",
+   "zone": "Main campus",
+   "map_grid": "R-11",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "100",
+   "name": "Chancellory",
+   "other_names": [],
+   "use": "Chancellory, Research Office, ACSES (Australian Centre for Student Equity and Success)",
+   "zone": "Main campus",
+   "map_grid": "M-11",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "JCPML history: building construction",
+     "url": "https://jcpml.curtin.edu.au/jcpml-history/building-construction/",
+     "primary": true
+    }
+   ],
+   "notes": "JCPML colonnade (Whitlam Walk) links the John Curtin Centre to the Chancellery."
+  },
+  {
+   "number": "101",
+   "name": "Research Office at Curtin",
+   "other_names": [],
+   "use": "Administration / student engagement",
+   "zone": "Main campus",
+   "map_grid": "M-11",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": "Remodelled for student engagement staff in the Curtin Connect project.",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin Properties: Curtin Connect project",
+     "url": "https://properties.curtin.edu.au/project/curtin-connect/",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "102",
+   "name": "Curtin Connect",
+   "other_names": [],
+   "use": "Student services hub",
+   "zone": "Main campus",
+   "map_grid": "L-12",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": "Refurbished as single student-services gateway (Curtin Connect project, with B101).",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin Properties: Curtin Connect project",
+     "url": "https://properties.curtin.edu.au/project/curtin-connect/",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "103",
+   "name": "Think Space",
+   "other_names": [],
+   "use": "Student space (Get Started Hub); Armaguard ATM",
+   "zone": "Main campus",
+   "map_grid": "L-12",
+   "lift": false,
+   "year_built": "1977 (Archives: 'likely' B103, facing Atkinson Forum)",
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin Archives: digitised negatives 1979-1980",
+     "url": "https://www.curtin.edu.au/archives/project-update-2-recently-digitised-negatives-from-campus-in-1979-1980/",
+     "primary": true
+    }
+   ],
+   "notes": "Housed the Guild Emporium and university bookshop in the late 1970s."
+  },
+  {
+   "number": "104",
+   "name": "Building 104",
+   "other_names": [],
+   "use": "Food and retail (Common Ground Cafe)",
+   "zone": "Main campus",
+   "map_grid": "L-11",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "105",
+   "name": "T.L. Robertson Library",
+   "other_names": [],
+   "use": "Main library",
+   "zone": "Main campus",
+   "map_grid": "M-13",
+   "lift": true,
+   "year_built": "1972 (opened 16 Sep 1972; stage two extensions 1989-1992; refurbished 2020-2023, reopened Feb 2023)",
+   "architect": "Original: Vin Davies / Public Works Department architects. Refurbishment: Hames Sharley with Schmidt Hammer Lassen Architects",
+   "notable_features": "Brutalist; refurbishment added atrium with study stairs, new seventh level, glazed and perforated weathering-steel skin; 6 Star Green Star Design. AIA WA 2024 Sustainable Architecture Award; UDIA WA 2024 award.",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. Named in inHerit description as an original Brutalist building.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 14873 Curtin University (Town of Victoria Park LHS)",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/de9a07a7-7eff-416d-a311-c2562798161a",
+     "primary": true
+    },
+    {
+     "title": "Curtin Properties: Library refurbishment",
+     "url": "https://properties.curtin.edu.au/project/library-refurbishment/",
+     "primary": true
+    },
+    {
+     "title": "Curtin media release 28 Feb 2023",
+     "url": "https://www.curtin.edu.au/news/media-release/new-page-turns-on-curtins-contemporary-library/",
+     "primary": true
+    },
+    {
+     "title": "Curtin media release 16 Sep 2024",
+     "url": "https://www.curtin.edu.au/news/media-release/reinvigorated-architectural-icon-wins-design-honour/",
+     "primary": true
+    },
+    {
+     "title": "Australian Institute of Architects awards archive",
+     "url": "https://www.architecture.com.au/archives/awards/tl-robertson-library-refurbishment-hames-sharley-and-schmidt-hammer-lassen-architects-in-association",
+     "primary": false
+    },
+    {
+     "title": "Curtin Archives: The journey of the TL Robertson Library (2023)",
+     "url": "https://www.curtin.edu.au/archives/journey-of-the-tl-robertson-library/",
+     "primary": true
+    },
+    {
+     "title": "Curtin Properties: Library wins 2024 UDIA award",
+     "url": "https://properties.curtin.edu.au/tl-robertson-library-wins-2024-udia-wa-award-for-excellence/",
+     "primary": true
+    }
+   ],
+   "notes": "Archives: PWD architects designed it to be flexible; original entrance on level 3 (NW), moved to level 2 south side in 1992 extensions ($15.3M). Curtin Properties (2024) credits 'Vin Davies' original Brutalist design'."
+  },
+  {
+   "number": "106",
+   "name": "Student Guild Precinct",
+   "other_names": [
+    "106A",
+    "106B",
+    "106C",
+    "106D",
+    "106E",
+    "106F",
+    "106G"
+   ],
+   "use": "Student Guild, retail and food (sub-buildings 106A-106G incl. The Tav, G-Mart, NTEU, UniSuper)",
+   "zone": "Main campus",
+   "map_grid": "K-12",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 14873 Curtin University (Town of Victoria Park LHS)",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/de9a07a7-7eff-416d-a311-c2562798161a",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 14873 (Heritage Council version)",
+     "url": "https://inherit.dplh.wa.gov.au/Public/Inventory/PrintSingleRecord/4b4af00d-ac8a-439a-845c-c6b03ec00fd4",
+     "primary": true
+    }
+   ],
+   "notes": "inHerit record 2 lists 'RJ (Gus) Ferguson - Guild Bldg'; record 1 lists 'Gus Furguson, Architect, 1965-'. Which Guild building is meant is unconfirmed."
+  },
+  {
+   "number": "107",
+   "name": "Edinburgh Sports Pavilion",
+   "other_names": [],
+   "use": "Sport",
+   "zone": "Main campus",
+   "map_grid": "J-10",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "108",
+   "name": "Building 108",
+   "other_names": [],
+   "use": "Freda Jacob Lecture Theatre",
+   "zone": "Main campus",
+   "map_grid": "I-12",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "109",
+   "name": "Building 109",
+   "other_names": [],
+   "use": "Psychological and Counselling Services; Curtin University Health Service; Properties, Facilities & Development; Clinipath",
+   "zone": "Main campus",
+   "map_grid": "N-12",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "110",
+   "name": "Operations and Maintenance",
+   "other_names": [],
+   "use": "Operations",
+   "zone": "Main campus",
+   "map_grid": "W-8",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "111",
+   "name": "Curtin Stadium and Geodesic Dome",
+   "other_names": [],
+   "use": "Sport and recreation; graduation/exam hall (seats 2,500)",
+   "zone": "Main campus",
+   "map_grid": "I-8",
+   "lift": false,
+   "year_built": "Dome 1977 (Archives); Stadium 2009 (opened Oct 2009); Dome precinct reimagined, reopened 24 Apr 2026",
+   "architect": "Dome: Harler Dunne Group Architects (1970s). Stadium: not stated in sources found (builder Doric Group)",
+   "notable_features": "Dome: aluminium tessellated panels and exoskeleton, one of only two near-identical domes in WA; now an open-air pavilion. Stadium: crescent-shaped arch, main hall seats 2,500.",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 14873 Curtin University (Town of Victoria Park LHS)",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/de9a07a7-7eff-416d-a311-c2562798161a",
+     "primary": true
+    },
+    {
+     "title": "Curtin media release 23 Oct 2009",
+     "url": "https://www.curtin.edu.au/news/media-release/multi-million-dollar-sports-stadium-opens-at-curtin/",
+     "primary": true
+    },
+    {
+     "title": "Doric Group project page (builder)",
+     "url": "https://www.doricgroup.com.au/Project/curtin-stadium",
+     "primary": false
+    },
+    {
+     "title": "Curtin Properties: Dome and Stadium Precinct",
+     "url": "https://properties.curtin.edu.au/project/project-dome-and-stadium-precinct/",
+     "primary": true
+    },
+    {
+     "title": "Curtin news 21 Apr 2026: The Dome is reopening",
+     "url": "https://www.curtin.edu.au/news/oasis-news/the-dome-is-reopening-a-campus-icon-reimagined/",
+     "primary": true
+    },
+    {
+     "title": "Curtin Archives: digitised negatives 1979-1980",
+     "url": "https://www.curtin.edu.au/archives/project-update-2-recently-digitised-negatives-from-campus-in-1979-1980/",
+     "primary": true
+    }
+   ],
+   "notes": "Archives caption says the Stadium was 'built in 2013', which conflicts with Curtin's 2009 opening releases; 2009 used."
+  },
+  {
+   "number": "112",
+   "name": "Sports Pavilion South Oval",
+   "other_names": [],
+   "use": "Sport",
+   "zone": "Main campus",
+   "map_grid": "T-8",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "113",
+   "name": "Perth Hockey Stadium",
+   "other_names": [],
+   "use": "Hockey stadium and administration building",
+   "zone": "Main campus",
+   "map_grid": "F-9",
+   "lift": false,
+   "year_built": "1979 (opened 8 Apr 1979)",
+   "architect": "Hobbs, Winning, Leighton and Partners",
+   "notable_features": "Admin building, two synthetic pitches, seating for up to 6,000; terracotta tile roof, common brick walls.",
+   "heritage": "inHerit place 27333 (child of 14873). Heritage Council: Register of Heritage Places 'Does not warrant assessment' (13 Dec 2024).",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 27333 Perth Hockey Stadium",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/details/052d5d0e-4530-4cc8-a45c-f0e9e9b40a2b",
+     "primary": true
+    },
+    {
+     "title": "Curtin Archives: Perth Hockey Stadium opening",
+     "url": "https://www.curtin.edu.au/archives/perth-hockey-stadium-opening/",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "114",
+   "name": "Rotary House, Kurrajong Village",
+   "other_names": [],
+   "use": "Student accommodation",
+   "zone": "Student residential",
+   "map_grid": "U-5",
+   "lift": false,
+   "year_built": "1978 (completed by March 1978)",
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin Archives: digitised negatives 1978-9",
+     "url": "https://www.curtin.edu.au/archives/project-update-recently-digitised-film-photos-from-1978-9/",
+     "primary": true
+    }
+   ],
+   "notes": "Built as Rotary International House; now part of Kurrajong Village."
+  },
+  {
+   "number": "115",
+   "name": "Building 115",
+   "other_names": [],
+   "use": "Safer Community Team, Parking and Traffic",
+   "zone": "Main campus",
+   "map_grid": "F-11",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "116",
+   "name": "Guild House",
+   "other_names": [],
+   "use": "Student accommodation",
+   "zone": "Student residential",
+   "map_grid": "L-3",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "117",
+   "name": "Building 117",
+   "other_names": [],
+   "use": "Central plant room (gas and water)",
+   "zone": "Main campus",
+   "map_grid": null,
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin Properties: B117 upgrade",
+     "url": "https://properties.curtin.edu.au/project/b117-upgrade/",
+     "primary": true
+    }
+   ],
+   "notes": "Appears as a label on the map drawing but not in the map index."
+  },
+  {
+   "number": "118",
+   "name": "Don Watts, Kurrajong Village",
+   "other_names": [],
+   "use": "Student accommodation",
+   "zone": "Student residential",
+   "map_grid": "W-8",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "119",
+   "name": "Vickery House",
+   "other_names": [],
+   "use": "Student accommodation",
+   "zone": "Student residential",
+   "map_grid": "P-19",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "125A",
+   "name": "Building 125A",
+   "other_names": [],
+   "use": null,
+   "zone": "Main campus",
+   "map_grid": null,
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": "Appears as a label on the map drawing but not in the map index."
+  },
+  {
+   "number": "126",
+   "name": "Field Trial Area",
+   "other_names": [
+    "126A",
+    "126G",
+    "126K",
+    "126L",
+    "126M",
+    "126N",
+    "126P",
+    "126Q"
+   ],
+   "use": "Research field area",
+   "zone": "Main campus",
+   "map_grid": "V-7",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": "Map also labels sub-buildings 126A, 126G, 126K-126Q without names."
+  },
+  {
+   "number": "127",
+   "name": "Building 127",
+   "other_names": [],
+   "use": null,
+   "zone": "Main campus",
+   "map_grid": null,
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": "Appears as a label on the map drawing but not in the map index."
+  },
+  {
+   "number": "128",
+   "name": "Japan House, Kurrajong Village",
+   "other_names": [],
+   "use": "Student accommodation",
+   "zone": "Student residential",
+   "map_grid": "V-6",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "129A",
+   "name": "Green Electric Energy Park (GEEP)",
+   "other_names": [],
+   "use": "Research",
+   "zone": "Main campus",
+   "map_grid": "W-7",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "129C",
+   "name": "NGL Bore Facility",
+   "other_names": [],
+   "use": "Research",
+   "zone": "Main campus",
+   "map_grid": "V-6",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "135",
+   "name": "Erica Underwood House",
+   "other_names": [],
+   "use": "Student accommodation",
+   "zone": "Student residential",
+   "map_grid": "R-4",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "136",
+   "name": "George James House, Kurrajong Village",
+   "other_names": [],
+   "use": "Student accommodation",
+   "zone": "Student residential",
+   "map_grid": "U-7",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "153",
+   "name": "Building 153",
+   "other_names": [],
+   "use": null,
+   "zone": "Main campus",
+   "map_grid": null,
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": "Appears as a label on the map drawing but not in the map index."
+  },
+  {
+   "number": "154",
+   "name": "Building 154",
+   "other_names": [],
+   "use": null,
+   "zone": "Main campus",
+   "map_grid": null,
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": "Appears as a label on the map drawing but not in the map index."
+  },
+  {
+   "number": "155",
+   "name": "Building 155",
+   "other_names": [],
+   "use": null,
+   "zone": "Main campus",
+   "map_grid": null,
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": "Appears as a label on the map drawing but not in the map index."
+  },
+  {
+   "number": "200A",
+   "name": "John Curtin Centre",
+   "other_names": [],
+   "use": "Bankwest Lecture Theatre; John Curtin Gallery; John Curtin Prime Ministerial Library (JCPML)",
+   "zone": "Main campus",
+   "map_grid": "O-10",
+   "lift": true,
+   "year_built": "Construction from Oct 1994; foundation stone Nov 1997 (opening date to confirm)",
+   "architect": "Brand, Deykin & Hay",
+   "notable_features": "Two-hectare sloping site; colonnade (Whitlam Walk) to the Chancellery.",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "JCPML history: building construction",
+     "url": "https://jcpml.curtin.edu.au/jcpml-history/building-construction/",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "200B",
+   "name": "Professional Services Hub",
+   "other_names": [],
+   "use": "People and Culture; Digital and Technology Solutions; Jesters x Subway",
+   "zone": "Main campus",
+   "map_grid": "N-11",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "201",
+   "name": "Building 201",
+   "other_names": [],
+   "use": "Robertson Lecture Theatres",
+   "zone": "Main campus",
+   "map_grid": "N-12",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "202",
+   "name": "Design and Art Precinct",
+   "other_names": [],
+   "use": "Studios, workshops, computer labs (animation, design, fashion, fine art)",
+   "zone": "Main campus",
+   "map_grid": "R-13",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": "Precinct refurbishment extended life of B202/203/212; two new buildings added between B202 and B212.",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin Properties: Design & Art Precinct",
+     "url": "https://properties.curtin.edu.au/project/design-art-precinct/",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "203",
+   "name": "Design and Art Precinct",
+   "other_names": [],
+   "use": "Studios, workshops, computer labs (animation, design, fashion, fine art)",
+   "zone": "Main campus",
+   "map_grid": "R-14",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": "Precinct refurbishment extended life of B202/203/212; two new buildings added between B202 and B212.",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin Properties: Design & Art Precinct",
+     "url": "https://properties.curtin.edu.au/project/design-art-precinct/",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "204",
+   "name": "Engineering / WA School of Mines",
+   "other_names": [],
+   "use": "Engineering; Shilbury Lecture Theatres; Guild Cafe Basement",
+   "zone": "Main campus",
+   "map_grid": "O-13",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "205",
+   "name": "Chemical / Mechanical Engineering",
+   "other_names": [],
+   "use": "Engineering",
+   "zone": "Main campus",
+   "map_grid": "O-13 / P-13",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "206",
+   "name": "Civil Engineering",
+   "other_names": [],
+   "use": "Engineering",
+   "zone": "Main campus",
+   "map_grid": "P-13",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "207",
+   "name": "Spatial Sciences",
+   "other_names": [],
+   "use": "Engineering",
+   "zone": "Main campus",
+   "map_grid": "P-13",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "208",
+   "name": "Faculty of Humanities, Curtin English",
+   "other_names": [],
+   "use": "Teaching; QuARTer Gallery (208A)",
+   "zone": "Main campus",
+   "map_grid": "Q-12",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "209",
+   "name": "Faculty of Humanities",
+   "other_names": [],
+   "use": "Teaching",
+   "zone": "Main campus",
+   "map_grid": "P-12",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "210",
+   "name": "Elizabeth Jolley / Norman Dufty Lecture Theatre",
+   "other_names": [],
+   "use": "Lecture theatre; Mallokup cafe (210, 210A)",
+   "zone": "Main campus",
+   "map_grid": "P-12",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "211",
+   "name": "Centre for Aboriginal Studies",
+   "other_names": [],
+   "use": "Teaching and Indigenous student support",
+   "zone": "Main campus",
+   "map_grid": "P-11",
+   "lift": false,
+   "year_built": "1994 (opened Aug 1994 by Gough Whitlam)",
+   "architect": null,
+   "notable_features": "Purpose-built centre opened 1994 (per inHerit history).",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 14873 Curtin University (Town of Victoria Park LHS)",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/de9a07a7-7eff-416d-a311-c2562798161a",
+     "primary": true
+    },
+    {
+     "title": "Curtin Archives: NAIDOC Week, Centre for Aboriginal Studies",
+     "url": "https://www.curtin.edu.au/archives/naidoc-week-for-our-elders-the-centre-for-aboriginal-studies/",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "212",
+   "name": "Design and Art Precinct",
+   "other_names": [],
+   "use": "Studios, workshops, computer labs (animation, design, fashion, fine art)",
+   "zone": "Main campus",
+   "map_grid": "S-13",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": "Precinct refurbishment extended life of B202/203/212; two new buildings added between B202 and B212.",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin Properties: Design & Art Precinct",
+     "url": "https://properties.curtin.edu.au/project/design-art-precinct/",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "213",
+   "name": "Tim Winton Lecture Theatre",
+   "other_names": [],
+   "use": "Lecture theatre",
+   "zone": "Main campus",
+   "map_grid": "O-11",
+   "lift": false,
+   "year_built": "Lecture theatre named and opened 2009",
+   "architect": null,
+   "notable_features": "200-seat theatre named after graduate Tim Winton, opposite the Elizabeth Jolley Lecture Theatre.",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin media release 2 Nov 2009",
+     "url": "https://www.curtin.edu.au/news/media-release/curtin-honours-graduate-tim-winton-with-lecture-theatre-tribute/",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "215",
+   "name": "Engineering Pavilion",
+   "other_names": [],
+   "use": "Engineering teaching",
+   "zone": "Main campus",
+   "map_grid": "P-13",
+   "lift": true,
+   "year_built": "2011 (opened Mar 2011)",
+   "architect": "Not stated in sources found (structural engineer BG&E)",
+   "notable_features": "Triple-height atrium; glulam bow-string truss roof over 19 x 17 m exhibition space; expressed steel diagrid; 5 Star Green Star.",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin media release 31 Mar 2011",
+     "url": "https://www.curtin.edu.au/news/media-release/prime-minister-opens-curtin-engineering-pavilion/",
+     "primary": true
+    },
+    {
+     "title": "BG&E project page (engineer)",
+     "url": "https://bgeeng.com/projects/curtin-university-engineering-pavilion-b215/",
+     "primary": false
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "216",
+   "name": "Lyn Beazley Academy",
+   "other_names": [],
+   "use": "Teaching (retail-listed)",
+   "zone": "Main campus",
+   "map_grid": "Q-13",
+   "lift": true,
+   "year_built": "2012 (per architect)",
+   "architect": "TRCB Architecture (as Engineering Building 216)",
+   "notable_features": "Stage two of engineering precinct; ~2,500 m2 over four floors.",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "TRCB project page",
+     "url": "https://www.trcb.com.au/projects/curtin-university-engineering-building-216",
+     "primary": false
+    }
+   ],
+   "notes": "Architect page calls it Engineering Building 216; current map names it Lyn Beazley Academy."
+  },
+  {
+   "number": "217",
+   "name": "Cycle Hub",
+   "other_names": [],
+   "use": "Bicycle facilities",
+   "zone": "Main campus",
+   "map_grid": "Q-13",
+   "lift": true,
+   "year_built": "2019-2020 (Creative Quarter)",
+   "architect": "Coniglio Ainsworth Architects with Place Laboratory",
+   "notable_features": "AIA WA 2020 Jeffrey Howlett Award (Public Architecture) and Urban Design commendation.",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin Properties: Creative Quarter",
+     "url": "https://properties.curtin.edu.au/project/creative-quarter/",
+     "primary": true
+    },
+    {
+     "title": "Curtin Properties: Curtin's Award-Winning Architecture (Jul 2020)",
+     "url": "https://properties.curtin.edu.au/award-winning-architecture/",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "300",
+   "name": "Life Sciences Building",
+   "other_names": [],
+   "use": "Science",
+   "zone": "Main campus",
+   "map_grid": "M-16",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "301",
+   "name": "Physical Sciences: John de Laeter Centre",
+   "other_names": [],
+   "use": "Science",
+   "zone": "Main campus",
+   "map_grid": "O-15",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": "inHerit names original 'Physics Buildings' as Brutalist; number match not confirmed."
+  },
+  {
+   "number": "302",
+   "name": "Davis Building, Hayman Theatre, Phillips Theatre",
+   "other_names": [],
+   "use": "Teaching; theatre",
+   "zone": "Main campus",
+   "map_grid": "N-15",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": "Hayman Theatre foyer and Lecture Theatre 2 'black box' upgrade.",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin Properties: Hayman Theatre upgrades",
+     "url": "https://properties.curtin.edu.au/project/hayman-theatre-upgrades/",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "303",
+   "name": "Vin Davies Building",
+   "other_names": [],
+   "use": "Science",
+   "zone": "Main campus",
+   "map_grid": "N-15",
+   "lift": true,
+   "year_built": "1960s (refurbished 2009-10)",
+   "architect": "Refurbishment: MPS Architects",
+   "notable_features": "Named after Vin Davies, PWD architect of WAIT's first buildings (brick and off-form concrete). Elevated pedestrian link to 308.",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin archives: Vin Davies",
+     "url": "https://www.curtin.edu.au/archives/50years/history-makers/vin-davies/",
+     "primary": true
+    },
+    {
+     "title": "MPS Architects project page",
+     "url": "https://www.mpsarch.com.au/curtin-university-building-303-308-refurbishments-additions",
+     "primary": false
+    },
+    {
+     "title": "Curtin Archives: WAIT historical photographs",
+     "url": "https://www.curtin.edu.au/archives/wait-historical-photographs/",
+     "primary": true
+    }
+   ],
+   "notes": "Archives photo: 'Building 303, Department of Mathematics, circa 1970s'."
+  },
+  {
+   "number": "304",
+   "name": "Centre for Crop and Disease Management",
+   "other_names": [],
+   "use": "Agricultural research labs (PC2/PC3)",
+   "zone": "Main campus",
+   "map_grid": "N-16",
+   "lift": true,
+   "year_built": "2016",
+   "architect": null,
+   "notable_features": "Three storeys of containment labs; atrium with integrated public artwork; level 4 terrace.",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin Properties: 304 research facility",
+     "url": "https://properties.curtin.edu.au/project/304-research-facility/",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "305",
+   "name": "Curtin Medical Research Institute (Curtin MRI)",
+   "other_names": [],
+   "use": "Research",
+   "zone": "Main campus",
+   "map_grid": "M-15",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "306",
+   "name": "Building 306",
+   "other_names": [],
+   "use": "Teaching",
+   "zone": "Main campus",
+   "map_grid": "L-15",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "307",
+   "name": "Watson Lecture Theatres",
+   "other_names": [],
+   "use": "Lecture theatres",
+   "zone": "Main campus",
+   "map_grid": "L-14",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "308",
+   "name": "Building 308",
+   "other_names": [],
+   "use": "Teaching",
+   "zone": "Main campus",
+   "map_grid": "L-15",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "309",
+   "name": "Digital and Technology Solutions",
+   "other_names": [],
+   "use": "IT",
+   "zone": "Main campus",
+   "map_grid": "P-16",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "310",
+   "name": "Curtin enAble Institute",
+   "other_names": [],
+   "use": "Research",
+   "zone": "Main campus",
+   "map_grid": "K-14",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "311",
+   "name": "Applied Science",
+   "other_names": [],
+   "use": "Science",
+   "zone": "Main campus",
+   "map_grid": "O-16",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "312",
+   "name": "Geology",
+   "other_names": [],
+   "use": "Science",
+   "zone": "Main campus",
+   "map_grid": "O-15",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "314",
+   "name": "New Technologies",
+   "other_names": [],
+   "use": "Computer labs",
+   "zone": "Main campus",
+   "map_grid": "P-15",
+   "lift": true,
+   "year_built": "Labs upgraded 2022",
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin Properties: B314 upgrades",
+     "url": "https://properties.curtin.edu.au/project/b314-upgrades/",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "316",
+   "name": "B316 Sciences",
+   "other_names": [],
+   "use": "Future home of John de Laeter Centre and WA School of Mines",
+   "zone": "Main campus",
+   "map_grid": "",
+   "lift": false,
+   "year_built": "Under construction, targeting 2027",
+   "architect": "Grimshaw with GHD Design (landscape: Aspect Studios)",
+   "notable_features": "Six storeys, over 22,000 m2; about $200M; approved Mar 2024.",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin Properties: B316",
+     "url": "https://properties.curtin.edu.au/project/b316/",
+     "primary": true
+    },
+    {
+     "title": "ArchitectureAU: development panel approval",
+     "url": "https://architectureau.com/articles/development-panel-approves-new-science-facility-at-perths-curtin-university/",
+     "primary": false
+    }
+   ],
+   "notes": "Not yet on the 2026 map index."
+  },
+  {
+   "number": "400",
+   "name": "Curtin School of Population Health",
+   "other_names": [],
+   "use": "Health sciences",
+   "zone": "Main campus",
+   "map_grid": "J-12",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "401",
+   "name": "Curtin School of Allied Health",
+   "other_names": [],
+   "use": "Health sciences; Hollis Lecture Theatres",
+   "zone": "Main campus",
+   "map_grid": "L-13",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "402",
+   "name": "Curtin Business School (Business and Administration Building)",
+   "other_names": [],
+   "use": "Business",
+   "zone": "Main campus",
+   "map_grid": "K-14",
+   "lift": true,
+   "year_built": "1975 (two years in construction)",
+   "architect": "Probably Cameron, Chisolm and Nicol (inHerit lists them for 'School of Business and Administration'; match to B402 inferred)",
+   "notable_features": "Nine floors for 1,000 students; largest building on campus when completed (Archives).",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin Archives: Flashback to 1975",
+     "url": "https://www.curtin.edu.au/archives/the-roaring-70s-at-curtin-flashback-to-1975/",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 14873 (Heritage Council version)",
+     "url": "https://inherit.dplh.wa.gov.au/Public/Inventory/PrintSingleRecord/4b4af00d-ac8a-439a-845c-c6b03ec00fd4",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "403",
+   "name": "Ken Hall Lecture Theatre",
+   "other_names": [],
+   "use": "Lecture theatre",
+   "zone": "Main campus",
+   "map_grid": "K-13",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "404",
+   "name": "Curtin Health and Wellness Centre Clinics",
+   "other_names": [],
+   "use": "Clinics",
+   "zone": "Main campus",
+   "map_grid": "K-15",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "405",
+   "name": "Curtin School of Nursing",
+   "other_names": [],
+   "use": "Nursing; Haydn Williams Lecture Theatre",
+   "zone": "Main campus",
+   "map_grid": "J-14",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin Properties: B405 lab upgrades",
+     "url": "https://properties.curtin.edu.au/project/b405-laboratories-upgrades/",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "407",
+   "name": "Curtin Business School",
+   "other_names": [],
+   "use": "Business",
+   "zone": "Main campus",
+   "map_grid": "J-13",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "408",
+   "name": "Building 408",
+   "other_names": [],
+   "use": "Business and health sciences",
+   "zone": "Main campus",
+   "map_grid": "I-13",
+   "lift": true,
+   "year_built": "2001 (redevelopment under way 2026)",
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin Properties: Building 408 redevelopment",
+     "url": "https://properties.curtin.edu.au/project/building-408-redevelopment/",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "410",
+   "name": "Curtin Medical School",
+   "other_names": [],
+   "use": "Medical school",
+   "zone": "Main campus",
+   "map_grid": "H-12",
+   "lift": true,
+   "year_built": "2016 (opened Feb 2017)",
+   "architect": "GHD (GHD Design)",
+   "notable_features": "Five storeys, facade 'inspired by a DNA fingerprint'; cantilever over main entry on triangular site. inHerit cites it as a later contemporary building.",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 14873 Curtin University (Town of Victoria Park LHS)",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/de9a07a7-7eff-416d-a311-c2562798161a",
+     "primary": true
+    },
+    {
+     "title": "Curtin Properties: Building 410",
+     "url": "https://properties.curtin.edu.au/project/410/",
+     "primary": true
+    },
+    {
+     "title": "Curtin media release 23 Feb 2017",
+     "url": "https://www.curtin.edu.au/news/media-release/curtin-welcomes-first-medical-students/",
+     "primary": true
+    },
+    {
+     "title": "GHD project page",
+     "url": "https://ghd.com/projects/curtin-university-medical-school-building-410",
+     "primary": false
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "418",
+   "name": "School of Design and the Built Environment",
+   "other_names": [],
+   "use": "DBE; Faculty of Business and Law; Commercialisation; Entrepreneurs Hub; WA Country Health Service; retail",
+   "zone": "Exchange precinct",
+   "map_grid": "H-11",
+   "lift": true,
+   "year_built": "2022 (commenced Jun 2019, completed Feb 2022)",
+   "architect": "John Wardle Architects (Wardle)",
+   "notable_features": "Pedagogical 'living laboratory' with makerspace and exhibition area. AIA WA 2023 Hillson Beasley Award (Educational), Interior and Sustainable awards; AILA 2023 awards.",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin Properties: B418",
+     "url": "https://properties.curtin.edu.au/project/b418/",
+     "primary": true
+    },
+    {
+     "title": "Curtin media release 8 Apr 2019",
+     "url": "https://www.curtin.edu.au/news/media-release/first-development-marks-the-start-of-curtins-new-exchange-precinct/",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "420",
+   "name": "Curtin Exchange Building 420",
+   "other_names": [],
+   "use": "Nesuto Curtin Hotel, Zamia Apartments, Curtin College, retail",
+   "zone": "Exchange precinct",
+   "map_grid": "H-11",
+   "lift": true,
+   "year_built": "2021 (completed end 2021)",
+   "architect": "Six Degrees Architects",
+   "notable_features": "10-level mixed-use; red brick, textured concrete, metal sunscreens.",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin news: Exchange update (Dec 2022)",
+     "url": "https://www.curtin.edu.au/news/oasis-news/exchange-update/",
+     "primary": true
+    },
+    {
+     "title": "AIA awards archive: Building 420",
+     "url": "https://www.architecture.com.au/archives/awards/curtin-exchange-building-420-six-degrees-architects",
+     "primary": false
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "431",
+   "name": "UniLodge Twin Dolphin Hall",
+   "other_names": [],
+   "use": "Student accommodation; Tucker Fresh IGA, La Vita Cafe",
+   "zone": "Exchange precinct",
+   "map_grid": "H-9",
+   "lift": true,
+   "year_built": "2021 (completed end 2021)",
+   "architect": "Not individually confirmed (Exchange Stage 01 contributing architects: Wardle, Nettleton Tribe, Six Degrees; precinct architect Christou Design Group)",
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin news: Exchange update (Dec 2022)",
+     "url": "https://www.curtin.edu.au/news/oasis-news/exchange-update/",
+     "primary": true
+    },
+    {
+     "title": "AIA awards archive: Exchange Precinct Stage 01",
+     "url": "https://www.architecture.com.au/archives/awards/curtin-exchange-precinct-stage-01-christou-design-group-with-wardle-nettleton-tribe-and-six-degrees",
+     "primary": false
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "433",
+   "name": "St Catherine's College",
+   "other_names": [],
+   "use": "Student accommodation",
+   "zone": "Exchange precinct",
+   "map_grid": "H-7",
+   "lift": true,
+   "year_built": "2021 (completed end 2021)",
+   "architect": "Not individually confirmed (Exchange Stage 01 contributing architects: Wardle, Nettleton Tribe, Six Degrees; precinct architect Christou Design Group)",
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "Curtin news: Exchange update (Dec 2022)",
+     "url": "https://www.curtin.edu.au/news/oasis-news/exchange-update/",
+     "primary": true
+    },
+    {
+     "title": "AIA awards archive: Exchange Precinct Stage 01",
+     "url": "https://www.architecture.com.au/archives/awards/curtin-exchange-precinct-stage-01-christou-design-group-with-wardle-nettleton-tribe-and-six-degrees",
+     "primary": false
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "500",
+   "name": "Chemistry Precinct (Resources and Chemistry Precinct)",
+   "other_names": [],
+   "use": "Chemistry teaching and research; ChemCentre",
+   "zone": "Main campus",
+   "map_grid": "V-11",
+   "lift": true,
+   "year_built": "2009 (opened Nov 2009)",
+   "architect": "Not stated in sources found",
+   "notable_features": "$116M precinct with 100 laboratories; visible from Manning Road entry (inHerit).",
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 14873 Curtin University (Town of Victoria Park LHS)",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/de9a07a7-7eff-416d-a311-c2562798161a",
+     "primary": true
+    },
+    {
+     "title": "Curtin media release 13 Nov 2009",
+     "url": "https://www.curtin.edu.au/news/media-release/research-powerhouse-launched-at-curtin/",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "501",
+   "name": "School of Education",
+   "other_names": [],
+   "use": "Teaching",
+   "zone": "Main campus",
+   "map_grid": "R-12",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "502A",
+   "name": "Learning Spaces",
+   "other_names": [],
+   "use": "Teaching",
+   "zone": "Main campus",
+   "map_grid": "R-12",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "502B",
+   "name": "Health and Safety",
+   "other_names": [],
+   "use": "Administration",
+   "zone": "Main campus",
+   "map_grid": "R-12",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "502C",
+   "name": "Learning Spaces",
+   "other_names": [],
+   "use": "Teaching",
+   "zone": "Main campus",
+   "map_grid": "S-12",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": null
+  },
+  {
+   "number": "510",
+   "name": "Mushallah (Majid)",
+   "other_names": [],
+   "use": "Prayer space",
+   "zone": "Main campus",
+   "map_grid": "S-12",
+   "lift": true,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    }
+   ],
+   "notes": "Name as printed on the map."
+  },
+  {
+   "number": "601",
+   "name": "Faculty of Science and Engineering",
+   "other_names": [],
+   "use": null,
+   "zone": "Technology Park (adjacent)",
+   "map_grid": "TP6-6",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 02021 Technology Park: Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 02021 Technology Park",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/796fcebe-c36b-46de-aa27-4dbd183de57c",
+     "primary": true
+    }
+   ],
+   "notes": "Curtin-occupied building in Technology Park Bentley, shown on Curtin's map. Included in site scope (confirmed by Dylan, 1 Dec 2026)."
+  },
+  {
+   "number": "602",
+   "name": "Building 602",
+   "other_names": [],
+   "use": null,
+   "zone": "Technology Park (adjacent)",
+   "map_grid": "TP3-6",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 02021 Technology Park: Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 02021 Technology Park",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/796fcebe-c36b-46de-aa27-4dbd183de57c",
+     "primary": true
+    }
+   ],
+   "notes": "Curtin-occupied building in Technology Park Bentley, shown on Curtin's map. Included in site scope (confirmed by Dylan, 1 Dec 2026)."
+  },
+  {
+   "number": "603",
+   "name": "Building 603",
+   "other_names": [],
+   "use": null,
+   "zone": "Technology Park (adjacent)",
+   "map_grid": "TP6-9",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 02021 Technology Park: Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 02021 Technology Park",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/796fcebe-c36b-46de-aa27-4dbd183de57c",
+     "primary": true
+    }
+   ],
+   "notes": "Curtin-occupied building in Technology Park Bentley, shown on Curtin's map. Included in site scope (confirmed by Dylan, 1 Dec 2026)."
+  },
+  {
+   "number": "604",
+   "name": "Building 604 Unit 6",
+   "other_names": [],
+   "use": null,
+   "zone": "Technology Park (adjacent)",
+   "map_grid": "TP6-8",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 02021 Technology Park: Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 02021 Technology Park",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/796fcebe-c36b-46de-aa27-4dbd183de57c",
+     "primary": true
+    }
+   ],
+   "notes": "Curtin-occupied building in Technology Park Bentley, shown on Curtin's map. Included in site scope (confirmed by Dylan, 1 Dec 2026)."
+  },
+  {
+   "number": "605",
+   "name": "Financial Services",
+   "other_names": [],
+   "use": null,
+   "zone": "Technology Park (adjacent)",
+   "map_grid": "TP5-8",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 02021 Technology Park: Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 02021 Technology Park",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/796fcebe-c36b-46de-aa27-4dbd183de57c",
+     "primary": true
+    }
+   ],
+   "notes": "Curtin-occupied building in Technology Park Bentley, shown on Curtin's map. Included in site scope (confirmed by Dylan, 1 Dec 2026)."
+  },
+  {
+   "number": "609",
+   "name": "Building 609",
+   "other_names": [],
+   "use": null,
+   "zone": "Technology Park (adjacent)",
+   "map_grid": "TP4-9",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 02021 Technology Park: Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 02021 Technology Park",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/796fcebe-c36b-46de-aa27-4dbd183de57c",
+     "primary": true
+    }
+   ],
+   "notes": "Curtin-occupied building in Technology Park Bentley, shown on Curtin's map. Included in site scope (confirmed by Dylan, 1 Dec 2026)."
+  },
+  {
+   "number": "610",
+   "name": "Brodie Hall Building",
+   "other_names": [
+    "CRA Advanced Technical Development / Advanced Technology Building"
+   ],
+   "use": "Curtin Institute of Radio Astronomy (CIRA); WA School of Mines: Minerals, Energy and Chemical Engineering",
+   "zone": "Technology Park (adjacent)",
+   "map_grid": "TP4-6",
+   "lift": false,
+   "year_built": "1985 (designed mid-1980s)",
+   "architect": "Forbes and Fitzhardinge (Forbes & Fitzharding Woodland)",
+   "notable_features": "Early passive-solar lab building: stone masonry 'bookends' east and west, sunscreened full-height glazing north and south, open-plan lab with deep services void. RAIA WA award 1990, Triennial Architecture Medal 1993, RAIA WA Architecture Medal 1994; AIA WA 2025 Enduring Architecture award.",
+   "heritage": "Within inHerit place 02021 Technology Park: Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 02021 Technology Park",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/796fcebe-c36b-46de-aa27-4dbd183de57c",
+     "primary": true
+    },
+    {
+     "title": "CIRA visitor information",
+     "url": "https://research.curtin.edu.au/cira/?p=100",
+     "primary": true
+    },
+    {
+     "title": "AIA awards archive: Brodie Hall Building",
+     "url": "https://www.architecture.com.au/archives/awards/the-brodie-hall-building-previously-the-cra-advanced-technology-building",
+     "primary": false
+    }
+   ],
+   "notes": "Number pairing from CIRA visitor page ('Building 610, 1 Turner Avenue') and a Wikimedia Commons category title; inHerit names the building but not its number."
+  },
+  {
+   "number": "611",
+   "name": "Faculty of Science and Engineering",
+   "other_names": [],
+   "use": null,
+   "zone": "Technology Park (adjacent)",
+   "map_grid": "TP3-5",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 02021 Technology Park: Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 02021 Technology Park",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/796fcebe-c36b-46de-aa27-4dbd183de57c",
+     "primary": true
+    }
+   ],
+   "notes": "Curtin-occupied building in Technology Park Bentley, shown on Curtin's map. Included in site scope (confirmed by Dylan, 1 Dec 2026)."
+  },
+  {
+   "number": "612",
+   "name": "Faculty of Science and Engineering",
+   "other_names": [],
+   "use": null,
+   "zone": "Technology Park (adjacent)",
+   "map_grid": "TP3-5",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 02021 Technology Park: Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 02021 Technology Park",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/796fcebe-c36b-46de-aa27-4dbd183de57c",
+     "primary": true
+    }
+   ],
+   "notes": "Curtin-occupied building in Technology Park Bentley, shown on Curtin's map. Included in site scope (confirmed by Dylan, 1 Dec 2026)."
+  },
+  {
+   "number": "613",
+   "name": "AARC Building (Australian Resources Research Centre, ARRC)",
+   "other_names": [],
+   "use": "Shared CSIRO and Curtin resources research centre; 26 Dick Perry Avenue, Kensington",
+   "zone": "Technology Park (adjacent)",
+   "map_grid": "TP2-2",
+   "lift": false,
+   "year_built": "2001 (opened, per Business News)",
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 02021 Technology Park: Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 02021 Technology Park",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/796fcebe-c36b-46de-aa27-4dbd183de57c",
+     "primary": true
+    },
+    {
+     "title": "CSIRO: Kensington site (ARRC)",
+     "url": "https://www.atnf.csiro.au/resources/visiting/kensington/",
+     "primary": true
+    },
+    {
+     "title": "Business News (2001): Centre to foster culture of innovation",
+     "url": "https://businessnews.com.au/article/Centre-to-foster-culture-of-innovation",
+     "primary": false
+    }
+   ],
+   "notes": "Map spells it 'AARC'. Match to ARRC is inferred from name and Tech Park location. Wikipedia says ARRC was in the Western Precinct from 1987, which conflicts."
+  },
+  {
+   "number": "614",
+   "name": "Curtin Corrosion Centre",
+   "other_names": [],
+   "use": null,
+   "zone": "Technology Park (adjacent)",
+   "map_grid": "TP1-5",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 02021 Technology Park: Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 02021 Technology Park",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/796fcebe-c36b-46de-aa27-4dbd183de57c",
+     "primary": true
+    }
+   ],
+   "notes": "Curtin-occupied building in Technology Park Bentley, shown on Curtin's map. Included in site scope (confirmed by Dylan, 1 Dec 2026)."
+  },
+  {
+   "number": "616",
+   "name": "Building 616",
+   "other_names": [],
+   "use": null,
+   "zone": "Technology Park (adjacent)",
+   "map_grid": "TP7-6",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 02021 Technology Park: Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 02021 Technology Park",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/796fcebe-c36b-46de-aa27-4dbd183de57c",
+     "primary": true
+    }
+   ],
+   "notes": "Curtin-occupied building in Technology Park Bentley, shown on Curtin's map. Included in site scope (confirmed by Dylan, 1 Dec 2026)."
+  },
+  {
+   "number": "619",
+   "name": "Faculty of Science and Engineering",
+   "other_names": [],
+   "use": null,
+   "zone": "Technology Park (adjacent)",
+   "map_grid": "TP2-5",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 02021 Technology Park: Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 02021 Technology Park",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/796fcebe-c36b-46de-aa27-4dbd183de57c",
+     "primary": true
+    }
+   ],
+   "notes": "Curtin-occupied building in Technology Park Bentley, shown on Curtin's map. Included in site scope (confirmed by Dylan, 1 Dec 2026)."
+  },
+  {
+   "number": "620",
+   "name": "Digital & Technology Solutions (DTS)",
+   "other_names": [],
+   "use": null,
+   "zone": "Technology Park (adjacent)",
+   "map_grid": "TP6-5",
+   "lift": false,
+   "year_built": null,
+   "architect": null,
+   "notable_features": null,
+   "heritage": "Within inHerit place 02021 Technology Park: Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
+   "sources": [
+    {
+     "title": "Curtin Perth Campus Map v26 (19 Jan 2026), Curtin Properties",
+     "url": "https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/02/curtin-campus-map-v26.1.pdf",
+     "primary": true
+    },
+    {
+     "title": "inHerit place 02021 Technology Park",
+     "url": "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/796fcebe-c36b-46de-aa27-4dbd183de57c",
+     "primary": true
+    }
+   ],
+   "notes": "Curtin-occupied building in Technology Park Bentley, shown on Curtin's map. Included in site scope (confirmed by Dylan, 1 Dec 2026)."
+  }
+ ]
+}
