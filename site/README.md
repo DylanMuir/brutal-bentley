@@ -1,0 +1,31 @@
+# Website
+
+`site/build.py` turns the content in this repo into a static website in `_site/`. It reads `pages/`, `artwork-pages/`, `buildings.json`, `artworks.json` and `footprints-osm.geojson` and never writes to them, so rebuild after the content scripts run.
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 site/build.py
+python3 -m http.server -d _site 8000
+```
+
+Then open http://localhost:8000.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `build.py` | The generator: page templates, markdown parsing, citation flags, the "richest pages" score |
+| `config.json` | Site name and the photo upload endpoint (`null` until the backend exists) |
+| `static/style.css` | All styling |
+| `static/map.js` | Campus map (home and `/map/`) and the small map on each tour page |
+| `static/home.js` | Picks the random "Selected buildings" and "Selected artworks" on each visit |
+| `static/upload.js` | "Add a photo" on tour pages: reads EXIF GPS, checks distance, posts to the endpoint |
+
+## Notes
+
+- **Deploy.** `.github/workflows/pages.yml` builds and publishes on every push to `main`. In the GitHub repo, set Settings > Pages > Source to "GitHub Actions". All links are relative, so it works under a project path.
+- **Selected pages.** Each page gets a score: words of building-specific prose (shared context essays excluded), plus 120 per photo (up to 4) and 200 if the architect is named. The home page draws 4 at random from the top quarter of buildings with photos and the top half of artworks.
+- **Citations.** Numbered references are drawn as black (primary), outlined red (secondary), grey (further reading, not consulted) or hatched yellow `bg` (background or inference, unchecked). Artwork footnotes use the same colours.
+- **Images.** Photographs are hotlinked from Wikimedia Commons and Flickr. Images under a No Derivatives licence are never tinted; tinted ones say "Shown tinted" in the credit.
+- **Map.** Base tiles from tile.openstreetmap.org (fine for light use under the OSM tile policy; switch to a paid tile host if traffic grows). Building outlines from `footprints-osm.geojson`, ODbL.
+- **Photo location check.** `assets/subjects.json` gives each building's centre and an accepted radius (farthest footprint corner plus 120 m, at least 150 m); artworks use 120 m. The backend uses the same file.
