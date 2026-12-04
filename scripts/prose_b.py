@@ -213,7 +213,7 @@ P["408"] = dict(
 P["410"] = dict(
     lede="The Curtin Medical School, completed in 2016, is a sculptural five-storey building whose curved concrete facade is said to be inspired by a DNA fingerprint.",
     architect="The building was designed by GHD Design, the architectural arm of the engineering firm GHD, and built by Georgiou under a $40 million contract signed in July 2014 {ghd-410}{georgiou-410}.",
-    building=("The five-storey, 6,350 m2 building occupies a triangular site; it was completed in 2016 and opened by Premier Colin Barnett in 2017 {properties-b410}{plaques}. "
+    building=("The five-storey, 6,350 m2 building occupies a triangular site; it was completed in 2016 and opened by Premier Colin Barnett in 2017 {properties-b410}{plaques}{curtin-history}. Curtin's history records that the School was established to increase the number of doctors in the State and offered the only undergraduate medical degree in Western Australia {curtin-history}. "
               "Its mass follows the east and south boundaries, with a dramatic cantilever over the main entry at the apex, while the north-west facade curves around a courtyard {ghd-410}. "
               "Curved precast panels of coloured concrete with vertical shading fins form a facade that Curtin describes as \"inspired by a DNA fingerprint\" {properties-b410}. "
               "Inside, a large atrium links all five levels so that walking becomes the natural choice {properties-b410}, and exposed in-situ concrete beams are textured to match the neighbouring buildings {georgiou-410}."),
@@ -225,7 +225,7 @@ P["418"] = dict(
     lede="The School of Design and the Built Environment, completed in 2022, is the flagship of the Exchange precinct and one of the most awarded buildings on the campus.",
     architect=("The building was designed by Wardle (formerly John Wardle Architects) of Melbourne as design architect and principal consultant, with a team including John Wardle, Stefan Mee and Meaghan Dwyer; Christou Design Group was consulting architect, Lendlease the builder and Realm Studios the landscape architect {archau-dbe}{wardle-dbe}{buildings-json}. "
                "Wardle had already designed two of Australia's best-known architecture schools, the Kaurna Building at the University of South Australia (2006) and the Melbourne School of Design (2015, with NADAAA) {archau-dbe}."),
-    building=("The five-storey, 18,065 m2 building was begun in June 2019 and completed in February 2022 {buildings-json}{wardle-dbe}. "
+    building=("The five-storey, 18,065 m2 building was begun in June 2019 and completed in February 2022 {buildings-json}{wardle-dbe}. Curtin's history timeline instead says that the contract for the first stage of Exchange was awarded in 2019 and that construction began in August, starting with this building {curtin-history}. The June and August dates are not reconciled here. "
               "It is arranged around an external courtyard, so that its thin floor plates have light and views, often in two directions {archau-dbe}. "
               "An internal \"blue carpet\" circulation space runs through all levels, with pin-up surfaces for design reviews {archau-dbe}. "
               "The ground floor, with a makerspace, collaboration hub and exhibition space, is porous and street-like, and about 20 per cent of the floor area is let to industry tenants {archau-dbe}{wardle-dbe}. "

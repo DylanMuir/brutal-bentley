@@ -9,7 +9,7 @@ P = {}
 P["500"] = dict(
     lede="The Resources and Chemistry Precinct, opened in 2009, is a $116 million complex of 100 laboratories that marks the Manning Road entrance to the campus.",
     architect="No published source consulted for this draft names the architect of the precinct {buildings-json}.",
-    building=("The precinct was opened by Premier Colin Barnett on 13 November 2009 {news-rcp}. "
+    building=("The precinct was opened by Premier Colin Barnett on 13 November 2009 {news-rcp}. Curtin's history presents it as a collaboration between university, industry and community in the resources and energy field {curtin-history}. "
               "It contains exactly 100 laboratories, ten of them for teaching, and was funded with BHP Billiton and the State and Federal governments {news-rcp}. "
               "It also houses ChemCentre, the Western Australian Government's chemistry agency {buildings-json}{bg}. "
               "Curtin described it as incorporating art into the core of its design, with interactive \"electro-art\" installations {news-rcp-art}. "

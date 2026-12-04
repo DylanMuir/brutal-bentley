@@ -7,6 +7,7 @@ SOURCES = {
     # primary
     "inherit-14873": ("inHerit place 14873, Curtin University (Heritage Council of WA / Town of Victoria Park)", "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/de9a07a7-7eff-416d-a311-c2562798161a", True),
     "inherit-02021": ("inHerit place 02021, Technology Park", "https://inherit.dplh.wa.gov.au/public/inventory/printsinglerecord/796fcebe-c36b-46de-aa27-4dbd183de57c", True),
+    "curtin-history": ("Curtin University, History and timeline (curtin.edu.au, last modified 9 Sep 2026, accessed 4 Dec 2026)", "https://www.curtin.edu.au/about/history-facts/history/", True),
     "curtin-wait-history": ("Curtin University, history: Western Australian Institute of Technology", "https://www.curtin.edu.au/about/history-facts/history/western-australian-institute-technology/", True),
     "archives-vin-davies": ("Curtin Archives 50 Years, History makers: Vin Davies", "https://www.curtin.edu.au/archives/50years/history-makers/vin-davies/", True),
     "archives-library": ("Curtin Archives, The journey of the TL Robertson Library (2023)", "https://www.curtin.edu.au/archives/journey-of-the-tl-robertson-library/", True),

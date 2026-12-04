@@ -27,21 +27,21 @@ Each page has a lead paragraph, an "at a glance" table, sections on the architec
 | No. | Building | Photos | Architect named | Words |
 |---|---|---|---|---|
 | 003 | [Early Learning Centre](003-early-learning-centre.md) | 0 | no | 473 |
-| 004 | [Curtin FM](004-curtin-fm.md) | 1 | no | 773 |
-| 100 | [Chancellory](100-chancellory.md) | 3 | yes | 1000 |
-| 101 | [Research Office at Curtin](101-research-office-at-curtin.md) | 3 | no | 1229 |
-| 102 | [Curtin Connect](102-curtin-connect.md) | 3 | no | 1603 |
-| 103 | [Think Space](103-think-space.md) | 3 | no | 1257 |
-| 104 | [Building 104](104-building-104.md) | 3 | no | 1160 |
-| 105 | [T.L. Robertson Library](105-t-l-robertson-library.md) | 5 | yes | 2397 |
-| 106 | [Student Guild Precinct](106-student-guild-precinct.md) | 3 | yes | 1331 |
-| 107 | [Edinburgh Sports Pavilion](107-edinburgh-sports-pavilion.md) | 0 | no | 441 |
+| 004 | [Curtin FM](004-curtin-fm.md) | 1 | no | 846 |
+| 100 | [Chancellory](100-chancellory.md) | 3 | yes | 1079 |
+| 101 | [Research Office at Curtin](101-research-office-at-curtin.md) | 3 | no | 1324 |
+| 102 | [Curtin Connect](102-curtin-connect.md) | 3 | no | 1698 |
+| 103 | [Think Space](103-think-space.md) | 3 | no | 1352 |
+| 104 | [Building 104](104-building-104.md) | 3 | no | 1255 |
+| 105 | [T.L. Robertson Library](105-t-l-robertson-library.md) | 5 | yes | 2526 |
+| 106 | [Student Guild Precinct](106-student-guild-precinct.md) | 3 | yes | 1452 |
+| 107 | [Edinburgh Sports Pavilion](107-edinburgh-sports-pavilion.md) | 0 | no | 449 |
 | 108 | [Building 108](108-building-108.md) | 4 | yes | 805 |
-| 109 | [Building 109](109-building-109.md) | 3 | no | 783 |
+| 109 | [Building 109](109-building-109.md) | 3 | no | 844 |
 | 110 | [Operations and Maintenance](110-operations-and-maintenance.md) | 0 | no | 401 |
-| 111 | [Curtin Stadium and Geodesic Dome](111-curtin-stadium-and-geodesic-dome.md) | 5 | yes | 1216 |
-| 112 | [Sports Pavilion South Oval](112-sports-pavilion-south-oval.md) | 0 | no | 425 |
-| 113 | [Perth Hockey Stadium](113-perth-hockey-stadium.md) | 3 | yes | 639 |
+| 111 | [Curtin Stadium and Geodesic Dome](111-curtin-stadium-and-geodesic-dome.md) | 5 | yes | 1243 |
+| 112 | [Sports Pavilion South Oval](112-sports-pavilion-south-oval.md) | 0 | no | 433 |
+| 113 | [Perth Hockey Stadium](113-perth-hockey-stadium.md) | 3 | yes | 663 |
 | 114 | [Rotary House, Kurrajong Village](114-rotary-house-kurrajong-village.md) | 1 | no | 657 |
 | 115 | [Building 115](115-building-115.md) | 2 | no | 450 |
 | 116 | [Guild House](116-guild-house.md) | 2 | no | 589 |
@@ -59,54 +59,54 @@ Each page has a lead paragraph, an "at a glance" table, sections on the architec
 | 153 | [Building 153](153-building-153.md) | 2 | no | 410 |
 | 154 | [Building 154](154-building-154.md) | 0 | no | 385 |
 | 155 | [Building 155](155-building-155.md) | 0 | no | 385 |
-| 200A | [John Curtin Centre](200A-john-curtin-centre.md) | 3 | yes | 1137 |
+| 200A | [John Curtin Centre](200A-john-curtin-centre.md) | 3 | yes | 1279 |
 | 200B | [Professional Services Hub](200B-professional-services-hub.md) | 0 | no | 425 |
-| 201 | [Building 201](201-building-201.md) | 4 | yes | 1496 |
-| 202 | [Design and Art Precinct](202-design-and-art-precinct.md) | 3 | no | 1653 |
-| 203 | [Design and Art Precinct](203-design-and-art-precinct.md) | 0 | no | 1588 |
-| 204 | [Engineering / WA School of Mines](204-engineering-wa-school-of-mines.md) | 4 | no | 1242 |
-| 205 | [Chemical / Mechanical Engineering](205-chemical-mechanical-engineering.md) | 3 | no | 1140 |
-| 206 | [Civil Engineering](206-civil-engineering.md) | 1 | no | 1060 |
-| 207 | [Spatial Sciences](207-spatial-sciences.md) | 3 | no | 1100 |
-| 208 | [Faculty of Humanities, Curtin English](208-faculty-of-humanities-curtin-english.md) | 3 | no | 1128 |
-| 209 | [Faculty of Humanities](209-faculty-of-humanities.md) | 3 | no | 1090 |
-| 210 | [Elizabeth Jolley / Norman Dufty Lecture Theatre](210-elizabeth-jolley-norman-dufty-lecture-theatre.md) | 3 | no | 1283 |
-| 211 | [Centre for Aboriginal Studies](211-centre-for-aboriginal-studies.md) | 4 | no | 906 |
-| 212 | [Design and Art Precinct](212-design-and-art-precinct.md) | 2 | no | 1632 |
+| 201 | [Building 201](201-building-201.md) | 4 | yes | 1591 |
+| 202 | [Design and Art Precinct](202-design-and-art-precinct.md) | 3 | no | 1748 |
+| 203 | [Design and Art Precinct](203-design-and-art-precinct.md) | 0 | no | 1683 |
+| 204 | [Engineering / WA School of Mines](204-engineering-wa-school-of-mines.md) | 4 | no | 1337 |
+| 205 | [Chemical / Mechanical Engineering](205-chemical-mechanical-engineering.md) | 3 | no | 1235 |
+| 206 | [Civil Engineering](206-civil-engineering.md) | 1 | no | 1155 |
+| 207 | [Spatial Sciences](207-spatial-sciences.md) | 3 | no | 1195 |
+| 208 | [Faculty of Humanities, Curtin English](208-faculty-of-humanities-curtin-english.md) | 3 | no | 1223 |
+| 209 | [Faculty of Humanities](209-faculty-of-humanities.md) | 3 | no | 1185 |
+| 210 | [Elizabeth Jolley / Norman Dufty Lecture Theatre](210-elizabeth-jolley-norman-dufty-lecture-theatre.md) | 3 | no | 1378 |
+| 211 | [Centre for Aboriginal Studies](211-centre-for-aboriginal-studies.md) | 4 | no | 1002 |
+| 212 | [Design and Art Precinct](212-design-and-art-precinct.md) | 2 | no | 1727 |
 | 213 | [Tim Winton Lecture Theatre](213-tim-winton-lecture-theatre.md) | 3 | no | 794 |
 | 215 | [Engineering Pavilion](215-engineering-pavilion.md) | 3 | yes | 900 |
 | 216 | [Lyn Beazley Academy](216-lyn-beazley-academy.md) | 3 | yes | 738 |
 | 217 | [Cycle Hub](217-cycle-hub.md) | 1 | yes | 831 |
-| 300 | [Life Sciences Building](300-life-sciences-building.md) | 2 | no | 1093 |
-| 301 | [Physical Sciences: John de Laeter Centre](301-physical-sciences-john-de-laeter-centre.md) | 2 | yes | 1379 |
-| 302 | [Davis Building, Hayman Theatre, Phillips Theatre](302-davis-building-hayman-theatre-phillips-theatre.md) | 3 | yes | 1695 |
-| 303 | [Vin Davies Building](303-vin-davies-building.md) | 3 | yes | 1421 |
+| 300 | [Life Sciences Building](300-life-sciences-building.md) | 2 | no | 1188 |
+| 301 | [Physical Sciences: John de Laeter Centre](301-physical-sciences-john-de-laeter-centre.md) | 2 | yes | 1474 |
+| 302 | [Davis Building, Hayman Theatre, Phillips Theatre](302-davis-building-hayman-theatre-phillips-theatre.md) | 3 | yes | 1790 |
+| 303 | [Vin Davies Building](303-vin-davies-building.md) | 3 | yes | 1516 |
 | 304 | [Centre for Crop and Disease Management](304-centre-for-crop-and-disease-management.md) | 3 | yes | 841 |
-| 305 | [Curtin Medical Research Institute (Curtin MRI)](305-curtin-medical-research-institute-curtin-mri.md) | 2 | yes | 1565 |
-| 306 | [Building 306](306-building-306.md) | 1 | no | 1066 |
-| 307 | [Watson Lecture Theatres](307-watson-lecture-theatres.md) | 3 | no | 1191 |
-| 308 | [Building 308](308-building-308.md) | 1 | no | 1066 |
-| 309 | [Digital and Technology Solutions](309-digital-and-technology-solutions.md) | 3 | no | 1105 |
-| 310 | [Curtin enAble Institute](310-curtin-enable-institute.md) | 2 | no | 1084 |
-| 311 | [Applied Science](311-applied-science.md) | 3 | no | 1124 |
-| 312 | [Geology](312-geology.md) | 3 | no | 775 |
-| 314 | [New Technologies](314-new-technologies.md) | 3 | yes | 843 |
+| 305 | [Curtin Medical Research Institute (Curtin MRI)](305-curtin-medical-research-institute-curtin-mri.md) | 2 | yes | 1660 |
+| 306 | [Building 306](306-building-306.md) | 1 | no | 1161 |
+| 307 | [Watson Lecture Theatres](307-watson-lecture-theatres.md) | 3 | no | 1286 |
+| 308 | [Building 308](308-building-308.md) | 1 | no | 1161 |
+| 309 | [Digital and Technology Solutions](309-digital-and-technology-solutions.md) | 3 | no | 1200 |
+| 310 | [Curtin enAble Institute](310-curtin-enable-institute.md) | 2 | no | 1179 |
+| 311 | [Applied Science](311-applied-science.md) | 3 | no | 1219 |
+| 312 | [Geology](312-geology.md) | 3 | no | 836 |
+| 314 | [New Technologies](314-new-technologies.md) | 3 | yes | 904 |
 | 316 | [B316 Sciences](316-b316-sciences.md) | 2 | yes | 822 |
-| 400 | [Curtin School of Population Health](400-curtin-school-of-population-health.md) | 1 | no | 1065 |
-| 401 | [Curtin School of Allied Health](401-curtin-school-of-allied-health.md) | 3 | no | 1201 |
-| 402 | [Curtin Business School (Business and Administration Building)](402-curtin-business-school-business-and-administration-building.md) | 3 | yes | 1198 |
-| 403 | [Ken Hall Lecture Theatre](403-ken-hall-lecture-theatre.md) | 2 | no | 1161 |
-| 404 | [Curtin Health and Wellness Centre Clinics](404-curtin-health-and-wellness-centre-clinics.md) | 3 | no | 1072 |
-| 405 | [Curtin School of Nursing](405-curtin-school-of-nursing.md) | 0 | no | 1097 |
-| 407 | [Curtin Business School](407-curtin-business-school.md) | 2 | no | 1087 |
+| 400 | [Curtin School of Population Health](400-curtin-school-of-population-health.md) | 1 | no | 1160 |
+| 401 | [Curtin School of Allied Health](401-curtin-school-of-allied-health.md) | 3 | no | 1296 |
+| 402 | [Curtin Business School (Business and Administration Building)](402-curtin-business-school-business-and-administration-building.md) | 3 | yes | 1293 |
+| 403 | [Ken Hall Lecture Theatre](403-ken-hall-lecture-theatre.md) | 2 | no | 1256 |
+| 404 | [Curtin Health and Wellness Centre Clinics](404-curtin-health-and-wellness-centre-clinics.md) | 3 | no | 1167 |
+| 405 | [Curtin School of Nursing](405-curtin-school-of-nursing.md) | 0 | no | 1192 |
+| 407 | [Curtin Business School](407-curtin-business-school.md) | 2 | no | 1182 |
 | 408 | [Building 408](408-building-408.md) | 3 | no | 757 |
-| 410 | [Curtin Medical School](410-curtin-medical-school.md) | 4 | yes | 844 |
-| 418 | [School of Design and the Built Environment](418-school-of-design-and-the-built-environment.md) | 3 | yes | 1250 |
-| 420 | [Curtin Exchange Building 420](420-curtin-exchange-building-420.md) | 3 | yes | 726 |
-| 431 | [UniLodge Twin Dolphin Hall](431-unilodge-twin-dolphin-hall.md) | 3 | yes | 900 |
-| 433 | [St Catherine's College](433-st-catherine-s-college.md) | 3 | yes | 974 |
-| 500 | [Chemistry Precinct (Resources and Chemistry Precinct)](500-chemistry-precinct-resources-and-chemistry-precinct.md) | 3 | no | 780 |
-| 501 | [School of Education](501-school-of-education.md) | 1 | no | 1069 |
+| 410 | [Curtin Medical School](410-curtin-medical-school.md) | 4 | yes | 875 |
+| 418 | [School of Design and the Built Environment](418-school-of-design-and-the-built-environment.md) | 3 | yes | 1346 |
+| 420 | [Curtin Exchange Building 420](420-curtin-exchange-building-420.md) | 3 | yes | 784 |
+| 431 | [UniLodge Twin Dolphin Hall](431-unilodge-twin-dolphin-hall.md) | 3 | yes | 958 |
+| 433 | [St Catherine's College](433-st-catherine-s-college.md) | 3 | yes | 1032 |
+| 500 | [Chemistry Precinct (Resources and Chemistry Precinct)](500-chemistry-precinct-resources-and-chemistry-precinct.md) | 3 | no | 801 |
+| 501 | [School of Education](501-school-of-education.md) | 1 | no | 1164 |
 | 502A | [Learning Spaces](502A-learning-spaces.md) | 1 | no | 625 |
 | 502B | [Health and Safety](502B-health-and-safety.md) | 1 | no | 630 |
 | 502C | [Learning Spaces](502C-learning-spaces.md) | 1 | no | 622 |

@@ -12,6 +12,7 @@ Last updated 1 Dec 2026. Files: `buildings.json` (for the site) and `buildings.c
 - Curtin University Archives: all posts and pages on the archives site and the 50 Years site.
 - Curtin Properties: every project page and all 158 news posts and pages.
 - Curtin news releases (site search by building name and number).
+- Curtin's History and timeline page (accessed 4 Dec 2026). Notes, citation and conflicts are in `sources/curtin-history-timeline.md`.
 - inHerit: only four places cover the campus area: 14873 Curtin University (whole campus), 27333 Perth Hockey Stadium, 03523 McKay Street Primary School (fmr) and 02021 Technology Park. No building is on the State Register, and there are no other individual building records.
 
 ## Key findings

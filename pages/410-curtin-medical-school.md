@@ -23,7 +23,7 @@ The building was designed by GHD Design, the architectural arm of the engineerin
 
 ## The building
 
-The five-storey, 6,350 m2 building occupies a triangular site; it was completed in 2016 and opened by Premier Colin Barnett in 2017 [3, 4]. Its mass follows the east and south boundaries, with a dramatic cantilever over the main entry at the apex, while the north-west facade curves around a courtyard [1]. Curved precast panels of coloured concrete with vertical shading fins form a facade that Curtin describes as "inspired by a DNA fingerprint" [3]. Inside, a large atrium links all five levels so that walking becomes the natural choice [3], and exposed in-situ concrete beams are textured to match the neighbouring buildings [2].
+The five-storey, 6,350 m2 building occupies a triangular site; it was completed in 2016 and opened by Premier Colin Barnett in 2017 [3, 4, 5]. Curtin's history records that the School was established to increase the number of doctors in the State and offered the only undergraduate medical degree in Western Australia [5]. Its mass follows the east and south boundaries, with a dramatic cantilever over the main entry at the apex, while the north-west facade curves around a courtyard [1]. Curved precast panels of coloured concrete with vertical shading fins form a facade that Curtin describes as "inspired by a DNA fingerprint" [3]. Inside, a large atrium links all five levels so that walking becomes the natural choice [3], and exposed in-situ concrete beams are textured to match the neighbouring buildings [2].
 
 ## Architectural and historical context
 
@@ -31,11 +31,11 @@ The Medical School combines two tendencies of recent Australian architecture: ex
 
 ### Sustainability, transparency and the learning campus, 2000 to the present
 
-Australian university architecture since 2000 has been shaped by three intertwined forces. The first is environmental performance. The Green Building Council of Australia was founded in 2002 and launched its Green Star rating tools the following year, and star ratings soon became a standard measure of ambition for public and institutional buildings [bg]. The second is a change in teaching and learning. As lectures moved online and students spent more time working together, universities invested in atria, learning commons and informal study spaces in place of tiered lecture halls and corridors of offices [bg]. The third is a wish to make research and the building itself visible, expressed in phrases such as "science on display" and "living laboratory" [5, 6, 7].
+Australian university architecture since 2000 has been shaped by three intertwined forces. The first is environmental performance. The Green Building Council of Australia was founded in 2002 and launched its Green Star rating tools the following year, and star ratings soon became a standard measure of ambition for public and institutional buildings [bg]. The second is a change in teaching and learning. As lectures moved online and students spent more time working together, universities invested in atria, learning commons and informal study spaces in place of tiered lecture halls and corridors of offices [bg]. The third is a wish to make research and the building itself visible, expressed in phrases such as "science on display" and "living laboratory" [6, 7, 8].
 
-Curtin's recent buildings follow these lines closely. The Engineering Pavilion (2010) was the University's first building rated 5 Star Green Star and was conceived as a teaching instrument in its own right [6]. The Building 304 research facility (2016) puts its laboratories behind floor-to-ceiling glass [5], the Medical School (2016) links all five levels with an atrium that makes walking the first choice [3], and the refurbished Robertson Library (2023) and the School of Design and the Built Environment (2022) both achieved 6 Star Green Star ratings [8, 7]. The B316 Sciences building, due in 2027, is solar powered and targets the same rating [9].
+Curtin's recent buildings follow these lines closely. The Engineering Pavilion (2010) was the University's first building rated 5 Star Green Star and was conceived as a teaching instrument in its own right [7]. The Building 304 research facility (2016) puts its laboratories behind floor-to-ceiling glass [6], the Medical School (2016) links all five levels with an atrium that makes walking the first choice [3], and the refurbished Robertson Library (2023) and the School of Design and the Built Environment (2022) both achieved 6 Star Green Star ratings [9, 8]. The B316 Sciences building, due in 2027, is solar powered and targets the same rating [10].
 
-A further theme is what to do with the buildings of the 1960s and 1970s. Across Australia many postwar campus buildings are being earmarked for demolition, a trend that architectural historians Hannah Lewi and Cameron Logan have warned risks erasing an important chapter of national history [10]. Curtin has combined new construction with the adaptive reuse of its WAIT-era fabric: the conversion of the 1960s Chemistry building into the CHIRI research precinct (2012), the "Relife" of the Design and Art Precinct (2021), the Hayman Theatre upgrade and the library refurbishment [11, 12, 13, 8]. The jury that gave the library the 2024 AIA WA Award for Sustainable Architecture singled out the lower embodied carbon of retaining and refreshing an existing building [14].
+A further theme is what to do with the buildings of the 1960s and 1970s. Across Australia many postwar campus buildings are being earmarked for demolition, a trend that architectural historians Hannah Lewi and Cameron Logan have warned risks erasing an important chapter of national history [11]. Curtin has combined new construction with the adaptive reuse of its WAIT-era fabric: the conversion of the 1960s Chemistry building into the CHIRI research precinct (2012), the "Relife" of the Design and Art Precinct (2021), the Hayman Theatre upgrade and the library refurbishment [12, 13, 14, 9]. The jury that gave the library the 2024 AIA WA Award for Sustainable Architecture singled out the lower embodied carbon of retaining and refreshing an existing building [15].
 
 ## Further photographs
 
@@ -57,20 +57,21 @@ A further theme is what to do with the buildings of the 1960s and 1970s. Across 
 
 - [3] [Curtin Properties, Building 410](https://properties.curtin.edu.au/?p=775)
 - [4] [Building plaques photographed on Wikimedia Commons (plaque text is the primary record; date read from photo or Commons description)](https://commons.wikimedia.org/wiki/Category:Plaques_at_Curtin_University)
-- [5] [Curtin Properties, Building 304 Research Facility](https://properties.curtin.edu.au/project/304-research-facility/)
-- [8] [Curtin Properties, TL Robertson Library Refurbishment](https://properties.curtin.edu.au/?p=4207)
-- [9] [Curtin Properties, B316 Sciences Building](https://properties.curtin.edu.au/?p=5476)
-- [11] [Curtin media release, Prime Minister opens Curtin's $35M Biosciences Research Precinct (5 Sep 2012)](https://www.curtin.edu.au/news/media-release/prime-minister-opens-curtins-35m-biosciences-research-precinct/)
-- [12] [Curtin Properties, Design and Art Precinct Relife](https://properties.curtin.edu.au/project/design-art-precinct)
+- [5] [Curtin University, History and timeline (curtin.edu.au, last modified 9 Sep 2026, accessed 4 Dec 2026)](https://www.curtin.edu.au/about/history-facts/history/)
+- [6] [Curtin Properties, Building 304 Research Facility](https://properties.curtin.edu.au/project/304-research-facility/)
+- [9] [Curtin Properties, TL Robertson Library Refurbishment](https://properties.curtin.edu.au/?p=4207)
+- [10] [Curtin Properties, B316 Sciences Building](https://properties.curtin.edu.au/?p=5476)
+- [12] [Curtin media release, Prime Minister opens Curtin's $35M Biosciences Research Precinct (5 Sep 2012)](https://www.curtin.edu.au/news/media-release/prime-minister-opens-curtins-35m-biosciences-research-precinct/)
+- [13] [Curtin Properties, Design and Art Precinct Relife](https://properties.curtin.edu.au/project/design-art-precinct)
 
 **Secondary sources**
 
 - [1] [GHD, Curtin University Medical School Building 410 (designer's project page)](https://ghd.com/projects/curtin-university-medical-school-building-410)
 - [2] [Georgiou, Curtin Medical Teaching Facility (Bld 410) (builder's project page)](https://www.georgiou.com.au/project/curtin-university-building-410/)
-- [6] [TRCB, Curtin University The Engineering Pavilion B215 (architect's project page)](https://www.trcb.com.au/projects/curtin-university-the-engineering-pavilion-b215)
-- [7] [Wardle, School of Design & the Built Environment (architect's project page)](https://wardle.studio/projects/school-of-design-built-environment)
-- [10] [Hannah Lewi and Cameron Logan, '175 years of university architecture reflects Australian history', ArchitectureAU, 30 Sep 2026](https://architectureau.com/articles/175-years-of-university-architecture-reflects-australian-history-we-shouldnt-let-that-history-be-lost/)
-- [13] [Australian Institute of Architects, Hayman Theatre Upgrade, With Architecture Studio (2021 awards entry)](https://www.architecture.com.au/?p=40300)
-- [14] [Australian Institute of Architects, TL Robertson Library Refurbishment (2024 awards)](https://www.architecture.com.au/archives/awards/tl-robertson-library-refurbishment-hames-sharley-and-schmidt-hammer-lassen-architects-in-association)
+- [7] [TRCB, Curtin University The Engineering Pavilion B215 (architect's project page)](https://www.trcb.com.au/projects/curtin-university-the-engineering-pavilion-b215)
+- [8] [Wardle, School of Design & the Built Environment (architect's project page)](https://wardle.studio/projects/school-of-design-built-environment)
+- [11] [Hannah Lewi and Cameron Logan, '175 years of university architecture reflects Australian history', ArchitectureAU, 30 Sep 2026](https://architectureau.com/articles/175-years-of-university-architecture-reflects-australian-history-we-shouldnt-let-that-history-be-lost/)
+- [14] [Australian Institute of Architects, Hayman Theatre Upgrade, With Architecture Studio (2021 awards entry)](https://www.architecture.com.au/?p=40300)
+- [15] [Australian Institute of Architects, TL Robertson Library Refurbishment (2024 awards)](https://www.architecture.com.au/archives/awards/tl-robertson-library-refurbishment-hames-sharley-and-schmidt-hammer-lassen-architects-in-association)
 
 **Notes on sourcing.** Numbers in square brackets refer to the sources above. [bg] marks statements drawn from the compiler's general architectural and historical knowledge, or from inference, rather than from a source consulted for this page; these should be checked before publication. Photographs are from Wikimedia Commons under the licences shown and must be credited as given. The context essays under "Architectural and historical context" are shared by all buildings of the same period or type.

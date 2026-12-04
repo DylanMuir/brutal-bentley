@@ -35,7 +35,7 @@ By the mid-1970s the confidence that had carried Brutalism through the campus bo
 
 In Australia these currents produced a varied architecture of face brick, pitched roofs, verandahs and symbolic gestures, which Apperly, Irving and Reynolds grouped under late twentieth-century styles such as Post-Modern, Late Modern and "Australian Nostalgic" [6]. Kenneth Frampton's essay "Towards a Critical Regionalism" (1983) gave the period a theoretical frame, calling for buildings that respond to local climate, light, topography and culture while resisting both universal modernism and scenographic historicism [7]. In Western Australia, the architectural historian John Taylor has described Tony Brand, one of the architects of this period at Bentley, as a "Western Australian Contextual Modernist" [8].
 
-At Bentley the period coincided with WAIT's transformation into Curtin University of Technology in 1986-87 and with steady growth, from about 12,000 students in 1979 to almost 15,000 in 1989 [9, 10]. The buildings of these decades, including the Geology building (1990), the New Technologies building (1993), the Centre for Aboriginal Studies (1994) and the John Curtin Centre (1994-98), move away from raw concrete toward patterned and polychrome brick, symbolic plan forms and civic set pieces [bg]. They keep, however, the face brick that ties them to the first WAIT buildings, so that the campus reads as a continuous fabric despite its changes of idiom [bg].
+At Bentley the period coincided with WAIT's transformation into a university. The WAIT Amendment Act was passed on 3 December 1986, and in 1987 WAIT began operating as Curtin University of Technology, which Curtin describes as Australia's first university of technology [9]. It was also a period of steady growth, from about 12,000 students in 1979 to almost 15,000 in 1989 [10, 11]. The buildings of these decades, including the Geology building (1990), the New Technologies building (1993), the Centre for Aboriginal Studies (1994) and the John Curtin Centre (1994-98), move away from raw concrete toward patterned and polychrome brick, symbolic plan forms and civic set pieces [bg]. Curtin's own history marks the John Curtin Centre, which it dates to 1997, as the building that introduced a signature "red brick" architectural style to the University [9]. They keep, however, the face brick that ties them to the first WAIT buildings, so that the campus reads as a continuous fabric despite its changes of idiom [bg].
 
 ## Further photographs
 
@@ -54,8 +54,9 @@ At Bentley the period coincided with WAIT's transformation into Curtin Universit
 - [1] [Existing project dataset buildings.json (see its own sources per building)](../buildings.json)
 - [2] [Building plaques photographed on Wikimedia Commons (plaque text is the primary record; date read from photo or Commons description)](https://commons.wikimedia.org/wiki/Category:Plaques_at_Curtin_University)
 - [3] [Photographs of the building on Wikimedia Commons (compiler's visual observation)](https://commons.wikimedia.org/wiki/Category:Curtin_University)
-- [9] [Curtin University, history: Western Australian Institute of Technology](https://www.curtin.edu.au/about/history-facts/history/western-australian-institute-technology/)
-- [10] [Curtin Library 40th anniversary history, 1981-1991: The building, facilities and spaces](https://john.curtin.edu.au/40thanniversary/1981-1991_building.html)
+- [9] [Curtin University, History and timeline (curtin.edu.au, last modified 9 Sep 2026, accessed 4 Dec 2026)](https://www.curtin.edu.au/about/history-facts/history/)
+- [10] [Curtin University, history: Western Australian Institute of Technology](https://www.curtin.edu.au/about/history-facts/history/western-australian-institute-technology/)
+- [11] [Curtin Library 40th anniversary history, 1981-1991: The building, facilities and spaces](https://john.curtin.edu.au/40thanniversary/1981-1991_building.html)
 
 **Secondary sources**
 

@@ -23,7 +23,7 @@ The stadium was designed by Hobbs, Winning, Leighton and Partners, who were plan
 
 ## The building
 
-The Perth Hockey Stadium was officially opened on 8 April 1979, with Australia and Pakistan contesting the final of the opening tournament [1]. It comprised an administration building, two synthetic pitches and seating for up to 6,000 spectators [4]. inHerit lists it as a separate place within the campus record (place 27333) [4]. Photographs show the bright blue synthetic pitch framed by a grandstand and floodlight towers [5].
+The stadium opened as the Commonwealth Hockey Stadium and only later became known as the Perth Hockey Stadium [4]. It was officially opened on 8 April 1979, with Australia and Pakistan contesting the final of the opening tournament [1]. It comprised an administration building, two synthetic pitches and seating for up to 6,000 spectators [5]. inHerit lists it as a separate place within the campus record (place 27333) [5]. Photographs show the bright blue synthetic pitch framed by a grandstand and floodlight towers [6].
 
 ## Architectural and historical context
 
@@ -31,7 +31,7 @@ Synthetic turf transformed hockey in the 1970s, and its adoption for the 1976 Mo
 
 ### Sport and recreation at Bentley
 
-Sport has been part of the Bentley campus since the WAIT years, when ovals and playing fields were laid out alongside the teaching buildings [bg]. The late 1970s brought two buildings of wider significance. The Perth Hockey Stadium, opened in April 1979, was the first stadium of its type in the Southern Hemisphere, with synthetic pitches at a time when international hockey was moving off grass [1, bg]. In the same years Harler Dunne Group Architects built the campus's aluminium geodesic dome, a structure in the lineage of Richard Buckminster Fuller, whose lightweight, prefabricated domes had become an emblem of 1960s technological optimism [6, bg]. In 2009 the $27 million Curtin Stadium added a large multipurpose hall for sport, graduations and examinations [7], and in April 2026 the Dome and Stadium Precinct reopened with the dome reimagined as a pavilion [6, 4]. The smaller sports pavilions on the ovals belong to a long Australian tradition of club pavilions: simple shelters for change rooms, stores and spectators facing the field [bg].
+Sport has been part of the Bentley campus since the WAIT years, when ovals and playing fields were laid out alongside the teaching buildings [bg]. The late 1970s brought two buildings of wider significance. The Perth Hockey Stadium, opened in April 1979 as the Commonwealth Hockey Stadium [4], was the first stadium of its type in the Southern Hemisphere, with synthetic pitches at a time when international hockey was moving off grass [1, bg]. In the same years Harler Dunne Group Architects built the campus's aluminium geodesic dome, a structure in the lineage of Richard Buckminster Fuller, whose lightweight, prefabricated domes had become an emblem of 1960s technological optimism [7, bg]. In 2009 the $27 million Curtin Stadium added a large multipurpose hall for sport, graduations and examinations [8], and in April 2026 the Dome and Stadium Precinct reopened with the dome reimagined as a pavilion [7, 5]. The smaller sports pavilions on the ovals belong to a long Australian tradition of club pavilions: simple shelters for change rooms, stores and spectators facing the field [bg].
 
 ## Further photographs
 
@@ -48,10 +48,11 @@ Sport has been part of the Bentley campus since the WAIT years, when ovals and p
 **Primary sources**
 
 - [1] [Curtin Archives, Perth Hockey Stadium opening](https://www.curtin.edu.au/archives/perth-hockey-stadium-opening/)
-- [4] [Existing project dataset buildings.json (see its own sources per building)](../buildings.json)
-- [5] [Photographs of the building on Wikimedia Commons (compiler's visual observation)](https://commons.wikimedia.org/wiki/Category:Curtin_University)
-- [6] [Curtin Properties, Dome and Stadium Precinct](https://properties.curtin.edu.au/project/project-dome-and-stadium-precinct/)
-- [7] [Curtin media release, Multi-million dollar sports stadium opens at Curtin (23 Oct 2009)](https://www.curtin.edu.au/news/media-release/multi-million-dollar-sports-stadium-opens-at-curtin/)
+- [4] [Curtin University, History and timeline (curtin.edu.au, last modified 9 Sep 2026, accessed 4 Dec 2026)](https://www.curtin.edu.au/about/history-facts/history/)
+- [5] [Existing project dataset buildings.json (see its own sources per building)](../buildings.json)
+- [6] [Photographs of the building on Wikimedia Commons (compiler's visual observation)](https://commons.wikimedia.org/wiki/Category:Curtin_University)
+- [7] [Curtin Properties, Dome and Stadium Precinct](https://properties.curtin.edu.au/project/project-dome-and-stadium-precinct/)
+- [8] [Curtin media release, Multi-million dollar sports stadium opens at Curtin (23 Oct 2009)](https://www.curtin.edu.au/news/media-release/multi-million-dollar-sports-stadium-opens-at-curtin/)
 
 **Secondary sources**
 
