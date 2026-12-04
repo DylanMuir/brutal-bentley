@@ -186,7 +186,7 @@
    "zone": "Main campus",
    "map_grid": "M-13",
    "lift": true,
-   "year_built": "1972 (opened 16 Sep 1972; stage two extensions 1989-1992; refurbished 2020-2023, reopened Feb 2023)",
+   "year_built": "1971-1972 (official opening 16 Sep 1972 per library histories; 1971 per Curtin history timeline; stage two extensions 1989-1992; refurbished 2020-2023, reopened Feb 2023)",
    "architect": "Original: Vin Davies / Public Works Department architects. Refurbishment: Hames Sharley with Schmidt Hammer Lassen Architects",
    "notable_features": "Brutalist; refurbishment added atrium with study stairs, new seventh level, glazed and perforated weathering-steel skin; 6 Star Green Star Design. AIA WA 2024 Sustainable Architecture Award; UDIA WA 2024 award.",
    "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. Named in inHerit description as an original Brutalist building.",
@@ -237,7 +237,7 @@
      "primary": true
     }
    ],
-   "notes": "Archives: PWD architects designed it to be flexible; original entrance on level 3 (NW), moved to level 2 south side in 1992 extensions ($15.3M). Curtin Properties (2024) credits 'Vin Davies' original Brutalist design'. CONFLICT: Curtin history timeline (and Archives' Robertson profile) say the library opened in 1971, with the Computer Centre; Archives library history and Library 40th anniversary history give the official opening as 16 Sep 1972."
+   "notes": "Archives: PWD architects designed it to be flexible; original entrance on level 3 (NW), moved to level 2 south side in 1992 extensions ($15.3M). Curtin Properties (2024) credits 'Vin Davies' original Brutalist design'. Opening given as 1971-1972 (decision 4 Dec 2026): Curtin history timeline and Archives' Robertson profile say 1971; Archives library history and Library 40th anniversary history give the official opening as 16 Sep 1972. Both are cited."
   },
   {
    "number": "106",
@@ -864,7 +864,7 @@
    "zone": "Main campus",
    "map_grid": "O-10",
    "lift": true,
-   "year_built": "Construction from Oct 1994; foundation stone Nov 1997 (opening date to confirm)",
+   "year_built": "Construction from Oct 1994; foundation stone Nov 1997; opened 1997-1998",
    "architect": "Brand, Deykin & Hay",
    "notable_features": "Two-hectare sloping site; colonnade (Whitlam Walk) to the Chancellery.",
    "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
@@ -885,7 +885,7 @@
      "primary": true
     }
    ],
-   "notes": "CONFLICT (minor): Curtin history timeline says the John Curtin Centre opened in 1997 and introduced a signature 'red brick' style; JCPML says the foundation stone was laid Nov 1997 and the library opened to the public 20 Feb 1998."
+   "notes": "Opening given as 1997-1998 (decision 4 Dec 2026): Curtin history timeline says the John Curtin Centre opened in 1997 and introduced a signature 'red brick' style; JCPML says the foundation stone was laid Nov 1997 and the library opened to the public 20 Feb 1998."
   },
   {
    "number": "200B",
@@ -1901,7 +1901,7 @@
    "zone": "Exchange precinct",
    "map_grid": "H-11",
    "lift": true,
-   "year_built": "2022 (commenced Jun 2019, completed Feb 2022)",
+   "year_built": "2022 (commenced 2019, completed Feb 2022)",
    "architect": "John Wardle Architects (Wardle)",
    "notable_features": "Pedagogical 'living laboratory' with makerspace and exhibition area. AIA WA 2023 Hillson Beasley Award (Educational), Interior and Sustainable awards; AILA 2023 awards.",
    "heritage": "Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed.",
@@ -1927,7 +1927,7 @@
      "primary": true
     }
    ],
-   "notes": "CONFLICT: Curtin history timeline says Exchange construction began in August 2019, starting with this building; year_built here (and Wardle) say commenced June 2019."
+   "notes": "Construction start given as 2019 (decision 4 Dec 2026): Curtin history timeline says August 2019; earlier data said June 2019."
   },
   {
    "number": "420",

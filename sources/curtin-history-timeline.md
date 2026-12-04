@@ -40,6 +40,8 @@ From the WAIT chapter (`curtin-wait-history`), also woven in: the Martin Report 
 
 ## Conflicts with existing content
 
+**Resolved by Dylan, 4 Dec 2026:** the pages now give the library's opening as 1971-1972 and the John Curtin Centre's as 1997-1998, citing the sources on both sides, and the Design and Built Environment building's start of construction as 2019. The notes below record what each source says.
+
 1. **Robertson Library (105) opening year.** The timeline says 1971. The Archives' Robertson profile also says 1971, but the Archives' library history and the Library's 40th anniversary history give the official opening as 16 September 1972 (opened by Premier John Tonkin). Work only began early in 1970. The page now states both and leaves it unresolved. Asking the Curtin Archives would settle it.
 2. **John Curtin Centre (100, 200A) opening year.** The timeline says 1997. JCPML's history gives the foundation stone as November 1997 and the library's public opening as 20 February 1998. The pages keep "1994-98" and note the difference.
 3. **School of Design and the Built Environment (418) start of construction.** The timeline says construction of Exchange began in August 2019 with this building. The existing data in buildings.json says work commenced in June 2019. Possibly site works versus main construction; not reconciled.

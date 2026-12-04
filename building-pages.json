@@ -471,7 +471,7 @@
   {
    "number": "105",
    "name": "T.L. Robertson Library",
-   "year_built": "1972 (opened 16 Sep 1972; stage two extensions 1989-1992; refurbished 2020-2023, reopened Feb 2023)",
+   "year_built": "1971-1972 (official opening 16 Sep 1972 per library histories; 1971 per Curtin history timeline; stage two extensions 1989-1992; refurbished 2020-2023, reopened Feb 2023)",
    "sections": {
     "architect": {
      "text": "Stage one: Vin Davies of the PWD, with input on the brief from Tom Oakley and L. McGrath, internal layout largely set by foundation Principal Librarian Geoffrey Allen, and furniture consultancy by Des Simpson. Davies's extension plans were modified around 1974 by Tony Brand, and stage two (1989-1991) was delivered by Brand's firm Brand, Deykin and Hay. The 2020-2023 refurbishment was by Hames Sharley and Schmidt Hammer Lassen Architects in association (builder Lendlease).\n\nVincent Francis Ulick (Vin) Davies (1928-2010) was born in Wagin and was one of the first graduates of the architecture course at Perth Technical College (1950), a course shaped by William Robertson and post-war British modernism. He spent about 35 years with the State Public Works Department (PWD), rising to senior design architect. When Bentley was chosen for the new Western Australian Institute of Technology (WAIT) in 1962, Davies prepared the initial campus plan and designed WAIT's first buildings. Curtin describes his 'signature style' of brick and off-form concrete as setting the tone for later campus buildings. He later served as Executive Director of the RAIA (WA Chapter), 1989-1993. Building 303 is named after him.",
@@ -528,7 +528,7 @@
      "note": null
     },
     "description": {
-     "text": "Opened by Premier John Tonkin on 16 September 1972 and named for Thomas Logan Robertson (1901-1969), a key figure in founding WAIT. Built for about $2.3 million in red brick and off-form concrete, with concrete textured by Oregon formwork. As built it had five floors of about 1,700 m2 each plus a roof penthouse, seated 1,000 and held 250,000 volumes. It was the largest building on campus and was 'virtually windowless' except for level three, an austere facade that drew controversy. Inside, an arcade with three public entrances crossed level three, a luminous ceiling designed by Davies marked the entry level, and floors were colour-coded. Stage two (funded 1987, occupied November 1991) added an expanse of glazing to soften the facade and moved the main entry to level two. The 2020-2023 refurbishment ($115 million) added a seventh level (2,118 m2), doubled the number and size of windows, wrapped the building in a new skin of glazed openings and perforated weathering steel, and opened a central atrium with stepped study seating. It reopened in February 2023 with a 6 Star Green Star rating.",
+     "text": "Opened by Premier John Tonkin in 1971-1972 and named for Thomas Logan Robertson (1901-1969), a key figure in founding WAIT. Built for about $2.3 million in red brick and off-form concrete, with concrete textured by Oregon formwork. As built it had five floors of about 1,700 m2 each plus a roof penthouse, seated 1,000 and held 250,000 volumes. It was the largest building on campus and was 'virtually windowless' except for level three, an austere facade that drew controversy. Inside, an arcade with three public entrances crossed level three, a luminous ceiling designed by Davies marked the entry level, and floors were colour-coded. Stage two (funded 1987, occupied November 1991) added an expanse of glazing to soften the facade and moved the main entry to level two. The 2020-2023 refurbishment ($115 million) added a seventh level (2,118 m2), doubled the number and size of windows, wrapped the building in a new skin of glazed openings and perforated weathering steel, and opened a central atrium with stepped study seating. It reopened in February 2023 with a 6 Star Green Star rating.",
      "sources": [
       {
        "id": "archives-library",
@@ -540,6 +540,12 @@
        "id": "lib40-1972",
        "title": "Curtin Library 40th anniversary history, 1972-1980: The building, facilities and spaces",
        "url": "https://john.curtin.edu.au/40thanniversary/1972-1980_building.html",
+       "primary": true
+      },
+      {
+       "id": "curtin-history",
+       "title": "Curtin University, History and timeline (curtin.edu.au, last modified 9 Sep 2026, accessed 4 Dec 2026)",
+       "url": "https://www.curtin.edu.au/about/history-facts/history/",
        "primary": true
       },
       {
@@ -1901,7 +1907,7 @@
   {
    "number": "200A",
    "name": "John Curtin Centre",
-   "year_built": "Construction from Oct 1994; foundation stone Nov 1997 (opening date to confirm)",
+   "year_built": "Construction from Oct 1994; foundation stone Nov 1997; opened 1997-1998",
    "sections": {
     "architect": {
      "text": "Brand, Deykin and Hay were appointed project architects in 1994. Tony Brand, the firm's principal, had earlier reworked Vin Davies's library extension plans and led the library's stage two.",
@@ -4899,7 +4905,7 @@
   {
    "number": "418",
    "name": "School of Design and the Built Environment",
-   "year_built": "2022 (commenced Jun 2019, completed Feb 2022)",
+   "year_built": "2022 (commenced 2019, completed Feb 2022)",
    "sections": {
     "architect": {
      "text": "Wardle (John Wardle Architects), design architect and principal consultant; team including John Wardle, Stefan Mee and Meaghan Dwyer. Consulting architect Christou Design Group; builder Lendlease; landscape Realm Studios.",

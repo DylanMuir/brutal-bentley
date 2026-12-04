@@ -88,7 +88,7 @@ T["105"] = ("**Approach.** The library is the tallest building in the central co
             "It is hemmed in closely: Building 101 is about 8 metres away on the west, the Curtin Medical Research Institute (305) about 18 metres to the east, and the Watson Lecture Theatres (307) to the north-east {osm}. "
             "The main approach in recent photographs is from the north-west, across a brick-paved forecourt planted with young trees and set with boulders and benches {photos}.\n\n"
             "**Reading the layers.** Walk around the building to see three generations at once. "
-            "The original 1972 block reads as tall, nearly windowless towers of red brick at the corners, where the stairs, lifts and services were gathered, with concrete between {lib40-1972}{photos}. "
+            "The original block of 1971-1972 reads as tall, nearly windowless towers of red brick at the corners, where the stairs, lifts and services were gathered, with concrete between {lib40-1972}{photos}. "
             "On the south side, older photographs (2005) show the 1991 extension: a sheer wall of blue-tinted glass hung between brick towers, with a sloping glazed roof over the entry at its foot {lib40-1981}{photos}. "
             "The 2020-23 refurbishment added the outer layer you see first from the north-west: vertical screens of perforated weathering steel, in a warm rust-brown, drawn across the upper floors, new glazing, a timber-lined entrance canopy, and a new glazed top floor under a thin, deeply overhanging roof plate {aia-library}{photos}. "
             "At ground level on the Henderson Court side a band of perforated, hit-and-miss brickwork forms the base {photos}.\n\n"

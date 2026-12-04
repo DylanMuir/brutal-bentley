@@ -21,9 +21,9 @@ photos_by = {p["number"]: p for p in json.load(open(os.path.join(root, "building
 
 # Short values for the "at a glance" table, where buildings.json is empty or verbose.
 DATE = {
-    "004": "Opened 26 October 1997", "100": "1994-98", "105": "Opened 16 September 1972; extended 1989-91; refurbished 2020-23",
+    "004": "Opened 26 October 1997", "100": "1994-98", "105": "Opened 1971-1972; extended 1989-91; refurbished 2020-23",
     "108": "Opened 22 February 2011", "111": "Dome 1977; Stadium 2009; Dome precinct reopened 2026", "113": "Opened 8 April 1979",
-    "114": "Completed by March 1978", "200A": "1994-98 (library opened to the public 20 February 1998)",
+    "114": "Completed by March 1978", "200A": "Built 1994-98; opened 1997-1998",
     "201": "Opened 26 March 1971", "202": "1970s; Relife 2019-21", "203": "1970s; Relife 2019-21", "212": "1970s; Relife 2019-21",
     "204": "Opened November 1974", "205": "Opened 6 May 1977", "211": "Opened 4 August 1994", "213": "Theatre named and opened November 2009",
     "215": "Completed 2010; opened March 2011", "302": "1960s; upgrade 2020-21", "303": "1960s; refurbished 2009-10",

@@ -67,13 +67,13 @@ P["104"] = dict(
     groups=["wait"])
 
 P["105"] = dict(
-    lede="The T.L. Robertson Library, opened in 1972, is the largest and most celebrated of the WAIT buildings and the clearest expression of the campus's Brutalist origins.",
+    lede="The T.L. Robertson Library, opened in 1971-1972, is the largest and most celebrated of the WAIT buildings and the clearest expression of the campus's Brutalist origins.",
     architect=("The first stage of the library was designed by Vin Davies of the Public Works Department, who had already prepared the campus plan and its first buildings {lib40-1972}{archives-library}. "
                "Tom Oakley of the PWD and L. McGrath of the State Education Department's Library Branch contributed to the specifications, the foundation Principal Librarian Geoffrey Allen largely determined the internal layout, and Des Simpson of WAIT's Department of Art and Design advised on furniture {lib40-1972}. "
                "Davies's plans for a second stage were modified around 1974 by Tony Brand, then a partner of Forbes and Fitzhardinge, and the extension finally built in 1989-91 was delivered by Brand's later firm, Brand, Deykin and Hay {lib40-1981}{taylor-brand}. "
                "The 2020-23 refurbishment was designed by Hames Sharley, a Perth practice, in association with the Danish firm Schmidt Hammer Lassen Architects, known internationally for library design, and was built by Lendlease {properties-library}{aia-library}{bg}.\n\n" + DAVIES_BIO),
     building=("The library is named after Dr Thomas Logan (Blue) Robertson (1901-1969), Director-General of Education from 1951 to 1966, a key figure in the founding of WAIT and chairman of its Interim Council until his death {archives-robertson}{archives-library}. He was the first head of the Education Department to stress the importance of school libraries, which made the naming especially apt {archives-robertson}. "
-              "Work began early in 1970, and the $2.3 million building was opened by Premier John Tonkin on 16 September 1972 {archives-library}{lib40-1972}. (Curtin's history timeline and the Archives' profile of Robertson both give 1971, the timeline pairing the library's opening with that of the Computer Centre {curtin-history}{archives-robertson}. The library's own histories and the Archives' account of the building date the official opening to 16 September 1972. This conflict between Curtin sources is unresolved.) "
+              "Work began early in 1970, and the $2.3 million building was opened by Premier John Tonkin in 1971-1972 {archives-library}{lib40-1972}{curtin-history}{archives-robertson}. "
               "Planned for an Institute of 15,000 students, it was conceived as a building of up to seven storeys to be built in two stages on a constrained central site {lib40-1972}. "
               "The first stage had five floors of about 1,700 m2 each and a roof penthouse for plant, seated 1,000 readers and held 250,000 volumes, making it the largest building on the campus {lib40-1972}. "
               "It was built of red brick and off-form concrete, the concrete textured by Oregon timber formwork, with mountain ash used for structural timber and Tasmanian oak for demountable partitions {lib40-1972}. "
@@ -330,7 +330,7 @@ BDH_ARCH = ("The John Curtin Centre was designed by the Perth practice Brand, De
             "The historian John Taylor characterises Brand as a \"Western Australian Contextual Modernist\", and the firm's 1996 design for the John Curtin Centre won an RAIA award in 1998 {taylor-brand}{taylor-deykin}.")
 
 P["200A"] = dict(
-    lede="The John Curtin Centre, completed in 1998, gave the University a ceremonial western front and housed Australia's first prime ministerial library.",
+    lede="The John Curtin Centre, opened in 1997-1998, gave the University a ceremonial western front and housed Australia's first prime ministerial library.",
     architect=BDH_ARCH,
     building=("The Centre occupies a two-hectare site on the sloping western side of the campus {jcpml-construction}. "
               "The John Curtin Prime Ministerial Library occupies mainly the first level of a two-storey building on the south side, with exhibition space, a theatrette and the John Curtin Gallery on the level above {jcpml-construction}. "
@@ -338,7 +338,7 @@ P["200A"] = dict(
               "The building also houses the Bankwest Lecture Theatre {buildings-json}.\n\n"
               "The project took shape under Vice-Chancellor John Maloney, who left Curtin shortly before the Centre opened {curtin-past-leaders}. "
               "Ground was broken on 21 October 1994 by Kim Beazley and the Chancellor, Harry Sorenson, and the foundation stone was laid in November 1997 {jcpml-construction}. "
-              "The library opened to the public on 20 February 1998, with a reading room, theatrette, seminar room and archival stack, and a bust of John Curtin by Peter Gelencser was installed in its foyer {jcpml-vision}. Curtin's history timeline dates the opening of the Centre to 1997 {curtin-history}. That year fits the laying of the foundation stone but not the library's public opening in February 1998, and the sources consulted do not say which event the timeline means. "
+              "The library opened to the public on 20 February 1998, with a reading room, theatrette, seminar room and archival stack, and a bust of John Curtin by Peter Gelencser was installed in its foyer {jcpml-vision}. The Centre opened in 1997-1998 {curtin-history}{jcpml-vision}. "
               "Photographs show the colonnade as a sequence of deep, square-cut openings in red face brick receding toward the library entrance {photos}."),
     context=("The prime ministerial library is a form borrowed from the United States, where presidential libraries have combined archive, museum and memorial since Franklin D. Roosevelt's library opened in 1941 {bg}. "
              "Curtin describes the JCPML as the nation's first such library {curtin-past-leaders}, and its architecture had to give an institution of memory an appropriate dignity. "

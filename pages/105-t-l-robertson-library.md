@@ -4,14 +4,14 @@
 
 *TL Robertson Library 2023 from NW. Photo: Orderinchaos, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TL_Robertson_Library_2023_from_NW.jpg).*
 
-The T.L. Robertson Library, opened in 1972, is the largest and most celebrated of the WAIT buildings and the clearest expression of the campus's Brutalist origins.
+The T.L. Robertson Library, opened in 1971-1972, is the largest and most celebrated of the WAIT buildings and the clearest expression of the campus's Brutalist origins.
 
 ## At a glance
 
 | | |
 |---|---|
 | Building number | 105 |
-| Date | Opened 16 September 1972; extended 1989-91; refurbished 2020-23 |
+| Date | Opened 1971-1972; extended 1989-91; refurbished 2020-23 |
 | Architect | Vin Davies (PWD); stage two Brand, Deykin and Hay; refurbishment Hames Sharley with Schmidt Hammer Lassen |
 | Current use | Main library |
 | Location | Main campus |
@@ -25,7 +25,7 @@ Vincent Francis Ulick (Vin) Davies (1928-2010) was born in Wagin and belonged to
 
 ## The building
 
-The library is named after Dr Thomas Logan (Blue) Robertson (1901-1969), Director-General of Education from 1951 to 1966, a key figure in the founding of WAIT and chairman of its Interim Council until his death [10, 2]. He was the first head of the Education Department to stress the importance of school libraries, which made the naming especially apt [10]. Work began early in 1970, and the $2.3 million building was opened by Premier John Tonkin on 16 September 1972 [2, 1]. (Curtin's history timeline and the Archives' profile of Robertson both give 1971, the timeline pairing the library's opening with that of the Computer Centre [11, 10]. The library's own histories and the Archives' account of the building date the official opening to 16 September 1972. This conflict between Curtin sources is unresolved.) Planned for an Institute of 15,000 students, it was conceived as a building of up to seven storeys to be built in two stages on a constrained central site [1]. The first stage had five floors of about 1,700 m2 each and a roof penthouse for plant, seated 1,000 readers and held 250,000 volumes, making it the largest building on the campus [1]. It was built of red brick and off-form concrete, the concrete textured by Oregon timber formwork, with mountain ash used for structural timber and Tasmanian oak for demountable partitions [1]. Stairs, lifts and services were gathered at the north and south ends, leaving open floors that could be rearranged as the collection grew [1, 2].
+The library is named after Dr Thomas Logan (Blue) Robertson (1901-1969), Director-General of Education from 1951 to 1966, a key figure in the founding of WAIT and chairman of its Interim Council until his death [10, 2]. He was the first head of the Education Department to stress the importance of school libraries, which made the naming especially apt [10]. Work began early in 1970, and the $2.3 million building was opened by Premier John Tonkin in 1971-1972 [2, 1, 11, 10]. Planned for an Institute of 15,000 students, it was conceived as a building of up to seven storeys to be built in two stages on a constrained central site [1]. The first stage had five floors of about 1,700 m2 each and a roof penthouse for plant, seated 1,000 readers and held 250,000 volumes, making it the largest building on the campus [1]. It was built of red brick and off-form concrete, the concrete textured by Oregon timber formwork, with mountain ash used for structural timber and Tasmanian oak for demountable partitions [1]. Stairs, lifts and services were gathered at the north and south ends, leaving open floors that could be rearranged as the collection grew [1, 2].
 
 The exterior was almost windowless except on level three, an "unquestionably austere" facade that provoked controversy [1]. Inside, the effect was warmer. Three public entrances led into an arcade across level three, with the Bookmark coffee shop, administration and lockers; Davies designed a luminous ceiling for the entry level; each floor had its own colour; and much of the furniture was made in Western Australia by Charles Catt and Son in Tasmanian oak, Fijian sandalwood and teak [1].
 
@@ -37,7 +37,7 @@ By 2020 the building's services were reaching the end of their life. The $115 mi
 
 **Approach.** The library is the tallest building in the central core, seven levels according to OpenStreetMap, on a footprint of about 76 by 60 metres [13]. It is hemmed in closely: Building 101 is about 8 metres away on the west, the Curtin Medical Research Institute (305) about 18 metres to the east, and the Watson Lecture Theatres (307) to the north-east [13]. The main approach in recent photographs is from the north-west, across a brick-paved forecourt planted with young trees and set with boulders and benches [14].
 
-**Reading the layers.** Walk around the building to see three generations at once. The original 1972 block reads as tall, nearly windowless towers of red brick at the corners, where the stairs, lifts and services were gathered, with concrete between [1, 14]. On the south side, older photographs (2005) show the 1991 extension: a sheer wall of blue-tinted glass hung between brick towers, with a sloping glazed roof over the entry at its foot [3, 14]. The 2020-23 refurbishment added the outer layer you see first from the north-west: vertical screens of perforated weathering steel, in a warm rust-brown, drawn across the upper floors, new glazing, a timber-lined entrance canopy, and a new glazed top floor under a thin, deeply overhanging roof plate [6, 14]. At ground level on the Henderson Court side a band of perforated, hit-and-miss brickwork forms the base [14].
+**Reading the layers.** Walk around the building to see three generations at once. The original block of 1971-1972 reads as tall, nearly windowless towers of red brick at the corners, where the stairs, lifts and services were gathered, with concrete between [1, 14]. On the south side, older photographs (2005) show the 1991 extension: a sheer wall of blue-tinted glass hung between brick towers, with a sloping glazed roof over the entry at its foot [3, 14]. The 2020-23 refurbishment added the outer layer you see first from the north-west: vertical screens of perforated weathering steel, in a warm rust-brown, drawn across the upper floors, new glazing, a timber-lined entrance canopy, and a new glazed top floor under a thin, deeply overhanging roof plate [6, 14]. At ground level on the Henderson Court side a band of perforated, hit-and-miss brickwork forms the base [14].
 
 **Details.** Look up at the tops of the brick towers on the south side, where the parapets are finished in board-marked concrete [14]. Large "105" numerals and the library's name are mounted on the brick at the north-west corner [14]. From the slope below Atkinson Forum, on the south-west, a photograph shows the brick towers rising above a stepped lawn and stairs, with a mural visible on one wall [14].
 

@@ -28,17 +28,17 @@ Each page has a lead paragraph, an "at a glance" table, sections on the architec
 | No. | Building | Photos | Architect named | Words |
 |---|---|---|---|---|
 | 003 | [Early Learning Centre](003-early-learning-centre.md) | 0 | no | 639 |
-| 004 | [Curtin FM](004-curtin-fm.md) | 1 | no | 1076 |
-| 100 | [Chancellory](100-chancellory.md) | 3 | yes | 1450 |
+| 004 | [Curtin FM](004-curtin-fm.md) | 1 | no | 1077 |
+| 100 | [Chancellory](100-chancellory.md) | 3 | yes | 1451 |
 | 101 | [Research Office at Curtin](101-research-office-at-curtin.md) | 3 | no | 1613 |
 | 102 | [Curtin Connect](102-curtin-connect.md) | 3 | no | 2011 |
 | 103 | [Think Space](103-think-space.md) | 3 | no | 1629 |
 | 104 | [Building 104](104-building-104.md) | 3 | no | 1530 |
-| 105 | [T.L. Robertson Library](105-t-l-robertson-library.md) | 5 | yes | 3041 |
+| 105 | [T.L. Robertson Library](105-t-l-robertson-library.md) | 5 | yes | 2988 |
 | 106 | [Student Guild Precinct](106-student-guild-precinct.md) | 3 | yes | 1742 |
 | 107 | [Edinburgh Sports Pavilion](107-edinburgh-sports-pavilion.md) | 0 | no | 581 |
 | 108 | [Building 108](108-building-108.md) | 4 | yes | 1101 |
-| 109 | [Building 109](109-building-109.md) | 3 | no | 1134 |
+| 109 | [Building 109](109-building-109.md) | 3 | no | 1135 |
 | 110 | [Operations and Maintenance](110-operations-and-maintenance.md) | 0 | no | 549 |
 | 111 | [Curtin Stadium and Geodesic Dome](111-curtin-stadium-and-geodesic-dome.md) | 5 | yes | 1621 |
 | 112 | [Sports Pavilion South Oval](112-sports-pavilion-south-oval.md) | 0 | no | 565 |
@@ -60,7 +60,7 @@ Each page has a lead paragraph, an "at a glance" table, sections on the architec
 | 153 | [Building 153](153-building-153.md) | 2 | no | 639 |
 | 154 | [Building 154](154-building-154.md) | 0 | no | 503 |
 | 155 | [Building 155](155-building-155.md) | 0 | no | 495 |
-| 200A | [John Curtin Centre](200A-john-curtin-centre.md) | 3 | yes | 1609 |
+| 200A | [John Curtin Centre](200A-john-curtin-centre.md) | 3 | yes | 1568 |
 | 200B | [Professional Services Hub](200B-professional-services-hub.md) | 0 | no | 573 |
 | 201 | [Building 201](201-building-201.md) | 4 | yes | 1955 |
 | 202 | [Design and Art Precinct](202-design-and-art-precinct.md) | 3 | no | 2019 |
@@ -72,7 +72,7 @@ Each page has a lead paragraph, an "at a glance" table, sections on the architec
 | 208 | [Faculty of Humanities, Curtin English](208-faculty-of-humanities-curtin-english.md) | 3 | no | 1538 |
 | 209 | [Faculty of Humanities](209-faculty-of-humanities.md) | 3 | no | 1484 |
 | 210 | [Elizabeth Jolley / Norman Dufty Lecture Theatre](210-elizabeth-jolley-norman-dufty-lecture-theatre.md) | 3 | no | 1562 |
-| 211 | [Centre for Aboriginal Studies](211-centre-for-aboriginal-studies.md) | 4 | no | 1248 |
+| 211 | [Centre for Aboriginal Studies](211-centre-for-aboriginal-studies.md) | 4 | no | 1249 |
 | 212 | [Design and Art Precinct](212-design-and-art-precinct.md) | 2 | no | 1907 |
 | 213 | [Tim Winton Lecture Theatre](213-tim-winton-lecture-theatre.md) | 3 | no | 961 |
 | 215 | [Engineering Pavilion](215-engineering-pavilion.md) | 3 | yes | 1158 |
@@ -90,8 +90,8 @@ Each page has a lead paragraph, an "at a glance" table, sections on the architec
 | 309 | [Digital and Technology Solutions](309-digital-and-technology-solutions.md) | 3 | no | 1468 |
 | 310 | [Curtin enAble Institute](310-curtin-enable-institute.md) | 2 | no | 1372 |
 | 311 | [Applied Science](311-applied-science.md) | 3 | no | 1411 |
-| 312 | [Geology](312-geology.md) | 3 | no | 1025 |
-| 314 | [New Technologies](314-new-technologies.md) | 3 | yes | 1113 |
+| 312 | [Geology](312-geology.md) | 3 | no | 1026 |
+| 314 | [New Technologies](314-new-technologies.md) | 3 | yes | 1114 |
 | 316 | [B316 Sciences](316-b316-sciences.md) | 2 | yes | 973 |
 | 400 | [Curtin School of Population Health](400-curtin-school-of-population-health.md) | 1 | no | 1330 |
 | 401 | [Curtin School of Allied Health](401-curtin-school-of-allied-health.md) | 3 | no | 1582 |
@@ -102,7 +102,7 @@ Each page has a lead paragraph, an "at a glance" table, sections on the architec
 | 407 | [Curtin Business School](407-curtin-business-school.md) | 2 | no | 1352 |
 | 408 | [Building 408](408-building-408.md) | 3 | no | 1026 |
 | 410 | [Curtin Medical School](410-curtin-medical-school.md) | 4 | yes | 1159 |
-| 418 | [School of Design and the Built Environment](418-school-of-design-and-the-built-environment.md) | 3 | yes | 1598 |
+| 418 | [School of Design and the Built Environment](418-school-of-design-and-the-built-environment.md) | 3 | yes | 1559 |
 | 420 | [Curtin Exchange Building 420](420-curtin-exchange-building-420.md) | 3 | yes | 1009 |
 | 431 | [UniLodge Twin Dolphin Hall](431-unilodge-twin-dolphin-hall.md) | 3 | yes | 1159 |
 | 433 | [St Catherine's College](433-st-catherine-s-college.md) | 3 | yes | 1229 |

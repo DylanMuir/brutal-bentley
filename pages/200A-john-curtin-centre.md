@@ -4,14 +4,14 @@
 
 *Curtin Building 200 JC entrance. Photo: Orderinchaos, CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Curtin_Building_200_JC_entrance.jpg).*
 
-The John Curtin Centre, completed in 1998, gave the University a ceremonial western front and housed Australia's first prime ministerial library.
+The John Curtin Centre, opened in 1997-1998, gave the University a ceremonial western front and housed Australia's first prime ministerial library.
 
 ## At a glance
 
 | | |
 |---|---|
 | Building number | 200A |
-| Date | 1994-98 (library opened to the public 20 February 1998) |
+| Date | Built 1994-98; opened 1997-1998 |
 | Architect | Brand, Deykin and Hay |
 | Current use | Bankwest Lecture Theatre; John Curtin Gallery; John Curtin Prime Ministerial Library (JCPML) |
 | Location | Main campus |
@@ -25,7 +25,7 @@ The John Curtin Centre was designed by the Perth practice Brand, Deykin and Hay,
 
 The Centre occupies a two-hectare site on the sloping western side of the campus [1]. The John Curtin Prime Ministerial Library occupies mainly the first level of a two-storey building on the south side, with exhibition space, a theatrette and the John Curtin Gallery on the level above [1]. A long colonnade, Whitlam Walk, links the library northward to the Chancellery across a grassed court, part of which was reserved for a future great hall [1]. The building also houses the Bankwest Lecture Theatre [5].
 
-The project took shape under Vice-Chancellor John Maloney, who left Curtin shortly before the Centre opened [6]. Ground was broken on 21 October 1994 by Kim Beazley and the Chancellor, Harry Sorenson, and the foundation stone was laid in November 1997 [1]. The library opened to the public on 20 February 1998, with a reading room, theatrette, seminar room and archival stack, and a bust of John Curtin by Peter Gelencser was installed in its foyer [7]. Curtin's history timeline dates the opening of the Centre to 1997 [8]. That year fits the laying of the foundation stone but not the library's public opening in February 1998, and the sources consulted do not say which event the timeline means. Photographs show the colonnade as a sequence of deep, square-cut openings in red face brick receding toward the library entrance [9].
+The project took shape under Vice-Chancellor John Maloney, who left Curtin shortly before the Centre opened [6]. Ground was broken on 21 October 1994 by Kim Beazley and the Chancellor, Harry Sorenson, and the foundation stone was laid in November 1997 [1]. The library opened to the public on 20 February 1998, with a reading room, theatrette, seminar room and archival stack, and a bust of John Curtin by Peter Gelencser was installed in its foyer [7]. The Centre opened in 1997-1998 [8, 7]. Photographs show the colonnade as a sequence of deep, square-cut openings in red face brick receding toward the library entrance [9].
 
 ### On site: what to look for
 
@@ -47,7 +47,7 @@ By the mid-1970s the confidence that had carried Brutalism through the campus bo
 
 In Australia these currents produced a varied architecture of face brick, pitched roofs, verandahs and symbolic gestures, which Apperly, Irving and Reynolds grouped under late twentieth-century styles such as Post-Modern, Late Modern and "Australian Nostalgic" [13]. Kenneth Frampton's essay "Towards a Critical Regionalism" (1983) gave the period a theoretical frame, calling for buildings that respond to local climate, light, topography and culture while resisting both universal modernism and scenographic historicism [14]. In Western Australia, the architectural historian John Taylor has described Tony Brand, one of the architects of this period at Bentley, as a "Western Australian Contextual Modernist" [2].
 
-At Bentley the period coincided with WAIT's transformation into a university. The WAIT Amendment Act was passed on 3 December 1986, and in 1987 WAIT began operating as Curtin University of Technology, which Curtin describes as Australia's first university of technology [8]. It was also a period of steady growth, from about 12,000 students in 1979 to almost 15,000 in 1989 [15, 4]. The buildings of these decades, including the Geology building (1990), the New Technologies building (1993), the Centre for Aboriginal Studies (1994) and the John Curtin Centre (1994-98), move away from raw concrete toward patterned and polychrome brick, symbolic plan forms and civic set pieces [bg]. Curtin's own history marks the John Curtin Centre, which it dates to 1997, as the building that introduced a signature "red brick" architectural style to the University [8]. They keep, however, the face brick that ties them to the first WAIT buildings, so that the campus reads as a continuous fabric despite its changes of idiom [bg].
+At Bentley the period coincided with WAIT's transformation into a university. The WAIT Amendment Act was passed on 3 December 1986, and in 1987 WAIT began operating as Curtin University of Technology, which Curtin describes as Australia's first university of technology [8]. It was also a period of steady growth, from about 12,000 students in 1979 to almost 15,000 in 1989 [15, 4]. The buildings of these decades, including the Geology building (1990), the New Technologies building (1993), the Centre for Aboriginal Studies (1994) and the John Curtin Centre (1994-98), move away from raw concrete toward patterned and polychrome brick, symbolic plan forms and civic set pieces [bg]. Curtin's own history marks the John Curtin Centre, opened in 1997-1998 [7], as the building that introduced a signature "red brick" architectural style to the University [8]. They keep, however, the face brick that ties them to the first WAIT buildings, so that the campus reads as a continuous fabric despite its changes of idiom [bg].
 
 ## Further photographs
 
