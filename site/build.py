@@ -219,12 +219,25 @@ def extract_figures(text: str):
     return figs, rest
 
 
+# Shown on the upload form and the About page. UPLOAD_LICENCE must match LICENCE in backend/src/index.ts;
+# change both (to a new version) if the wording changes, so each photo records the terms it was sent under.
+UPLOAD_LICENCE = "bentley-built-contributor-1"
+UPLOAD_TERMS = (
+    "<p>By sending a photo you confirm that you took it, or that you otherwise own the copyright in it, "
+    "and that you are free to license it.</p>"
+    "<p>You give Bentley Built a free, worldwide, non-exclusive and irrevocable licence to display, copy, "
+    "edit, adapt, publish and re-use the photo, in any medium and for any purpose, without royalties or "
+    "other payment. You keep your copyright and can still use the photo however you like.</p>"
+    "<p>We credit photos with the name you give, where practical. We may decide not to publish a photo, "
+    "or remove it later. Please avoid photos in which people can be identified.</p>"
+)
+
+
 def upload_block(kind: str, ident: str, name: str, lat, lon, radius) -> str:
     loc = ""
     if lat is not None:
         loc = f' data-lat="{lat:.6f}" data-lon="{lon:.6f}" data-radius="{radius:.0f}"'
     return f"""
-<section class="visitor-photos" hidden><h2 class="bleed-h">Visitors</h2><div class="grid"></div></section>
 <section class="upload" id="add-photo" data-kind="{kind}" data-id="{esc(ident)}" data-name="{esc(name)}"{loc}>
   <h2 class="bleed-h">Add a photo</h2>
   <div class="upload-inner">
@@ -240,7 +253,8 @@ def upload_block(kind: str, ident: str, name: str, lat, lon, radius) -> str:
       </div>
       <div class="upload-fields" hidden>
         <label>Your name for the photo credit <input type="text" name="credit" maxlength="80" autocomplete="name"></label>
-        <label class="check"><input type="checkbox" name="licence" required> I took this photo and agree to it being published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> with my credit.</label>
+        <details class="terms"><summary>Photo terms</summary>{UPLOAD_TERMS}</details>
+        <label class="check"><input type="checkbox" name="licence" value="{UPLOAD_LICENCE}" required> I took this photo or own its copyright, and I agree to the photo terms above, including a free, irrevocable licence for Bentley Built to publish and re-use it for any purpose.</label>
         <button type="submit" class="btn">Send for review</button>
       </div>
       <p class="upload-status" aria-live="polite"></p>
@@ -483,9 +497,9 @@ def write_building(p, arts, art_slugs, all_pages):
   </div>
 </section>""")
 
-    if figs:
-        g = "".join(figure(f["url"], cap(f), alt=f["alt"], width=960) for f in figs)
-        parts.append(f'<section class="gallery"><h2 class="bleed-h">Photographs</h2><div class="grid">{g}</div></section>')
+    # Gallery: photos not used above, plus visitors' high-quality photos (added by photos.js).
+    g = "".join(figure(f["url"], cap(f), alt=f["alt"], width=960) for f in figs)
+    parts.append(f'<section class="gallery" id="gallery"{"" if figs else " hidden"}><h2 class="bleed-h">Gallery</h2><div class="grid">{g}</div></section>')
 
     # Location and nearby artworks
     near = ""
@@ -517,7 +531,7 @@ def write_building(p, arts, art_slugs, all_pages):
     html_out = page(
         f"{p['title']} | {SITE_NAME}", "\n".join(x for x in parts if x), depth,
         desc=first_sentence(p["lead"]), extra_head=LEAFLET_HEAD + EXIFR_HEAD,
-        scripts=["map.js", "upload.js"], body_class="tour building", style=tint_style(p["tint"]),
+        scripts=["map.js", "upload.js", "photos.js"], body_class="tour building", style=tint_style(p["tint"]),
     )
     d = OUT / "buildings" / p["slug"]
     d.mkdir(parents=True, exist_ok=True)
@@ -645,9 +659,8 @@ def write_artwork(p, bpages):
             img = figure(ph["img"], credit(ph), cls="inline" + (" flip" if i % 4 == 3 else ""), alt=p["title"])
         parts.append(f'<section class="prose-sec"><h2 class="bleed-h">{esc(heads.get(h, h))}</h2>'
                      f'<div class="cols">{img}<div class="prose">{b}</div></div></section>')
-    if inline:
-        g = "".join(figure(ph["img"], credit(ph), alt=p["title"], width=960) for ph in inline)
-        parts.append(f'<section class="gallery"><h2 class="bleed-h">Photographs</h2><div class="grid">{g}</div></section>')
+    g = "".join(figure(ph["img"], credit(ph), alt=p["title"], width=960) for ph in inline)
+    parts.append(f'<section class="gallery" id="gallery"{"" if inline else " hidden"}><h2 class="bleed-h">Gallery</h2><div class="grid">{g}</div></section>')
 
     if a.get("audio_url"):
         parts.append(f'<section class="listen" id="listen"><h2 class="bleed-h">Listen</h2><p class="prose">Curtin\'s own audio description of this stop: '
@@ -667,7 +680,7 @@ def write_artwork(p, bpages):
 
     html_out = page(f"{p['title']} | {SITE_NAME}", "\n".join(parts), 2,
                     desc=first_sentence(p["pre"]), extra_head=LEAFLET_HEAD + EXIFR_HEAD,
-                    scripts=["map.js", "upload.js"], body_class="tour artwork", style=tint_style(tint))
+                    scripts=["map.js", "upload.js", "photos.js"], body_class="tour artwork", style=tint_style(tint))
     d = OUT / "artworks" / p["id"]
     d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(html_out)
@@ -789,6 +802,9 @@ def write_about():
 <p>Photographs are openly licensed images from Wikimedia Commons and Flickr, credited where they appear. Images marked "Shown tinted" are displayed with a colour filter; the original files are unaltered at their source.</p>
 <h3>Type</h3>
 <p>Text is set in Helvetica, or the closest font your device has. Building numbers are set in <a href="https://github.com/andrew-paglinawan/QuicksandFamily">Quicksand</a>, used under the <a href="../assets/Quicksand-OFL.txt">SIL Open Font License</a> (cut down to the characters this site needs and renamed "Bentley Sign", as the licence requires for modified copies), as a free stand-in for Curtin Sansa Soft Pro, the commercial typeface Curtin specifies for its building signs. Quicksand is a similar rounded face, not the same font.</p>
+<h3 id="photo-terms">Photos sent in by visitors</h3>
+""" + UPLOAD_TERMS + """
+<p>Approved photos are sorted automatically into views of the outside or the inside and rated for quality. Only high-quality photos are shown: the best outside view can lead the page, and others appear beside the text and in each page's gallery.</p>
 <h3>Not an official site</h3>
 <p>This is an independent project. It is not published or endorsed by Curtin University.</p>
 </div></div></section>"""

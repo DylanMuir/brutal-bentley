@@ -27,6 +27,10 @@ CREATE TABLE IF NOT EXISTS photos (
   claude_people   INTEGER,
   claude_model    TEXT,
   checked_at      TEXT,
+  view            TEXT CHECK (view IN ('interior', 'exterior')),  -- from Claude
+  quality         INTEGER,                -- 1 (unusable) to 5 (excellent), from Claude; 4+ counts as high quality
+  quality_note    TEXT,
+  classified_at   TEXT,
   decided_at      TEXT,
   ip_hash         TEXT
 );

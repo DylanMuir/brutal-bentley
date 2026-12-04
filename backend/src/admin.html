@@ -37,6 +37,10 @@
   .claude { font-size:13px; border-left:3px solid var(--ink); padding:.3rem .6rem; background:var(--paper); }
   .claude.pass { border-color:var(--ok); }
   .claude.fail { border-color:var(--accent); }
+  .cls { font-size:13px; display:flex; flex-wrap:wrap; gap:.3rem .6rem; align-items:center; }
+  .cls select { font:13px var(--sans); }
+  .cls .hi { color:var(--ok); font-weight:700; }
+  .cls .lo { color:var(--grey); }
   .refs { display:flex; gap:4px; margin-top:.2rem; }
   .refs img { width:56px; height:42px; object-fit:cover; }
   .btns { display:flex; gap:.4rem; flex-wrap:wrap; margin-top:auto; padding-top:.6rem; }
@@ -123,11 +127,19 @@ function card(p) {
     geo = "Located, but this page has no mapped position.";
   }
   const claude = p.claude_verdict ? `<div class="claude ${p.claude_verdict === "pass" ? "pass" : "fail"}"><b>Claude: ${esc(p.claude_verdict)}</b>${p.claude_confidence != null ? " (" + Math.round(p.claude_confidence * 100) + "%)" : ""}. ${esc(p.claude_reason)}${p.claude_people ? " <b>Shows identifiable people.</b>" : ""}</div>` : "";
+  // How the pages will use it: only quality 4-5 appears, and only exterior 4-5 can be the hero.
+  const q = p.quality;
+  const use = q == null ? "Not classified yet." : q >= 4 ? (p.view === "exterior" ? "High quality: can be the hero, inline or in the gallery." : "High quality: inline or in the gallery.") : "Not high quality: kept off the pages.";
+  const opt = (v, cur, label) => `<option value="${v}"${String(cur) === String(v) ? " selected" : ""}>${label}</option>`;
+  const cls = `<div class="cls"><select data-set="view" data-id="${p.id}" aria-label="Interior or exterior">${opt("", p.view ?? "", "View?")}${opt("exterior", p.view, "Exterior")}${opt("interior", p.view, "Interior")}</select>
+    <select data-set="quality" data-id="${p.id}" aria-label="Quality">${opt("", q ?? "", "Quality?")}${[5, 4, 3, 2, 1].map((n) => opt(n, q, "Quality " + n)).join("")}</select>
+    <span class="${q >= 4 ? "hi" : "lo"}">${esc(use)}</span>${p.quality_note ? `<span class="meta">${esc(p.quality_note)}</span>` : ""}</div>`;
   const refs = (s.photos || []).slice(0, 5).map((u) => `<img src="${esc(u)}" alt="" loading="lazy">`).join("");
   const b = (a, label, cls = "") => `<button class="act ${cls}" data-act="${a}" data-id="${p.id}">${label}</button>`;
   const btns = [
     current !== "approved" ? b("approve", "Include") : "",
     ["queue", "geolocate_fail", "claude_fail", "claude_pass"].includes(current) ? b("check", current.startsWith("claude") ? "Check again" : "Check with Claude", "ghost") : "",
+    current === "approved" && q == null ? b("classify", "Classify with Claude", "ghost") : "",
     current !== "queue" ? b("requeue", current === "approved" ? "Take down" : "Back to queue", "ghost") : "",
     current !== "rejected" ? b("reject", "Reject", "warn") : "",
   ].join("");
@@ -138,6 +150,7 @@ function card(p) {
       <div class="meta">${p.kind === "artwork" ? "Artwork. " : ""}Sent ${new Date(p.created_at).toLocaleString("en-AU")}${p.taken_at ? ", taken " + new Date(p.taken_at).toLocaleDateString("en-AU") : ""}. Credit: ${esc(p.credit || "none given")}.</div>
       <div class="meta geo ${geoCls}">${esc(geo)}</div>
       ${claude}
+      ${cls}
       ${refs ? `<div class="meta">Page photos Claude compares against:</div><div class="refs">${refs}</div>` : `<div class="meta">This page has no photos yet, so Claude can only use the description.</div>`}
       <div class="btns">${btns}</div>
     </div></article>`;
@@ -160,7 +173,8 @@ async function act(id, action) {
   const el = document.querySelector(`[data-card="${id}"]`);
   el && el.classList.add("busy");
   try {
-    await api(`/admin/api/photos/${id}/${action}`, { method: "POST" });
+    const out = await api(`/admin/api/photos/${id}/${action}`, { method: "POST" });
+    if (action === "classify") { Object.assign(photos.find((p) => p.id === id) || {}, out); el && el.classList.remove("busy"); return; }
     photos = photos.filter((p) => p.id !== id);
     picked.delete(id);
   } catch (e) {
@@ -189,6 +203,17 @@ document.addEventListener("click", async (e) => {
     $("a", d).href = "/admin/img/" + z.dataset.zoom + "?original=1";
     d.showModal();
   }
+});
+// Correct Claude's interior/exterior call or quality rating by hand.
+document.addEventListener("change", async (e) => {
+  const t = e.target;
+  if (!t.dataset.set || !t.value) return;
+  const p = photos.find((x) => x.id === t.dataset.id);
+  try {
+    const out = await api(`/admin/api/photos/${t.dataset.id}/set`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ [t.dataset.set]: t.dataset.set === "quality" ? Number(t.value) : t.value }) });
+    if (p) Object.assign(p, out, { quality_note: "Set by hand." });
+    render();
+  } catch (err) { alert("That did not work: " + err.message); }
 });
 $("#zoom").addEventListener("click", (e) => { if (e.target.tagName !== "A") e.currentTarget.close(); });
 

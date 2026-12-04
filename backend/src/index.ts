@@ -10,13 +10,14 @@
  *   GET  /admin                        the review page
  *   GET  /admin/api/photos?bucket=     list a bucket
  *   GET  /admin/api/counts             photos per bucket
- *   POST /admin/api/photos/:id/approve | reject | requeue | check
+ *   POST /admin/api/photos/:id/approve | reject | requeue | check | classify
+ *   POST /admin/api/photos/:id/set     {view, quality}: correct Claude's classification
  *   GET  /admin/img/:id[?original=1]   any photo
  */
 import exifr from "exifr/dist/lite.esm.mjs";
 import adminHtml from "./admin.html";
 import { verifyAccess } from "./access";
-import { checkWithClaude } from "./claude";
+import { checkWithClaude, classifyPhoto, HIGH_QUALITY } from "./claude";
 import { metres, getSubject } from "./subjects";
 
 export interface Env {
@@ -37,6 +38,9 @@ export interface Env {
 export type Bucket = "queue" | "geolocate_fail" | "claude_pass" | "claude_fail" | "approved" | "rejected";
 const BUCKETS: Bucket[] = ["queue", "geolocate_fail", "claude_pass", "claude_fail", "approved", "rejected"];
 
+/** Version of the contributor licence shown on the upload form (site/build.py, UPLOAD_TERMS). */
+export const LICENCE = "bentley-built-contributor-1";
+
 export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
@@ -45,7 +49,7 @@ export default {
       if (p.startsWith("/admin")) {
         const who = await verifyAccess(req, env);
         if (!who) return text("Not authorised", 403);
-        return await admin(req, env, url, p);
+        return await admin(req, env, url, p, ctx);
       }
       if (req.method === "OPTIONS") return cors(env, new Response(null, { status: 204 }));
       if (p === "/upload" && req.method === "POST") return cors(env, await upload(req, env));
@@ -78,7 +82,7 @@ async function upload(req: Request, env: Env): Promise<Response> {
   const subjectId = String(form.get("subject") || "");
   if (!(file instanceof File)) return text("No photo attached", 400);
   if (kind !== "building" && kind !== "artwork") return text("Unknown page type", 400);
-  if (form.get("licence") !== "CC-BY-4.0") return text("Licence not accepted", 400);
+  if (form.get("licence") !== LICENCE) return text("Please accept the photo terms", 400);
   const maxBytes = parseFloat(env.MAX_UPLOAD_MB || "20") * 1024 * 1024;
   if (file.size > maxBytes) return text("That file is too large", 413);
 
@@ -127,7 +131,7 @@ async function upload(req: Request, env: Env): Promise<Response> {
   ).bind(
     id, kind, subjectId, bucket, new Date().toISOString(), type, buf.byteLength,
     info && "width" in info ? info.width : null, info && "height" in info ? info.height : null,
-    credit || null, "CC-BY-4.0", takenAt, exifLat, exifLon, devLat, devLon, devAcc, locSource,
+    credit || null, LICENCE, takenAt, exifLat, exifLon, devLat, devLon, devAcc, locSource,
     distance, subject.radius_m, ipHash,
   ).run();
 
@@ -149,20 +153,23 @@ async function approvedFor(env: Env, url: URL): Promise<Response> {
   const kind = url.searchParams.get("kind") || "";
   const subject = url.searchParams.get("subject") || "";
   const rows = await env.DB.prepare(
-    "SELECT id, credit, taken_at, width, height FROM photos WHERE kind = ? AND subject = ? AND bucket = 'approved' ORDER BY decided_at DESC LIMIT 60",
+    `SELECT id, credit, taken_at, width, height, view, quality FROM photos
+     WHERE kind = ? AND subject = ? AND bucket = 'approved'
+     ORDER BY COALESCE(quality, 0) DESC, decided_at DESC LIMIT 60`,
   ).bind(kind, subject).all();
   return json({ photos: rows.results.map(publicRow(url)) }, { "Cache-Control": "public, max-age=60" });
 }
 
 async function approvedAll(env: Env): Promise<Response> {
   const rows = await env.DB.prepare(
-    "SELECT id, kind, subject, credit, taken_at, width, height, decided_at FROM photos WHERE bucket = 'approved' ORDER BY kind, subject, decided_at",
+    "SELECT id, kind, subject, credit, taken_at, width, height, view, quality, licence, decided_at FROM photos WHERE bucket = 'approved' ORDER BY kind, subject, decided_at",
   ).all();
-  return json({ licence: "CC BY 4.0", photos: rows.results }, { "Cache-Control": "public, max-age=300" });
+  return json({ high_quality_from: HIGH_QUALITY, photos: rows.results }, { "Cache-Control": "public, max-age=300" });
 }
 
+// high: quality 4 or 5. The pages use only these, and only high-quality exteriors as the hero.
 const publicRow = (url: URL) => (r: Record<string, unknown>) => ({
-  ...r, url: `${url.origin}/img/${r.id}`, licence: "CC BY 4.0",
+  ...r, url: `${url.origin}/img/${r.id}`, high: typeof r.quality === "number" && r.quality >= HIGH_QUALITY,
 });
 
 async function publicImage(env: Env, id: string): Promise<Response> {
@@ -177,7 +184,7 @@ async function publicImage(env: Env, id: string): Promise<Response> {
 
 // ------------------------------------------------------------------ admin
 
-async function admin(req: Request, env: Env, url: URL, p: string): Promise<Response> {
+async function admin(req: Request, env: Env, url: URL, p: string, ctx: ExecutionContext): Promise<Response> {
   if (p === "/admin" && req.method === "GET") {
     return new Response(adminHtml.replace("__SITE_URL__", env.SITE_URL), {
       headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
@@ -200,7 +207,7 @@ async function admin(req: Request, env: Env, url: URL, p: string): Promise<Respo
     if (!obj) return text("Not found", 404);
     return new Response(obj.body, { headers: { "Content-Type": obj.httpMetadata?.contentType || "image/jpeg", "Cache-Control": "private, max-age=3600" } });
   }
-  const act = p.match(/^\/admin\/api\/photos\/([\w-]+)\/(approve|reject|requeue|check)$/);
+  const act = p.match(/^\/admin\/api\/photos\/([\w-]+)\/(approve|reject|requeue|check|classify|set)$/);
   if (act && req.method === "POST") {
     // Access cookies are SameSite=Lax; also require a same-origin request header for writes.
     if (req.headers.get("X-Requested-With") !== "bentley-admin") return text("Bad request", 400);
@@ -211,18 +218,40 @@ async function admin(req: Request, env: Env, url: URL, p: string): Promise<Respo
     if (action === "approve" || action === "reject" || action === "requeue") {
       const bucket: Bucket = action === "approve" ? "approved" : action === "reject" ? "rejected" : "queue";
       await env.DB.prepare("UPDATE photos SET bucket = ?, decided_at = ? WHERE id = ?").bind(bucket, now, id).run();
+      // A photo approved without a Claude check still needs sorting before the pages can place it.
+      if (action === "approve" && row.quality == null) ctx.waitUntil(classify(env, row));
       return json({ ok: true, bucket });
+    }
+    if (action === "classify") return json({ ok: true, ...(await classify(env, row)) });
+    if (action === "set") {
+      const body = await req.json<{ view?: string; quality?: number }>().catch(() => ({} as { view?: string; quality?: number }));
+      const view = body.view === "interior" || body.view === "exterior" ? body.view : row.view;
+      const q = Number(body.quality);
+      const quality = Number.isInteger(q) && q >= 1 && q <= 5 ? q : row.quality;
+      await env.DB.prepare("UPDATE photos SET view = ?, quality = ?, quality_note = ?, classified_at = ? WHERE id = ?")
+        .bind(view, quality, "Set by hand.", now, id).run();
+      return json({ ok: true, view, quality });
     }
     // check: compare with the page's existing photos
     const result = await checkWithClaude(env, row);
     const bucket: Bucket = result.verdict === "pass" ? "claude_pass" : "claude_fail";
     await env.DB.prepare(
       `UPDATE photos SET bucket = ?, claude_verdict = ?, claude_confidence = ?, claude_reason = ?, claude_people = ?,
-         claude_model = ?, checked_at = ? WHERE id = ?`,
-    ).bind(bucket, result.verdict, result.confidence, result.reason, result.shows_people ? 1 : 0, result.model, now, id).run();
+         claude_model = ?, checked_at = ?, view = COALESCE(?, view), quality = COALESCE(?, quality),
+         quality_note = COALESCE(?, quality_note), classified_at = CASE WHEN ? IS NULL THEN classified_at ELSE ? END WHERE id = ?`,
+    ).bind(bucket, result.verdict, result.confidence, result.reason, result.shows_people ? 1 : 0, result.model, now,
+      result.view, result.quality, result.quality == null ? null : result.quality_note, result.quality, now, id).run();
     return json({ ok: true, bucket, ...result });
   }
   return text("Not found", 404);
+}
+
+async function classify(env: Env, row: Record<string, any>) {
+  const c = await classifyPhoto(env, row);
+  if (!c) return { view: row.view, quality: row.quality, quality_note: "Claude could not classify this photo." };
+  await env.DB.prepare("UPDATE photos SET view = ?, quality = ?, quality_note = ?, classified_at = ? WHERE id = ?")
+    .bind(c.view, c.quality, c.quality_note, new Date().toISOString(), row.id).run();
+  return c;
 }
 
 // ------------------------------------------------------------------ helpers
