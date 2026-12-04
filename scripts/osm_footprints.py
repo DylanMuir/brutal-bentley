@@ -1,8 +1,45 @@
-import pickle,json,re,collections,sys
+"""Match OpenStreetMap building footprints to the Curtin building list.
+
+Usage: python scripts/osm_footprints.py [INPUT.osm] [OUTPUT.geojson]
+
+INPUT.osm is an OSM XML extract of the campus. If omitted, it is downloaded
+from the OSM API (bbox below). OUTPUT defaults to footprints-osm.geojson at the
+repo root. Reads buildings.json from the repo root.
+"""
+import json,re,collections,sys,os,urllib.request,urllib.error,http.client,time
+import xml.etree.ElementTree as ET
 from shapely.geometry import Polygon, LineString, mapping
 from shapely.ops import polygonize, unary_union
-D=sys.argv[1]; OUT=sys.argv[2]
-nodes,ways,rels=pickle.load(open(D+'/osm.pkl','rb'))
+HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
+BBOX='115.874,-32.016,115.905,-31.993'
+SRC=sys.argv[1] if len(sys.argv)>1 else None
+OUT=sys.argv[2] if len(sys.argv)>2 else os.path.join(ROOT,'footprints-osm.geojson')
+def load_osm(src):
+    """Return nodes {id:(lon,lat)}, ways {id:(node_ids,tags,timestamp)}, rels {id:(members,tags)}."""
+    roots=[ET.parse(src).getroot()] if src else fetch([float(v) for v in BBOX.split(',')])
+    tags=lambda e:{t.get('k'):t.get('v') for t in e.findall('tag')}
+    nodes,ways,rels={},{},{}
+    for root in roots:
+        nodes.update({n.get('id'):(float(n.get('lon')),float(n.get('lat'))) for n in root.iter('node')})
+        ways.update({w.get('id'):([nd.get('ref') for nd in w.findall('nd')],tags(w),w.get('timestamp')) for w in root.iter('way')})
+        rels.update({r.get('id'):([(m.get('type'),m.get('ref'),m.get('role')) for m in r.findall('member')],tags(r)) for r in root.iter('relation')})
+    return nodes,ways,rels
+def fetch(b):
+    """Download the bbox from the OSM API, splitting it into quarters while it exceeds the node limit."""
+    url='https://api.openstreetmap.org/api/0.6/map?bbox='+','.join(f'{v:.6f}' for v in b)
+    for attempt in range(3):
+        try:
+            req=urllib.request.Request(url,headers={'User-Agent':'bentley-buildings-footprints'})
+            return [ET.fromstring(urllib.request.urlopen(req,timeout=120).read())]
+        except urllib.error.HTTPError as e:
+            if e.code!=400: raise
+            break  # too many nodes: split below
+        except (http.client.IncompleteRead,urllib.error.URLError,TimeoutError):
+            if attempt==2: raise
+            time.sleep(5)
+    x0,y0,x1,y1=b; xm,ym=(x0+x1)/2,(y0+y1)/2
+    return [r for q in ([x0,y0,xm,ym],[xm,y0,x1,ym],[x0,ym,xm,y1],[xm,ym,x1,y1]) for r in fetch(q)]
+nodes,ways,rels=load_osm(SRC)
 AREAIDS={'5929280':'Bentley campus','504517006':'Bentley campus','504517005':'Bentley campus','197177301':'Bentley campus','197177300':'Bentley campus','504517008':'Technology Park','551529010':'Technology Park'}
 areas={k:Polygon([nodes[n] for n in ways[k][0]]) for k in AREAIDS}
 def relpoly(members):
@@ -20,7 +57,7 @@ for rid,(mem,t) in rels.items():
     if 'building' in t and t.get('type')=='multipolygon':
         p=relpoly(mem)
         if not p.is_empty: items.append(('relation',rid,t,None,p))
-L=json.load(open('/mnt/project-files/bentley-buildings/buildings.json'));L=L['buildings'] if isinstance(L,dict) else L
+L=json.load(open(os.path.join(ROOT,'buildings.json')));L=L['buildings'] if isinstance(L,dict) else L
 listed={str(e['number']).upper():e['name'] for e in L}
 NUM=re.compile(r'^(?:B\.|Building\s+)?(S?\d{3}[A-Z]?\d?|S\d{2})\b',re.I)
 def num_from(s):

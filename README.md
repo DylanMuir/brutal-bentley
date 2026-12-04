@@ -29,7 +29,7 @@ Last updated 1 Dec 2026. Files: `buildings.json` (for the site) and `buildings.c
 - Source conflicts are recorded in each entry's notes, for example the Stadium date and the ARRC opening year.
 
 ## Building footprints (footprints-osm.geojson)
-- 333 building polygons (WGS84) from OpenStreetMap, fetched 2026-12-01 via the OSM API, kept only if they sit inside the OSM Curtin campus, residence or Technology Park areas. Rebuild with scripts/osm_footprints.py.
+- 333 building polygons (WGS84) from OpenStreetMap, fetched 2026-12-01 via the OSM API, kept only if they sit inside the OSM Curtin campus, residence or Technology Park areas. Rebuild with scripts/osm_footprints.py. See `scripts/README.md` for how to run all the build scripts.
 - Licence: ODbL 1.0. Any site using it must show "© OpenStreetMap contributors" with a link to https://www.openstreetmap.org/copyright, and a modified database must be shared under ODbL.
 - Each feature has `curtin_number` (read from OSM name/ref/address tags), `list_number` (the matching buildings.json entry, `exact` or `parent` for sub-blocks like 119A), and its OSM id.
 - Matches 96 of the 99 listed buildings. 83 match through OSM tags. The other 13 were matched by georeferencing the Curtin Perth Campus Map v26.1 PDF (primary source) against the already-matched buildings (affine fit, median error 7 m) and taking the OSM footprint under each map label. These carry `list_match: campus-map-v26` and a `match_confidence`:

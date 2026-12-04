@@ -1,4 +1,5 @@
-import json
+"""Hand-compiled artwork records. Writes scripts/artworks_src.json for artworks_build.py."""
+import json, os
 S={
 'tour26':("Curtin SoundCloud tour of sculptures and murals, 2026 map (Curtin Properties)","https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/06/curtin-soundcloud-tour-sculptures-murals-2026.pdf",True),
 'tour21':("Curtin SoundCloud tour of sculptures and murals, 2021 map (Curtin Properties)","https://s38508.pcdn.co/wp-content/uploads/sites/5/2021/12/curtin-soundcloud-tour-sculptures-murals.pdf",True),
@@ -117,5 +118,5 @@ add(id='nixon-outside-in',status='removed_from_tour',tour_number_2026=None,tour_
  description="Ceiling mural of a geometric butterfly as a 'gateway to the sky', bringing nature into a built-up space (artist quoted in Curtin News).",
  audio_url=SC+'outside-in',images=[scimg('000263030348-xg0vat')],sources=src('tour21','sc','formmap','news16'),
  notes="Not on the 2026 map. Unconfirmed whether it survives.")
-json.dump(A,open('artworks_src.json','w'),indent=1,ensure_ascii=False)
+json.dump(A,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'artworks_src.json'),'w'),indent=1,ensure_ascii=False)
 print(len(A))

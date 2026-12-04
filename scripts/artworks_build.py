@@ -1,9 +1,17 @@
-import json, math, csv
+"""Build artworks.json and artworks.csv at the repo root.
+
+Run artworks_data.py first (it writes scripts/artworks_src.json), then
+    python scripts/artworks_build.py
+Uses scripts/tourmap_affine.json (from tourmap_georef.py), footprints-osm.geojson
+and scripts/artworks_extra.json.
+"""
+import json, math, csv, os
 import numpy as np
-co=np.array(json.load(open('tourmap_affine.json')))
+HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
+co=np.array(json.load(open(os.path.join(HERE,'tourmap_affine.json'))))
 def px2ll(x,y):
     lon,lat=np.array([x,y,1.0])@co; return round(float(lat),6), round(float(lon),6)
-g=json.load(open('/mnt/project-files/bentley-buildings/footprints-osm.geojson'))
+g=json.load(open(os.path.join(ROOT,'footprints-osm.geojson')))
 kx=111320*math.cos(math.radians(-32.005)); ky=110540
 def segd(p,a,b):
     ax,ay=(a[0]-p[0])*kx,(a[1]-p[1])*ky; bx,by=(b[0]-p[0])*kx,(b[1]-p[1])*ky
@@ -24,7 +32,7 @@ def nearest(lat,lon):
             d=0 if inside(p,r) else min(segd(p,a,b) for a,b in zip(r,r[1:]))
             if d<best[0]: best=(d,n)
     return best[1], round(best[0])
-A=json.load(open('artworks_src.json')  # written by artworks_data.py)
+A=json.load(open(os.path.join(HERE,'artworks_src.json')))  # written by artworks_data.py
 for a in A:
     x,y=a.pop('_px')
     lat,lon=px2ll(x,y); a['lat'],a['lon']=lat,lon
@@ -42,14 +50,13 @@ out={"generated":"2026-12-01","campus":"Curtin University, Bentley (Perth) campu
   "audio_url":"Track in Curtin's SoundCloud playlist (account talei-howell-price, titled 'Curtin University Bentley Art and Gardens Audio Tour', created 14 June 2017). The goo.gl short links printed on the maps no longer resolve."},
  "artworks":A}
 # Manually added entries (e.g. reported by the project owner)
-import os
-_x=os.path.join(os.path.dirname(os.path.abspath(__file__)),'artworks_extra.json')
+_x=os.path.join(HERE,'artworks_extra.json')
 if os.path.exists(_x): A.extend(json.load(open(_x)))
-json.dump(out,open('/mnt/project-files/bentley-buildings/artworks.json','w'),indent=1,ensure_ascii=False)
+json.dump(out,open(os.path.join(ROOT,'artworks.json'),'w'),indent=1,ensure_ascii=False)
 cols=['id','status','tour_number_2026','tour_number_2021','type','title','artist','artist_origin','year','medium','program','collection','nearest_building','location','lat','lon','description','narrator','audio_url','image_urls','source_urls','notes']
-with open('/mnt/project-files/bentley-buildings/artworks.csv','w',newline='') as f:
+with open(os.path.join(ROOT,'artworks.csv'),'w',newline='') as f:
     w=csv.writer(f); w.writerow(cols)
     for a in A:
-        r=dict(a); r['image_urls']=' '.join(i['url'] for i in a['images']); r['source_urls']=' '.join(s['url']+(' (primary)' if s['primary'] else ' (secondary)') for s in a['sources'])
+        r=dict(a); r['image_urls']=' '.join(i['url'] for i in a['images']); r['source_urls']=' '.join(s['url']+(' (primary)' if s['primary'] else ' (secondary)') for s in a['sources'] if s['url'])
         w.writerow([r.get(c) if r.get(c) is not None else '' for c in cols])
 for a in A: print(a['id'],a['nearest_building'],a['osm_nearest_building'],a['osm_nearest_distance_m'],a['lat'],a['lon'])
