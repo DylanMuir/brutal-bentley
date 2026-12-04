@@ -5,3 +5,4 @@ scripts/artworks_src.json
 _site/
 node_modules/
 .wrangler/
+screenshots/

@@ -298,7 +298,7 @@ a, button, label { -webkit-tap-highlight-color: rgba(194, 67, 31, .15); }
 .near-panel ol { list-style: none; margin: 0; padding: 0 0 .3rem; }
 .near-panel li a { display: flex; justify-content: space-between; gap: 1rem; padding: .65rem .9rem; text-decoration: none; border-top: 1px solid var(--rule); min-height: 44px; align-items: center; }
 .leaflet-container .near-panel a { color: var(--ink); }
-.leaflet-container .map-pop a.btn { color: var(--paper); }
+.leaflet-container .map-pop a.btn, .leaflet-container .map-overlay a.btn { color: var(--paper); text-decoration: none; }
 .near-panel li .t { font-weight: 800; line-height: 1.2; }
 .near-panel li .t small { display: block; font-weight: 400; color: var(--grey); }
 .near-panel li .d { font-weight: 700; white-space: nowrap; color: var(--accent); }
