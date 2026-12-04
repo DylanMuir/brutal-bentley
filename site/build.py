@@ -221,13 +221,18 @@ def extract_figures(text: str):
 
 # Shown on the upload form and the About page. UPLOAD_LICENCE must match LICENCE in backend/src/index.ts;
 # change both (to a new version) if the wording changes, so each photo records the terms it was sent under.
-UPLOAD_LICENCE = "bentley-built-contributor-1"
+UPLOAD_LICENCE = "bentley-built-contributor-2"
 UPLOAD_TERMS = (
     "<p>By sending a photo you confirm that you took it, or that you otherwise own the copyright in it, "
     "and that you are free to license it.</p>"
     "<p>You give Bentley Built a free, worldwide, non-exclusive and irrevocable licence to display, copy, "
-    "edit, adapt, publish and re-use the photo, in any medium and for any purpose, without royalties or "
-    "other payment. You keep your copyright and can still use the photo however you like.</p>"
+    "edit, adapt, publish and re-use the photo, in any medium and for any purpose, including commercial "
+    "purposes, without royalties or other payment, and to pass these rights on (sublicense them) to others, "
+    "such as Curtin University.</p>"
+    "<p>You also license the photo to everyone else under "
+    '<a href="https://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0</a> '
+    "(CC BY-NC 4.0), so anyone may share and adapt it for non-commercial purposes if they credit you.</p>"
+    "<p>You keep your copyright and can still use the photo however you like.</p>"
     "<p>We credit photos with the name you give, where practical. We may decide not to publish a photo, "
     "or remove it later. Please avoid photos in which people can be identified.</p>"
 )
@@ -254,7 +259,7 @@ def upload_block(kind: str, ident: str, name: str, lat, lon, radius) -> str:
       <div class="upload-fields" hidden>
         <label>Your name for the photo credit <input type="text" name="credit" maxlength="80" autocomplete="name"></label>
         <details class="terms"><summary>Photo terms</summary>{UPLOAD_TERMS}</details>
-        <label class="check"><input type="checkbox" name="licence" value="{UPLOAD_LICENCE}" required> I took this photo or own its copyright, and I agree to the photo terms above, including a free, irrevocable licence for Bentley Built to publish and re-use it for any purpose.</label>
+        <label class="check"><input type="checkbox" name="licence" value="{UPLOAD_LICENCE}" required> I took this photo or own its copyright, and I agree to the photo terms above, including a free, irrevocable licence for Bentley Built to publish, re-use and pass on, and CC BY-NC 4.0 for everyone else.</label>
         <button type="submit" class="btn">Send for review</button>
       </div>
       <p class="upload-status" aria-live="polite"></p>
@@ -639,7 +644,8 @@ def write_artwork(p, bpages):
     chunks = re.split(r"<h2>(.*?)</h2>", rest_html)
     parts.append(f'<div class="lead art-lead">{pre_html}</div>')
     parts.append(jump_nav(([("Listen", "#listen")] if a.get("audio_url") else []) +
-                          ([("Map", "#where")] if a.get("lat") is not None else []) + [("Add a photo", "#add-photo")]))
+                          ([("Map", "#where")] if a.get("lat") is not None else []) +
+                          ([] if a.get("type") == "mural" else [("Add a photo", "#add-photo")])))
 
     facts = [("Artist", a.get("artist")), ("Year", a.get("year")), ("Medium", a.get("medium")),
              ("Location", a.get("location")), ("Programme", a.get("program"))]
@@ -672,7 +678,14 @@ def write_artwork(p, bpages):
                      f'<div class="minimap" data-art="{esc(p["id"])}" data-lat="{lat}" data-lon="{lon}"></div>'
                      f'<p class="prose">Location approximate, read from Curtin\'s 2026 tour map.</p></div></section>')
 
-    parts.append(upload_block("artwork", p["id"], p["title"], lat, lon, 120.0))
+    if a.get("type") == "mural":
+        # A photo of a mural copies the muralist's work, which a visitor cannot license to us
+        # (Copyright Act 1968 s65 covers sculptures in public places, not murals).
+        parts.append('<section class="upload-closed" id="photos"><h2 class="bleed-h">Photos</h2><div class="upload-inner">'
+                     '<p class="upload-lede">We do not take visitor photos of murals. A photograph of a mural reproduces the '
+                     "artist's work, so only the artist can license it.</p></div></section>")
+    else:
+        parts.append(upload_block("artwork", p["id"], p["title"], lat, lon, 120.0))
     intro = md(p["notes_intro"]) if p["notes_intro"] else ""
     parts.append(f'<section class="sources-sec art-sources"><h2 class="bleed-h">Sources</h2>{intro}{fn}'
                  '<p class="legend"><span class="c c-primary">1</span> primary source '
@@ -804,7 +817,7 @@ def write_about():
 <p>Text is set in Helvetica, or the closest font your device has. Building numbers are set in <a href="https://github.com/andrew-paglinawan/QuicksandFamily">Quicksand</a>, used under the <a href="../assets/Quicksand-OFL.txt">SIL Open Font License</a> (cut down to the characters this site needs and renamed "Bentley Sign", as the licence requires for modified copies), as a free stand-in for Curtin Sansa Soft Pro, the commercial typeface Curtin specifies for its building signs. Quicksand is a similar rounded face, not the same font.</p>
 <h3 id="photo-terms">Photos sent in by visitors</h3>
 """ + UPLOAD_TERMS + """
-<p>Approved photos are sorted automatically into views of the outside or the inside and rated for quality. Only high-quality photos are shown: the best outside view can lead the page, and others appear beside the text and in each page's gallery.</p>
+<p>Approved photos are sorted automatically into views of the outside or the inside and rated for quality. Only high-quality photos are shown: the best outside views take turns leading the page, and others appear beside the text and in each page's gallery.</p>
 <h3>Not an official site</h3>
 <p>This is an independent project. It is not published or endorsed by Curtin University.</p>
 </div></div></section>"""
@@ -871,7 +884,7 @@ def main():
                                  "photos": [commons_width(f["url"], 800) for f in p["figs"][:5]]}
                       for p in bpages},
         "artworks": {p["id"]: {"name": p["title"], "lat": p["a"].get("lat"), "lon": p["a"].get("lon"), "radius_m": 120,
-                               "href": f"artworks/{p['id']}/index.html",
+                               "href": f"artworks/{p['id']}/index.html", "uploads": p["a"].get("type") != "mural",
                                "desc": " ".join(x for x in [p["a"].get("artist"), str(p["a"].get("year") or ""),
                                                             p["a"].get("medium"), p["a"].get("location")] if x),
                                "photos": art_refs(p)}

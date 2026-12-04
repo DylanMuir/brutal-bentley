@@ -2,7 +2,8 @@
    The photo service sorts each approved photo as an interior or exterior view and rates
    its quality from 1 to 5 (with Claude, or by hand in the review page). Only high-quality
    photos (4 or 5) are used here:
-   - the best high-quality exterior view becomes the hero; a hero it replaces moves to the gallery;
+   - the hero is picked at random on each visit from the exterior views with the page's top
+     rating (all the 5s, or the 4s if there are no 5s); a hero it replaces moves to the gallery;
    - the rest fill the text sections that have no photo, alternating interior and exterior
      views where both exist;
    - every high-quality photo also appears in the Gallery. */
@@ -22,10 +23,12 @@
     if (!photos.length) return;
     var rest = photos.slice();
 
-    // Hero: best exterior (the service lists the best quality first, then the newest).
-    var hero = null;
-    for (var i = 0; i < rest.length; i++) if (rest[i].view === "exterior") { hero = rest.splice(i, 1)[0]; break; }
-    if (hero) setHero(hero);
+    // Hero: a random pick from the top-rated exteriors, so the page changes between visits.
+    var ext = rest.filter(function (p) { return p.view === "exterior"; });
+    var top = ext.length ? Math.max.apply(null, ext.map(function (p) { return p.quality; })) : 0;
+    var pool = ext.filter(function (p) { return p.quality === top; });
+    var hero = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+    if (hero) { rest.splice(rest.indexOf(hero), 1); setHero(hero); }
 
     // Inline: empty text sections, alternating views, starting with the view the hero is not.
     var queues = { interior: [], exterior: [] };
@@ -80,7 +83,7 @@
   function caption(p) {
     var when = p.taken_at ? ", " + new Date(p.taken_at).getFullYear() : "";
     return (p.credit ? "Photo: " + esc(p.credit) + when + ", sent in by a visitor" : "Photo sent in by a visitor" + when) +
-      ' (<a href="' + ROOT + 'about/index.html#photo-terms">photo terms</a>).';
+      ', <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> (<a href="' + ROOT + 'about/index.html#photo-terms">photo terms</a>).';
   }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });

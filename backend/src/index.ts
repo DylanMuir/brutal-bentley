@@ -39,7 +39,7 @@ export type Bucket = "queue" | "geolocate_fail" | "claude_pass" | "claude_fail" 
 const BUCKETS: Bucket[] = ["queue", "geolocate_fail", "claude_pass", "claude_fail", "approved", "rejected"];
 
 /** Version of the contributor licence shown on the upload form (site/build.py, UPLOAD_TERMS). */
-export const LICENCE = "bentley-built-contributor-1";
+export const LICENCE = "bentley-built-contributor-2"; // + CC BY-NC 4.0 for the public
 
 export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
@@ -88,6 +88,7 @@ async function upload(req: Request, env: Env): Promise<Response> {
 
   const subject = await getSubject(env, kind, subjectId);
   if (!subject) return text("Unknown building or artwork", 400);
+  if (subject.uploads === false) return text("This page does not take photos", 403);
 
   const buf = await file.arrayBuffer();
   const type = sniff(new Uint8Array(buf.slice(0, 32)));
@@ -164,12 +165,12 @@ async function approvedAll(env: Env): Promise<Response> {
   const rows = await env.DB.prepare(
     "SELECT id, kind, subject, credit, taken_at, width, height, view, quality, licence, decided_at FROM photos WHERE bucket = 'approved' ORDER BY kind, subject, decided_at",
   ).all();
-  return json({ high_quality_from: HIGH_QUALITY, photos: rows.results }, { "Cache-Control": "public, max-age=300" });
+  return json({ high_quality_from: HIGH_QUALITY, public_licence: "CC BY-NC 4.0", photos: rows.results }, { "Cache-Control": "public, max-age=300" });
 }
 
 // high: quality 4 or 5. The pages use only these, and only high-quality exteriors as the hero.
 const publicRow = (url: URL) => (r: Record<string, unknown>) => ({
-  ...r, url: `${url.origin}/img/${r.id}`, high: typeof r.quality === "number" && r.quality >= HIGH_QUALITY,
+  ...r, url: `${url.origin}/img/${r.id}`, licence: "CC BY-NC 4.0", high: typeof r.quality === "number" && r.quality >= HIGH_QUALITY,
 });
 
 async function publicImage(env: Env, id: string): Promise<Response> {

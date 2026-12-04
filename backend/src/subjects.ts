@@ -12,6 +12,7 @@ export interface Subject {
   radius_m: number;
   desc?: string;
   photos?: string[];
+  uploads?: boolean; // false for murals: no visitor photos
 }
 type Subjects = { buildings: Record<string, Subject>; artworks: Record<string, Subject> };
 
