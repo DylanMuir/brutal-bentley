@@ -23,38 +23,170 @@ A Cloudflare Worker that takes photos sent from the tour pages, sorts them into 
 
 **Safeguards.** File type is checked from the bytes, not the name. Uploads are capped at 20 MB and 30 an hour per connection (IP addresses are stored only as salted hashes). Visitors must tick that they own the photo and agree to the photo terms (a free, irrevocable, sublicensable licence to Bentley Built for any use, plus CC BY-NC 4.0 for everyone else; wording in `site/build.py`, `UPLOAD_TERMS`). Each photo records the terms version it was sent under (`LICENCE` in `src/index.ts`, which must match `UPLOAD_LICENCE` in `site/build.py`). Admin writes need a custom header, so another site can't trigger them through your Access cookie.
 
-## Setting it up
+## Before you start
 
-You need a free Cloudflare account, an Anthropic API key, and Node.js 22 or later (Wrangler needs it).
+You need:
+
+- **Node.js 22.12 or later.** Wrangler, Cloudflare's command-line tool, refuses to run on older versions. Check with `node --version`. On a Mac with Homebrew, `brew install node` gives you the current version. If `node --version` still shows an old one, another copy (for example from conda or nvm) is earlier on your `PATH`.
+- **This folder's packages:** `cd backend` then `npm install`. Every `npx wrangler ...` command below runs from `backend/`.
+- For the live setup only: a **Cloudflare account** and an **Anthropic API key** (from the Anthropic Console, https://console.anthropic.com). Local testing needs neither, except the key if you want to try the Claude check.
+
+## Test it on your own computer
+
+Locally, Wrangler imitates R2, D1 and Images on your disk (in `backend/.wrangler/`), so nothing touches your Cloudflare account and nothing is charged. You run two things side by side: the Worker on port 8787, and the static site on port 8000, built so that its upload form talks to the local Worker.
+
+### 1. Local settings
 
 ```bash
 cd backend
-npm install
+cp .dev.vars.example .dev.vars
+```
+
+`.dev.vars` is not committed. It overrides `wrangler.toml` while testing:
+
+| Setting | Local value | Why |
+|---|---|---|
+| `SITE_URL` | `http://localhost:8000/` | The Worker accepts uploads only from this site, and reads the list of buildings and artworks from it (`assets/subjects.json`) |
+| `DEV_ADMIN` | `1` | Opens `/admin` without Cloudflare Access. It works only on `localhost`, never on the live Worker |
+| `IP_SALT` | any text | Uploader IP addresses are stored only as salted hashes |
+| `ANTHROPIC_API_KEY` | optional | Needed only for "Check with Claude" and the automatic interior/exterior and quality rating. Each check costs a few cents |
+
+### 2. Create the local database (once)
+
+```bash
+npm run db:init:local
+```
+
+This creates the `photos` table in the local database. Running it again is harmless. To start again from empty, delete `backend/.wrangler/` and run it once more.
+
+### 3. Start the Worker
+
+```bash
+npx wrangler dev
+```
+
+Leave it running. It prints `Ready on http://localhost:8787` and reloads when you edit `src/`. Check it: http://localhost:8787/photos?kind=building&subject=105 should show `{"photos":[]}`.
+
+### 4. Build and serve the site against it
+
+In a second terminal, from the repository root:
+
+```bash
+UPLOAD_ENDPOINT=http://localhost:8787 python3 site/build.py
+python3 -m http.server -d _site 8000
+```
+
+`UPLOAD_ENDPOINT` points this one build at the local Worker without changing `site/config.json`. Build again without it before you commit or push, or just let GitHub Actions build the real site.
+
+### 5. Send a photo
+
+Open a building page, for example http://localhost:8000/buildings/105-t-l-robertson-library/index.html, scroll to **Add a photo**, choose a photo, tick the terms and send it. The page says whether the photo's GPS position is near the building. Your browser may ask to share your location: on `localhost` that is your computer's position, so expect "further than expected" and a photo in **Geolocate fail**. That is the location check working.
+
+From the command line instead:
+
+```bash
+curl -F "photo=@/path/to/photo.jpg" -F kind=building -F subject=105 -F credit=Test \
+  -F licence=bentley-built-contributor-2 http://localhost:8787/upload
+```
+
+### 6. Review it
+
+Open http://localhost:8787/admin. The tabs are the buckets. On each photo you can:
+
+- **Include** it, which puts it on the site straight away.
+- **Check with Claude**, which needs `ANTHROPIC_API_KEY` in `.dev.vars`. Without it, the photo goes to Claude fail with "not set up".
+- Set **View** and **Quality** by hand. Without an API key, included photos are not rated automatically, and unrated photos stay off the pages. Set Exterior and Quality 5 to see a photo become the hero.
+
+Reload the building page: the photo is now the hero image and appears in the Gallery.
+
+### What differs from the live setup
+
+- No Cloudflare Access: `DEV_ADMIN` lets you straight in.
+- Storage is local and private to your computer.
+- Claude checks are real API calls if you add a key, charged to that key.
+
+## Put it on Cloudflare
+
+Run these once, in order. Cloudflare's dashboard is at https://dash.cloudflare.com.
+
+### 1. Account
+
+Sign up at https://dash.cloudflare.com/sign-up and verify your email. You do not need a domain name: the Worker gets a free address on `workers.dev`.
+
+Everything here fits in the free allowances for a site like this, but Cloudflare may ask for a payment card before it switches on **R2** or **Zero Trust**, even on the free plan. In the dashboard, open **R2 Object Storage** once and accept its terms, or the bucket command in step 3 fails.
+
+### 2. Log Wrangler in
+
+```bash
+cd backend
 npx wrangler login
+```
+
+A browser window asks you to allow Wrangler access to your account. `npx wrangler whoami` confirms which account you are in.
+
+### 3. Create the storage
+
+```bash
 npx wrangler r2 bucket create bentley-photos
 npx wrangler d1 create bentley-photos
 ```
 
-Copy the `database_id` that the last command prints into `wrangler.toml`. Set `SITE_URL` there to the published site's address (with the trailing slash). Then:
+The second command prints a block containing `database_id = "..."`. Copy that ID into `wrangler.toml`, replacing `REPLACE-WITH-ID-FROM-wrangler-d1-create`.
+
+### 4. Tell it where the site is
+
+In `wrangler.toml`, set `SITE_URL` to the published site's address, with the trailing slash. For a GitHub Pages project site that is `https://<github-user>.github.io/<repo>/`. The Worker reads `assets/subjects.json` from there, and accepts uploads only from that origin.
+
+### 5. Create the table
 
 ```bash
 npm run db:init
+```
+
+This is the same as the local step, against the real database. Run it once. For a database created before 4 December 2026, see "Upgrading" below.
+
+### 6. Secrets
+
+```bash
 npx wrangler secret put ANTHROPIC_API_KEY
 npx wrangler secret put IP_SALT
+```
+
+Each command asks you to paste the value, which is stored encrypted on Cloudflare and never in this repo. For `IP_SALT`, paste any long random string, for example the output of `openssl rand -hex 32`.
+
+### 7. Deploy
+
+```bash
 npm run deploy
 ```
 
-For `IP_SALT`, paste any long random string. Deploy prints the Worker's address, such as `https://bentley-built-photos.<you>.workers.dev`.
+It prints the Worker's address, such as `https://bentley-built-photos.<your-subdomain>.workers.dev`. The first time, Wrangler may ask you to choose a `workers.dev` subdomain. Check it: `<address>/photos?kind=building&subject=105` should return `{"photos":[]}`. `/admin` returns "Not authorised" until the next step.
 
-**Lock the admin page.** In the Cloudflare dashboard, go to Zero Trust > Access > Applications > Add an application > Self-hosted. Use the Worker's hostname with path `admin`, and a policy that allows only your email address. Copy the application's AUD tag and your team domain (`https://<team>.cloudflareaccess.com`) into `ACCESS_AUD` and `ACCESS_TEAM_DOMAIN` in `wrangler.toml`, then `npm run deploy` again. Until both are set, `/admin` refuses everyone.
+### 8. Lock the admin page with Cloudflare Access
 
-**Switch on uploads on the site.** Put the Worker's address in `site/config.json` as `upload_endpoint`, then rebuild and push the site. Tour pages then show the send button and any approved visitor photos.
+1. In the dashboard, open **Zero Trust**. The first time, choose a team name (this becomes `https://<team>.cloudflareaccess.com`) and the **Free** plan.
+2. Go to **Access > Applications > Add an application > Self-hosted**.
+3. Application name: `Bentley Built admin`. Domain: the Worker's hostname (`bentley-built-photos.<your-subdomain>.workers.dev`), path `admin`. Add a second public hostname entry with path `admin/*` so the admin's API calls are covered too.
+4. Add a policy: action **Allow**, include **Emails**, your email address. Save.
+5. Open the application's **Overview** (or Basic information) and copy its **Application Audience (AUD) Tag**.
+6. In `wrangler.toml`, set `ACCESS_AUD` to that tag and `ACCESS_TEAM_DOMAIN` to `https://<team>.cloudflareaccess.com`, then deploy again:
 
-Then open `https://<worker address>/admin`.
+```bash
+npm run deploy
+```
 
-## Local development
+Now `<address>/admin` sends you to a Cloudflare login page, which emails you a one-time code. The Worker checks Access's signed token itself as well, so the admin stays closed even if the Access application is later removed or misconfigured.
 
-`npx wrangler dev` runs the Worker locally with local R2 and D1 (`npm run db:init:local` first). To open `/admin` locally without Access, add `DEV_ADMIN = "1"` under `[vars]` in a local-only copy of the config; it only works on `localhost`.
+### 9. Switch uploads on in the site
+
+In `site/config.json`, set `upload_endpoint` to the Worker's address, with no trailing slash, then commit and push. GitHub Actions rebuilds the site, and the tour pages show the upload form's send button and any approved photos.
+
+### Day to day
+
+- Review photos at `<address>/admin`.
+- `npx wrangler tail` shows the live Worker's log, useful if uploads fail.
+- `npx wrangler d1 execute bentley-photos --remote --command "SELECT bucket, COUNT(*) FROM photos GROUP BY bucket"` queries the live database directly.
+- After editing anything in `src/`, run `npm run check` (type check), then `npm run deploy`.
 
 ## How approved photos appear on the pages
 
@@ -67,6 +199,8 @@ The tour pages ask the Worker for their approved photos (`GET /photos`) and plac
 The code is `site/static/photos.js`.
 
 ## Upgrading a database created before 4 December 2026
+
+Adds the interior/exterior and quality columns.
 
 ```bash
 npx wrangler d1 execute bentley-photos --remote --file=migrations/0002_view_quality.sql

@@ -89,7 +89,7 @@ async function api(path, opts = {}) {
 }
 
 async function loadSubjects() {
-  try { subjects = await (await fetch(SITE + "assets/subjects.json")).json(); } catch { subjects = { buildings: {}, artworks: {} }; }
+  try { subjects = await api("/admin/api/subjects"); } catch { subjects = { buildings: {}, artworks: {} }; }
 }
 
 async function counts() {

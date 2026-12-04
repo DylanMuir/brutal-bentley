@@ -1,0 +1,10 @@
+# Copy to .dev.vars (not committed) for `npx wrangler dev`. These override [vars] in wrangler.toml locally.
+# The site you are testing with, served by `python3 -m http.server -d _site 8000`:
+SITE_URL=http://localhost:8000/
+# Lets http://localhost:8787/admin open without Cloudflare Access. Only works on localhost.
+DEV_ADMIN=1
+# Any random string.
+IP_SALT=local-test-salt
+# Optional: your Anthropic API key, to try "Check with Claude" and the automatic sorting locally.
+# Each check costs a few cents. Leave it out and checks report "not set up".
+# ANTHROPIC_API_KEY=sk-ant-...

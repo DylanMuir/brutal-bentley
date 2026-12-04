@@ -10,6 +10,7 @@
  *   GET  /admin                        the review page
  *   GET  /admin/api/photos?bucket=     list a bucket
  *   GET  /admin/api/counts             photos per bucket
+ *   GET  /admin/api/subjects           the site's buildings and artworks
  *   POST /admin/api/photos/:id/approve | reject | requeue | check | classify
  *   POST /admin/api/photos/:id/set     {view, quality}: correct Claude's classification
  *   GET  /admin/img/:id[?original=1]   any photo
@@ -18,7 +19,7 @@ import exifr from "exifr/dist/lite.esm.mjs";
 import adminHtml from "./admin.html";
 import { verifyAccess } from "./access";
 import { checkWithClaude, classifyPhoto, HIGH_QUALITY } from "./claude";
-import { metres, getSubject } from "./subjects";
+import { metres, getSubject, loadSubjects } from "./subjects";
 
 export interface Env {
   PHOTOS: R2Bucket;
@@ -39,7 +40,7 @@ export type Bucket = "queue" | "geolocate_fail" | "claude_pass" | "claude_fail" 
 const BUCKETS: Bucket[] = ["queue", "geolocate_fail", "claude_pass", "claude_fail", "approved", "rejected"];
 
 /** Version of the contributor licence shown on the upload form (site/build.py, UPLOAD_TERMS). */
-export const LICENCE = "bentley-built-contributor-2"; // + CC BY-NC 4.0 for the public
+const LICENCE = "bentley-built-contributor-2"; // + CC BY-NC 4.0 for the public
 
 export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
@@ -191,6 +192,8 @@ async function admin(req: Request, env: Env, url: URL, p: string, ctx: Execution
       headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
     });
   }
+  // The site's subjects.json, fetched here so the admin page does not depend on the site's CORS headers.
+  if (p === "/admin/api/subjects") return json(await loadSubjects(env));
   if (p === "/admin/api/counts") {
     const rows = await env.DB.prepare("SELECT bucket, COUNT(*) AS n FROM photos GROUP BY bucket").all<{ bucket: string; n: number }>();
     return json(Object.fromEntries(rows.results.map((r) => [r.bucket, r.n])));

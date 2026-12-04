@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import math
 import re
 import shutil
@@ -30,6 +31,10 @@ SITE_SRC = Path(__file__).resolve().parent
 OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "_site"
 
 CONFIG = json.loads((SITE_SRC / "config.json").read_text())
+# UPLOAD_ENDPOINT=http://localhost:8787 python3 site/build.py points a local build at a local backend
+# without touching config.json.
+if os.environ.get("UPLOAD_ENDPOINT"):
+    CONFIG["upload_endpoint"] = os.environ["UPLOAD_ENDPOINT"]
 SITE_NAME = CONFIG.get("site_name", "Bentley Built")
 
 # Duotone pairs (shadow, highlight) chosen by the period essay a page carries.

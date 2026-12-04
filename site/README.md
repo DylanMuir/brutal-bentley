@@ -10,6 +10,8 @@ python3 -m http.server -d _site 8000
 
 Then open http://localhost:8000.
 
+To try photo uploads against a local photo backend, build with `UPLOAD_ENDPOINT=http://localhost:8787 python3 site/build.py` (see `backend/README.md`, "Test it on your own computer").
+
 ## Layout
 
 | Path | What it is |
@@ -19,6 +21,7 @@ Then open http://localhost:8000.
 | `static/style.css` | All styling |
 | `static/map.js` | Campus map (home and `/map/`) and the small map on each tour page |
 | `static/home.js` | Picks the random "Selected buildings" and "Selected artworks" on each visit |
+| `static/photos.js` | Places approved visitor photos: hero, beside the text, and the Gallery |
 | `static/upload.js` | "Add a photo" on tour pages: reads EXIF GPS, checks distance, posts to the endpoint |
 
 ## Notes
