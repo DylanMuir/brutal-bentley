@@ -7,13 +7,13 @@ here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, here)
 from pages_data import SOURCES  # noqa: E402
 from prose_context import EXTRA_SOURCES, GROUPS  # noqa: E402
-import prose_a, prose_b, prose_c  # noqa: E402
+import prose_a, prose_b, prose_c, prose_tour  # noqa: E402
 
 root = os.path.dirname(here)
 out_dir = os.path.join(root, "pages")
 os.makedirs(out_dir, exist_ok=True)
 
-SRC = {**SOURCES, **EXTRA_SOURCES, **prose_a.PA_SOURCES, **prose_b.PB_SOURCES}
+SRC = {**SOURCES, **EXTRA_SOURCES, **prose_a.PA_SOURCES, **prose_b.PB_SOURCES, **prose_tour.T_SOURCES}
 NOT_CONSULTED = {"apperly-1989", "banham-1966", "frampton-1983", "venturi-1966", "jencks-1977"}
 PROSE = {**prose_a.P, **prose_b.P, **prose_c.P}
 buildings = json.load(open(os.path.join(root, "buildings.json")))["buildings"]
@@ -28,7 +28,7 @@ DATE = {
     "204": "Opened November 1974", "205": "Opened 6 May 1977", "211": "Opened 4 August 1994", "213": "Theatre named and opened November 2009",
     "215": "Completed 2010; opened March 2011", "302": "1960s; upgrade 2020-21", "303": "1960s; refurbished 2009-10",
     "304": "Opened 7 December 2016", "305": "1960s; refurbished 2010-12", "311": "Opened 26 July 1980", "312": "Opened 15 June 1990",
-    "314": "1993 (per manufacturer); laboratories upgraded 2022", "401": "Opened 17 November 1972", "402": "Opened 1975",
+    "314": "1993 (per manufacturer); laboratories upgraded 2022", "309": "Opened 26 November 1971", "401": "Opened 17 November 1972", "404": "Opened 19 April 1980", "402": "Opened 1975",
     "408": "c. 2001; officially opened 10 June 2005", "410": "Completed 2016; opened 2017", "500": "Opened 13 November 2009",
     "610": "Mid-1980s", "613": "Opened 2001",
 }
@@ -117,6 +117,9 @@ for b in buildings:
     L.append(paras(d["architect"], order) + "\n")
     L.append("## The building\n")
     L.append(paras(d["building"], order) + "\n")
+    if n in prose_tour.T:
+        L.append("### On site: what to look for\n")
+        L.append(paras(prose_tour.T[n], order) + "\n")
     L.append("## Architectural and historical context\n")
     if d.get("context"):
         L.append(paras(d["context"], order) + "\n")
@@ -151,6 +154,8 @@ for b in buildings:
              "[bg] marks statements drawn from the compiler's general architectural and historical knowledge, "
              "or from inference, rather than from a source consulted for this page; these should be checked before publication. "
              "Photographs are from Wikimedia Commons under the licences shown and must be credited as given. "
+             "The \"On site\" notes describe only what the cited photographs, maps and plaques show; they were not checked by a site visit. "
+             "Distances and directions in them are approximate, computed from OpenStreetMap footprints. "
              "The context essays under \"Architectural and historical context\" are shared by all buildings of the same period or type.\n")
     txt = "\n".join(L)
     if "—" in txt:
@@ -176,6 +181,7 @@ for k, (t, _) in GROUPS.items():
 R.append("\n## Sourcing conventions\n")
 R.append("- Numbered references point to the page's source list. Curtin, State Library, heritage-register, government and plaque sources are treated as primary; architects', builders' and manufacturers' pages, award citations, biographical dictionaries and journalism are listed as secondary.\n"
          "- **[bg]** marks statements from the compiler's general knowledge or inference rather than a source consulted for the page. These are mostly in the context sections (for example the history of Brutalism or of geodesic domes) and in a few biographical details. They should be checked before publication.\n"
+         "- The **On site: what to look for** notes under each building are a walking guide compiled from the Commons photographs (cited as the compiler's visual observation), opening plaques, OpenStreetMap footprints and named courts, walks and streets (secondary; distances and directions are approximate), and the project's artworks dataset. They were not checked on site, and interiors are described only where a source describes them. Buildings without an openly licensed photograph get a location note only.\n"
          "- Photographs are from Wikimedia Commons (mostly by Orderinchaos, CC BY-SA 4.0 or CC BY 4.0) and must be credited as shown on each page.\n"
          "- Where no source names an architect, the page says so. For WAIT-era buildings it notes that a Public Works Department design is likely but unconfirmed. The Curtin Archives' architectural plans collection is the best place to settle these.\n")
 R.append("## Pages\n")

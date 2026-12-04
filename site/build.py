@@ -436,7 +436,10 @@ def write_building(p, arts, art_slugs, all_pages):
                 f'<div class="cols">{img}<div class="prose">{md(cite(md_text, k))}</div></div></section>')
 
     parts.append(body_section("Architect", p["sec"].get("The architect", ""), figs.pop(0) if figs else None))
-    parts.append(body_section("Building", p["sec"].get("The building", ""), figs.pop(0) if figs else None, flip=True))
+    bldg, _, onsite = p["sec"].get("The building", "").partition("### On site: what to look for")
+    parts.append(body_section("Building", bldg, figs.pop(0) if figs else None, flip=True))
+    if onsite.strip():
+        parts.append(body_section("On site", onsite, figs.pop(0) if figs else None))
     if p["ctx_pre"].strip():
         parts.append(body_section("Context", p["ctx_pre"], figs.pop(0) if figs else None))
 
