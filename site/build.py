@@ -558,7 +558,8 @@ def build_artworks(art_data, buildings_pages):
             if m:
                 kinds[m.group(1)] = "secondary" if "Secondary source" in l else "primary"
         photos = [m.groupdict() for m in PHOTO_LINE.finditer(photos_md)]
-        prose_secs = [(h, b) for h, b in secs if b.strip()]
+        # Notes, Photographs and Listen are drawn by write_artwork in their own sections.
+        prose_secs = [(h, b) for h, b in secs if h in sec and b.strip()]
         specific = sum(words(b) for _, b in prose_secs) + words(pre)
         score = specific + 150 * min(len(photos), 3)
         pages.append({"id": aid, "title": title, "a": a, "pre": pre.strip(), "secs": prose_secs, "defs": defs,
