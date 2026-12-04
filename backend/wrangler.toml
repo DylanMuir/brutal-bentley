@@ -1,0 +1,38 @@
+# Photo submissions backend for the Bentley Built site.
+# Nothing here is deployed until someone runs `npm run deploy` with a Cloudflare login.
+name = "bentley-built-photos"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# admin.html is bundled into the Worker as a string.
+rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
+
+[vars]
+# Where the static site lives (for CORS and for assets/subjects.json).
+SITE_URL = "https://REPLACE-ME.github.io/REPLACE-ME/"
+# Cloudflare Access: your team domain and the Application Audience (AUD) tag of
+# the Access application that protects /admin. Admin is closed until both are set.
+ACCESS_TEAM_DOMAIN = ""
+ACCESS_AUD = ""
+CLAUDE_MODEL = "claude-opus-5-5"
+MAX_UPLOAD_MB = "20"
+UPLOADS_PER_HOUR = "30"
+
+# Secrets (set with `npx wrangler secret put NAME`, never committed):
+#   ANTHROPIC_API_KEY  for the Claude photo check
+#   IP_SALT            any long random string; uploader IPs are stored only as salted hashes
+
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "bentley-photos"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bentley-photos"
+database_id = "REPLACE-WITH-ID-FROM-wrangler-d1-create"
+
+# Cloudflare Images: converts HEIC and large phone photos to a 1600px JPEG for
+# display and for Claude. Free plan includes 5,000 unique transformations a month.
+[images]
+binding = "IMAGES"

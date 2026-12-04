@@ -211,6 +211,7 @@ def upload_block(kind: str, ident: str, name: str, lat, lon, radius) -> str:
     if lat is not None:
         loc = f' data-lat="{lat:.6f}" data-lon="{lon:.6f}" data-radius="{radius:.0f}"'
     return f"""
+<section class="visitor-photos" hidden><h2 class="bleed-h">Visitors</h2><div class="grid"></div></section>
 <section class="upload" id="add-photo" data-kind="{kind}" data-id="{esc(ident)}" data-name="{esc(name)}"{loc}>
   <h2 class="bleed-h">Add a photo</h2>
   <div class="upload-inner">
@@ -390,7 +391,7 @@ def build_buildings(buildings, artworks_by_bldg, locs, art_slugs):
 
 def first_sentence(text: str, limit: int = 220) -> str:
     t = re.sub(r"\s+", " ", re.sub(r"\[[^\]]*\]\([^)]*\)|\[(\d+|bg)(, ?(\d+|bg))*\]", "", text)).strip()
-    m = re.match(r"(.+?[.!?])(\s|$)", t)
+    m = re.match(r"(.+?[a-z0-9)\]][.!?])(\s+[A-Z\"'(]|$)", t)
     s = m.group(1) if m else t
     return s if len(s) <= limit else s[: limit - 3].rsplit(" ", 1)[0] + "..."
 
@@ -808,10 +809,28 @@ def main():
     (OUT / ".nojekyll").write_text("")
 
     # A machine-readable list for the photo backend: where each subject is, and how far away is acceptable.
+    # Used by the photo backend: position, accepted radius, a short description and the
+    # page's existing photos, which the Claude check compares a submission against.
+    def art_refs(p):
+        out = []
+        for ph in p["photos"]:
+            if ph["match"] not in ("confirmed", "probable"):
+                continue
+            u = ph["img"]
+            if "upload.wikimedia.org" in u:  # full-size originals can be too big; ask Commons for a thumbnail
+                u = "https://commons.wikimedia.org/wiki/Special:FilePath/" + u.rsplit("/", 1)[1] + "?width=800"
+            out.append(u)
+        return out[:5]
     subjects = {
-        "buildings": {p["num"]: {"name": p["name"], "lat": p["lat"], "lon": p["lon"], "radius_m": round(p["radius"])}
+        "buildings": {p["num"]: {"name": p["name"], "lat": p["lat"], "lon": p["lon"], "radius_m": round(p["radius"]),
+                                 "href": f"buildings/{p['slug']}/index.html", "desc": first_sentence(p["lead"], 400),
+                                 "photos": [commons_width(f["url"], 800) for f in p["figs"][:5]]}
                       for p in bpages},
-        "artworks": {p["id"]: {"name": p["title"], "lat": p["a"].get("lat"), "lon": p["a"].get("lon"), "radius_m": 120}
+        "artworks": {p["id"]: {"name": p["title"], "lat": p["a"].get("lat"), "lon": p["a"].get("lon"), "radius_m": 120,
+                               "href": f"artworks/{p['id']}/index.html",
+                               "desc": " ".join(x for x in [p["a"].get("artist"), str(p["a"].get("year") or ""),
+                                                            p["a"].get("medium"), p["a"].get("location")] if x),
+                               "photos": art_refs(p)}
                      for p in apages},
     }
     (OUT / "assets" / "subjects.json").write_text(json.dumps(subjects, indent=1))

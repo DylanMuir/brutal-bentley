@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Photo review | Bentley Built</title>
+<style>
+  :root { --paper:#f5f3ee; --ink:#111; --grey:#6d6a64; --rule:#d8d4cb; --accent:#c2431f; --ok:#1f6b33;
+          --sans:"Helvetica Neue",Helvetica,Arial,sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:400 15px/1.45 var(--sans); }
+  header { padding: 1.5rem 2rem 0; }
+  h1 { font-weight:900; letter-spacing:-.05em; font-size:clamp(3rem,9vw,8rem); line-height:.85; margin:0 0 1.5rem -.06em; white-space:nowrap; }
+  nav.tabs { display:flex; flex-wrap:wrap; gap:0; border-bottom:2px solid var(--ink); }
+  nav.tabs button { font:700 14px var(--sans); background:none; border:0; padding:.8rem 1.1rem; cursor:pointer; border-bottom:4px solid transparent; margin-bottom:-2px; }
+  nav.tabs button.on { border-color:var(--ink); }
+  nav.tabs .n { display:inline-block; min-width:1.6em; margin-left:.35rem; padding:0 .35em; border-radius:1em; background:var(--ink); color:var(--paper); font-size:12px; text-align:center; }
+  .bar { display:flex; gap:.6rem; align-items:center; padding:1rem 2rem; position:sticky; top:0; background:var(--paper); z-index:5; border-bottom:1px solid var(--rule); flex-wrap:wrap; }
+  .bar .sel { margin-right:auto; color:var(--grey); }
+  button.act { font:700 13px var(--sans); padding:.55rem .9rem; border:2px solid var(--ink); background:var(--ink); color:var(--paper); cursor:pointer; }
+  button.act.ghost { background:transparent; color:var(--ink); }
+  button.act.warn { background:transparent; color:var(--accent); border-color:var(--accent); }
+  button.act:disabled { opacity:.35; cursor:default; }
+  main { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:2rem; padding:2rem; }
+  .card { background:#fff; border:1px solid var(--rule); display:flex; flex-direction:column; }
+  .card.picked { outline:3px solid var(--accent); }
+  .card .ph { position:relative; aspect-ratio:4/3; background:#ddd; overflow:hidden; cursor:zoom-in; }
+  .card .ph img { width:100%; height:100%; object-fit:cover; display:block; }
+  .card .pick { position:absolute; top:.6rem; left:.6rem; width:22px; height:22px; }
+  .card .body { padding:.9rem 1rem 1rem; display:flex; flex-direction:column; gap:.35rem; flex:1; }
+  .card h3 { margin:0; font-size:17px; font-weight:800; letter-spacing:-.01em; line-height:1.2; }
+  .card h3 a { color:inherit; }
+  .meta { color:var(--grey); font-size:13px; }
+  .geo.far { color:var(--accent); font-weight:700; }
+  .geo.ok { color:var(--ok); font-weight:700; }
+  .claude { font-size:13px; border-left:3px solid var(--ink); padding:.3rem .6rem; background:var(--paper); }
+  .claude.pass { border-color:var(--ok); }
+  .claude.fail { border-color:var(--accent); }
+  .refs { display:flex; gap:4px; margin-top:.2rem; }
+  .refs img { width:56px; height:42px; object-fit:cover; }
+  .btns { display:flex; gap:.4rem; flex-wrap:wrap; margin-top:auto; padding-top:.6rem; }
+  .empty { grid-column:1/-1; color:var(--grey); font-size:18px; padding:3rem 0; }
+  .busy { opacity:.5; pointer-events:none; }
+  dialog { border:0; padding:0; max-width:95vw; max-height:95vh; background:#000; }
+  dialog img { max-width:95vw; max-height:90vh; display:block; }
+  dialog a { color:#fff; display:block; padding:.5rem; font-size:13px; }
+  .help { padding:0 2rem; color:var(--grey); max-width:60rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Photo review</h1>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+<p class="help" id="help"></p>
+<div class="bar">
+  <span class="sel" id="sel">Nothing selected</span>
+  <button class="act ghost" id="all">Select all</button>
+  <button class="act" data-bulk="approve" disabled>Include selected</button>
+  <button class="act ghost" data-bulk="check" disabled>Check selected with Claude</button>
+  <button class="act ghost" data-bulk="requeue" disabled>Back to queue</button>
+  <button class="act warn" data-bulk="reject" disabled>Reject selected</button>
+</div>
+<main id="grid"></main>
+<dialog id="zoom"><img alt=""><a target="_blank" rel="noopener">Open original file</a></dialog>
+<script>
+const SITE = "__SITE_URL__".replace(/\/?$/, "/");
+const TABS = [
+  ["queue", "Queue", "New photos taken within range of their building, or with no location. Include them straight away, or ask Claude to compare them with the page's existing photos."],
+  ["geolocate_fail", "Geolocate fail", "Photos whose location puts them further from the building than expected. Check them yourself or send them to Claude."],
+  ["claude_pass", "Claude pass", "Claude thinks these show the right building or artwork. Include the ones you are happy with."],
+  ["claude_fail", "Claude fail", "Claude thinks these show something else, could not tell, or found a problem. Its reason is on each card."],
+  ["approved", "Included", "Photos now shown on the site. Move one back to the queue to take it down."],
+  ["rejected", "Rejected", "Not shown anywhere. Move back to the queue if you change your mind."],
+];
+let current = "queue", subjects = null, photos = [], picked = new Set();
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, { ...opts, headers: { "X-Requested-With": "bentley-admin", ...(opts.headers || {}) }, credentials: "same-origin" });
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+
+async function loadSubjects() {
+  try { subjects = await (await fetch(SITE + "assets/subjects.json")).json(); } catch { subjects = { buildings: {}, artworks: {} }; }
+}
+
+async function counts() {
+  const c = await api("/admin/api/counts");
+  $("#tabs").innerHTML = TABS.map(([k, label]) =>
+    `<button data-tab="${k}" class="${k === current ? "on" : ""}">${label}<span class="n">${c[k] || 0}</span></button>`).join("");
+  $("#help").textContent = TABS.find((t) => t[0] === current)[2];
+}
+
+async function load() {
+  picked.clear();
+  $("#grid").classList.add("busy");
+  const [{ photos: list }] = await Promise.all([api("/admin/api/photos?bucket=" + current), counts()]);
+  photos = list;
+  render();
+  $("#grid").classList.remove("busy");
+}
+
+function subjectOf(p) {
+  const set = p.kind === "building" ? subjects.buildings : subjects.artworks;
+  return set[p.subject] || { name: p.subject, photos: [] };
+}
+
+function card(p) {
+  const s = subjectOf(p);
+  const title = p.kind === "building" ? `${esc(p.subject)} ${esc(s.name)}` : esc(s.name);
+  const page = s.href ? SITE + s.href : null;
+  let geo = "No location in the photo or from the device.";
+  let geoCls = "";
+  if (p.distance_m != null) {
+    const d = p.distance_m < 1000 ? Math.round(p.distance_m) + " m" : (p.distance_m / 1000).toFixed(1) + " km";
+    geoCls = p.distance_m > p.radius_m ? "far" : "ok";
+    geo = `${d} from the building (limit ${Math.round(p.radius_m)} m), from ${p.loc_source === "exif" ? "photo GPS" : "device location"}`;
+  } else if (p.loc_source !== "none") {
+    geo = "Located, but this page has no mapped position.";
+  }
+  const claude = p.claude_verdict ? `<div class="claude ${p.claude_verdict === "pass" ? "pass" : "fail"}"><b>Claude: ${esc(p.claude_verdict)}</b>${p.claude_confidence != null ? " (" + Math.round(p.claude_confidence * 100) + "%)" : ""}. ${esc(p.claude_reason)}${p.claude_people ? " <b>Shows identifiable people.</b>" : ""}</div>` : "";
+  const refs = (s.photos || []).slice(0, 5).map((u) => `<img src="${esc(u)}" alt="" loading="lazy">`).join("");
+  const b = (a, label, cls = "") => `<button class="act ${cls}" data-act="${a}" data-id="${p.id}">${label}</button>`;
+  const btns = [
+    current !== "approved" ? b("approve", "Include") : "",
+    ["queue", "geolocate_fail", "claude_fail", "claude_pass"].includes(current) ? b("check", current.startsWith("claude") ? "Check again" : "Check with Claude", "ghost") : "",
+    current !== "queue" ? b("requeue", current === "approved" ? "Take down" : "Back to queue", "ghost") : "",
+    current !== "rejected" ? b("reject", "Reject", "warn") : "",
+  ].join("");
+  return `<article class="card${picked.has(p.id) ? " picked" : ""}" data-card="${p.id}">
+    <div class="ph" data-zoom="${p.id}"><img src="/admin/img/${p.id}" alt="" loading="lazy"><input type="checkbox" class="pick" data-pick="${p.id}" ${picked.has(p.id) ? "checked" : ""} aria-label="Select"></div>
+    <div class="body">
+      <h3>${page ? `<a href="${esc(page)}" target="_blank" rel="noopener">${title}</a>` : title}</h3>
+      <div class="meta">${p.kind === "artwork" ? "Artwork. " : ""}Sent ${new Date(p.created_at).toLocaleString("en-AU")}${p.taken_at ? ", taken " + new Date(p.taken_at).toLocaleDateString("en-AU") : ""}. Credit: ${esc(p.credit || "none given")}.</div>
+      <div class="meta geo ${geoCls}">${esc(geo)}</div>
+      ${claude}
+      ${refs ? `<div class="meta">Page photos Claude compares against:</div><div class="refs">${refs}</div>` : `<div class="meta">This page has no photos yet, so Claude can only use the description.</div>`}
+      <div class="btns">${btns}</div>
+    </div></article>`;
+}
+
+function render() {
+  $("#grid").innerHTML = photos.length ? photos.map(card).join("") : `<p class="empty">Nothing here.</p>`;
+  const n = picked.size;
+  $("#sel").textContent = n ? `${n} selected` : "Nothing selected";
+  document.querySelectorAll("[data-bulk]").forEach((btn) => {
+    const a = btn.dataset.bulk;
+    const hidden = (a === "approve" && current === "approved") || (a === "requeue" && current === "queue") ||
+      (a === "reject" && current === "rejected") || (a === "check" && ["approved", "rejected"].includes(current));
+    btn.hidden = hidden;
+    btn.disabled = !n;
+  });
+}
+
+async function act(id, action) {
+  const el = document.querySelector(`[data-card="${id}"]`);
+  el && el.classList.add("busy");
+  try {
+    await api(`/admin/api/photos/${id}/${action}`, { method: "POST" });
+    photos = photos.filter((p) => p.id !== id);
+    picked.delete(id);
+  } catch (e) {
+    alert("That did not work: " + e.message);
+    el && el.classList.remove("busy");
+  }
+}
+
+document.addEventListener("click", async (e) => {
+  const t = e.target;
+  if (t.dataset.tab) { current = t.dataset.tab; load(); return; }
+  if (t.dataset.act) { await act(t.dataset.id, t.dataset.act); render(); counts(); return; }
+  if (t.dataset.pick) { t.checked ? picked.add(t.dataset.pick) : picked.delete(t.dataset.pick); render(); return; }
+  if (t.id === "all") { photos.forEach((p) => picked.add(p.id)); render(); return; }
+  if (t.dataset.bulk) {
+    const ids = [...picked];
+    // One at a time: Claude checks take a while, and this keeps the page responsive.
+    for (const id of ids) { await act(id, t.dataset.bulk); render(); }
+    counts();
+    return;
+  }
+  const z = t.closest("[data-zoom]");
+  if (z && !t.dataset.pick) {
+    const d = $("#zoom");
+    $("img", d).src = "/admin/img/" + z.dataset.zoom;
+    $("a", d).href = "/admin/img/" + z.dataset.zoom + "?original=1";
+    d.showModal();
+  }
+});
+$("#zoom").addEventListener("click", (e) => { if (e.target.tagName !== "A") e.currentTarget.close(); });
+
+loadSubjects().then(load);
+</script>
+</body>
+</html>

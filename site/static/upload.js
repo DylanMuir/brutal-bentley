@@ -16,6 +16,31 @@
 
   if (!endpoint) {
     statusEl.textContent = "Photo submissions are not open yet. You can still check a photo's location here.";
+  } else {
+    showApproved();
+  }
+
+  // Photos sent in by visitors and approved, shown above the upload form.
+  function showApproved() {
+    var box = document.querySelector(".visitor-photos");
+    if (!box) return;
+    var base = endpoint.replace(/\/$/, "");
+    fetch(base + "/photos?kind=" + encodeURIComponent(sec.dataset.kind) + "&subject=" + encodeURIComponent(sec.dataset.id))
+      .then(function (r) { return r.ok ? r.json() : { photos: [] }; })
+      .then(function (d) {
+        if (!d.photos || !d.photos.length) return;
+        box.querySelector(".grid").innerHTML = d.photos.map(function (p) {
+          var when = p.taken_at ? ", " + new Date(p.taken_at).getFullYear() : "";
+          var who = p.credit ? esc(p.credit) : "A visitor";
+          return '<figure><div class="img"><img src="' + esc(p.url) + '" alt="Visitor photograph of ' + esc(sec.dataset.name) +
+            '" loading="lazy"></div><figcaption>Photo: ' + who + when + ', <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption></figure>';
+        }).join("");
+        box.hidden = false;
+      })
+      .catch(function () {});
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
   }
 
   function metres(a1, o1, a2, o2) {

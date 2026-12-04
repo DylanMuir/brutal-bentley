@@ -3,3 +3,5 @@ __pycache__/
 .DS_Store
 scripts/artworks_src.json
 _site/
+node_modules/
+.wrangler/
