@@ -1,3 +1,8 @@
+@font-face {
+  font-family: "Bentley Sign";
+  src: url("nunito-latin.woff2") format("woff2");
+  font-weight: 200 1000; font-display: swap;
+}
 /* Bentley Built: modern architectural style.
    Big black Helvetica headings that run off the page, lots of white space,
    photographs as tinted monochrome bands. */
@@ -15,6 +20,9 @@
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --measure: 38rem;
   --sans: "Helvetica Neue", Helvetica, "Nimbus Sans", "Liberation Sans", Arial, sans-serif;
+  /* Building numbers. Curtin's signs use Curtin Sansa Soft Pro, a commercial typeface;
+     Nunito (SIL OFL) is a free stand-in with the same soft, rounded numerals. */
+  --sign: "Bentley Sign", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -94,6 +102,11 @@ section { padding: 0 var(--gutter); }
   pointer-events: none; mix-blend-mode: multiply;
 }
 .has-img .hero-num { -webkit-text-stroke-color: var(--paper); mix-blend-mode: normal; opacity: .9; }
+/* Building numbers in the face of Curtin's building signs (see --sign). */
+.bnum { font-family: var(--sign); letter-spacing: -.02em; }
+.hero-num.bnum { font-weight: 600; letter-spacing: -.03em; line-height: .8; }
+.card .noimg span.bnum { font-weight: 700; letter-spacing: -.03em; }
+.card .n.bnum, .index-list .n.bnum { font-weight: 800; letter-spacing: .02em; }
 .hero-text { position: relative; z-index: 3; max-width: 100%; }
 .hero-text .kicker { background: var(--paper); display: inline-block; padding: .3rem .5rem .3rem 0; }
 .hero .bleed { background: none; max-width: 14ch; }
@@ -255,7 +268,7 @@ li.src-secondary .src-n, .footnote li.src-secondary::marker { color: var(--secon
 .leaflet-tooltip.map-tip { background: var(--ink); color: var(--paper); border: 0; border-radius: 0; font-weight: 700; font-size: .85rem; box-shadow: none; padding: .35rem .6rem; }
 .leaflet-tooltip.map-tip::before { display: none; }
 .leaflet-tooltip.map-tip small { display: block; font-weight: 400; opacity: .75; }
-.leaflet-tooltip.num-label { background: none; border: 0; box-shadow: none; color: var(--paper); font-weight: 900; font-size: .7rem; padding: 0; }
+.leaflet-tooltip.num-label { background: none; border: 0; box-shadow: none; color: var(--paper); font-family: var(--sign); font-weight: 800; font-size: .7rem; padding: 0; }
 .leaflet-tooltip.num-label::before { display: none; }
 .leaflet-control-attribution { font-size: .65rem; }
 

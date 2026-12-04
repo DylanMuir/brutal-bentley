@@ -432,7 +432,7 @@ def write_building(p, arts, art_slugs, all_pages):
     parts.append(f"""
 <section class="hero{' has-img' if hero else ''}">
   {hero_bg}
-  <div class="hero-num" aria-hidden="true">{esc(p['num'])}</div>
+  <div class="hero-num bnum" aria-hidden="true">{esc(p['num'])}</div>
   <div class="hero-text">
     <p class="kicker">Building {esc(p['num'])} &middot; {esc(p['zone'])}</p>
     <h1 class="bleed">{esc(p['name'])}</h1>
@@ -739,7 +739,7 @@ def write_lists(bpages, apages, buildings):
             img = commons_width(p["figs"][0]["url"], 480) if p["figs"] else ""
             rows.append(
                 f'<li style="{tint_style(p["tint"])}"><a href="{esc(p["slug"])}/index.html">'
-                f'<span class="n">{esc(p["num"])}</span><span class="t">{esc(p["name"])}</span>'
+                f'<span class="n bnum">{esc(p["num"])}</span><span class="t">{esc(p["name"])}</span>'
                 f'<span class="m">{esc(p["year"] if p["year"] != "Not confirmed" else "")}</span>'
                 f'<span class="m2">{esc(p["architect"] if p["architect"] != "Not confirmed" else "")}</span>'
                 + (f'<span class="thumb duo"><img src="{esc(img)}" alt="" loading="lazy"></span>' if img else "")
@@ -786,6 +786,8 @@ def write_about():
 <p>Building numbers, names and uses come from the Curtin Perth Campus Map v26 (19 January 2026). Building outlines on the maps are from OpenStreetMap, &copy; OpenStreetMap contributors, available under the <a href="https://www.openstreetmap.org/copyright">Open Database Licence</a>. Artwork positions are approximate, read from Curtin's 2026 audio tour map.</p>
 <h3>Photographs</h3>
 <p>Photographs are openly licensed images from Wikimedia Commons and Flickr, credited where they appear. Images marked "Shown tinted" are displayed with a colour filter; the original files are unaltered at their source.</p>
+<h3>Type</h3>
+<p>Text is set in Helvetica, or the closest font your device has. Building numbers are set in <a href="https://github.com/googlefonts/nunito">Nunito</a>, used under the <a href="../assets/Nunito-OFL.txt">SIL Open Font License</a>, as a free stand-in for Curtin Sansa Soft Pro, the commercial typeface Curtin specifies for its building signs. Nunito is a close match, not the same font.</p>
 <h3>Not an official site</h3>
 <p>This is an independent project. It is not published or endorsed by Curtin University.</p>
 </div></div></section>"""
