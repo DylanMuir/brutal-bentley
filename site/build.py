@@ -50,6 +50,14 @@ TINTS = {
     "art": ("#2a0f1e", "#f0cfd9"),           # rose, for artworks
     "garden": ("#14240f", "#dbe8c2"),        # leaf, for gardens
 }
+# Stamp ink for each tint: the colours of a desk stamp pad, not the photo tints.
+INKS = {
+    "wait": "#a8361c", "late20": "#9c1f2e", "contemporary": "#1f4d93", "exchange": "#4a3a96",
+    "residences": "#2c6a42", "techpark": "#11676b", "services": "#2b2b2b", "sport": "#b0591a",
+    "art": "#b0204e", "garden": "#3b7a2a",
+}
+TOUR_TOTAL = 0  # set in main(): buildings plus artworks still on the tour
+
 ESSAY_KEYS = {
     "The WAIT campus and the Brutalist tradition": "wait",
     "After Brutalism": "late20",
@@ -150,12 +158,14 @@ def page(title: str, body: str, depth: int, *, desc: str = "", extra_head: str =
     nav = (
         f'<header class="site-head"><a class="brand" href="{up}index.html">{esc(SITE_NAME)}</a>'
         f'<nav><a href="{up}map/index.html">Map</a><a href="{up}buildings/index.html">Buildings</a>'
-        f'<a href="{up}artworks/index.html">Artworks</a><a href="{up}about/index.html">About</a></nav></header>'
+        f'<a href="{up}artworks/index.html">Artworks</a><a href="{up}tour/index.html">Tour<span class="nav-count" data-tour-count hidden></span></a>'
+        f'<a href="{up}about/index.html">About</a></nav></header>'
         # Phones: a thumb-height tab bar instead of the top links.
         f'<nav class="tabbar" aria-label="Main"><a href="{up}map/index.html#locate"><span class="ic" aria-hidden="true">&#9673;</span>Near me</a>'
         f'<a href="{up}map/index.html"><span class="ic" aria-hidden="true">&#9638;</span>Map</a>'
         f'<a href="{up}buildings/index.html"><span class="ic" aria-hidden="true">&#9635;</span>Buildings</a>'
-        f'<a href="{up}artworks/index.html"><span class="ic" aria-hidden="true">&#9679;</span>Artworks</a></nav>'
+        f'<a href="{up}artworks/index.html"><span class="ic" aria-hidden="true">&#9679;</span>Artworks</a>'
+        f'<a href="{up}tour/index.html"><span class="ic" aria-hidden="true">&#10026;</span>Tour<span class="nav-count" data-tour-count hidden></span></a></nav>'
     )
     foot = (
         '<footer class="site-foot"><div class="foot-big" aria-hidden="true">Bentley</div>'
@@ -164,7 +174,7 @@ def page(title: str, body: str, depth: int, *, desc: str = "", extra_head: str =
         'Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). '
         f'Photographs are credited where they appear. <a href="{up}about/index.html">Sources and credits</a>.</p></footer>'
     )
-    js = "".join(f'<script src="{up}assets/{s}?v={ASSET_V}"></script>' for s in (scripts or []))
+    js = "".join(f'<script src="{up}assets/{s}?v={ASSET_V}"></script>' for s in (scripts or []) + ["tour.js"])
     cfg = json.dumps({"root": up, "uploadEndpoint": CONFIG.get("upload_endpoint"), "v": DATA_V})
     return f"""<!DOCTYPE html>
 <html lang="en-AU">
@@ -241,6 +251,16 @@ UPLOAD_TERMS = (
     "<p>We credit photos with the name you give, where practical. We may decide not to publish a photo, "
     "or remove it later. Please avoid photos in which people can be identified.</p>"
 )
+
+
+def collect_block(kind: str, ident: str, num, title: str, sub: str, ink: str) -> str:
+    """The "Collect stamp" block on a tour page; tour.js draws the stamp and keeps the cookie."""
+    return (f'<section class="collect" id="collect" data-key="1" data-kind="{kind}" data-id="{esc(ident)}" data-num="{esc(num or "")}" '
+            f'data-title="{esc(title)}" data-sub="{esc(sub)}" data-ink="{ink}" data-total="{TOUR_TOTAL}">'
+            '<div class="collect-slot"></div><div class="collect-text"><p class="label">Bentley campus tour</p>'
+            '<p class="collect-msg">Seen it? Collect its stamp for your tour card.</p>'
+            '<p class="collect-actions"><button type="button" class="btn collect-btn">Collect stamp</button>'
+            '<a href="../../tour/index.html">Your stamp card</a></p></div></section>')
 
 
 def upload_block(kind: str, ident: str, name: str, lat, lon, radius) -> str:
@@ -470,6 +490,7 @@ def write_building(p, arts, art_slugs, all_pages):
         jumps.append(("Map", "#where"))
     jumps.append(("Add a photo", "#add-photo"))
     parts.append(jump_nav(jumps))
+    parts.append(collect_block("b", p["num"], p["num"], p["name"], "Building", INKS[p["tint"]]))
 
     rows = "".join(f"<div><dt>{esc(a)}</dt><dd>{md_inline(v)}</dd></div>" for a, v in p["glance"] if a != "Building number")
     parts.append(f'<section class="glance"><h2 class="label">At a glance</h2><dl>{rows}</dl></section>')
@@ -623,7 +644,7 @@ def write_artwork(p, bpages):
     parts.append(f"""
 <section class="hero{' has-img' if hero else ''}">
   {hero_bg}
-  <div class="hero-num" aria-hidden="true">{esc(stop or '')}</div>
+  <div class="hero-num" aria-hidden="true">{esc(a.get("num") or '')}</div>
   <div class="hero-text">
     <p class="kicker">{kicker}</p>
     <h1 class="bleed">{esc(p['title'])}</h1>
@@ -651,6 +672,8 @@ def write_artwork(p, bpages):
     parts.append(jump_nav(([("Listen", "#listen")] if a.get("audio_url") else []) +
                           ([("Map", "#where")] if a.get("lat") is not None else []) +
                           ([] if a.get("type") == "mural" else [("Add a photo", "#add-photo")])))
+    if a.get("status") != "removed_from_tour":
+        parts.append(collect_block("a", p["id"], a.get("num"), p["title"], (a.get("type") or "artwork").capitalize(), INKS[tint]))
 
     facts = [("Artist", a.get("artist")), ("Year", a.get("year")), ("Medium", a.get("medium")),
              ("Location", a.get("location")), ("Programme", a.get("program"))]
@@ -716,7 +739,7 @@ def card_building(p, prefix):
 def card_art(p, prefix):
     a = p["a"]
     ph = next((x for x in p["photos"] if x["match"] in ("confirmed", "probable")), None)
-    return {"href": f"{prefix}artworks/{p['id']}/index.html", "num": str(a.get("tour_number_2026") or ""),
+    return {"href": f"{prefix}artworks/{p['id']}/index.html", "num": str(a.get("num") or ""),
             "title": p["title"], "meta": " &middot; ".join(esc(x) for x in [a.get("artist"), a.get("year")] if x),
             "img": ph["img"] if ph else "", "tint": "garden" if a.get("type") == "garden" else "art",
             "blurb": first_sentence(p["pre"], 160)}
@@ -784,14 +807,13 @@ def write_lists(bpages, apages, buildings):
     (OUT / "buildings" / "index.html").write_text(page(f"Buildings | {SITE_NAME}", body, 1, body_class="list"))
 
     def akey(p):
-        n = p["a"].get("tour_number_2026")
-        return (n is None, n or 0, p["title"])
+        return (p["a"].get("num") or 999, p["title"])
     rows = ['<ol class="index-list">']
     for p in sorted(apages, key=akey):
         a = p["a"]
         tint = "garden" if a.get("type") == "garden" else "art"
         ph = next((x for x in p["photos"] if x["match"] in ("confirmed", "probable")), None)
-        num = a.get("tour_number_2026") or ""
+        num = a.get("num") or ""
         status = " (no longer on the tour)" if a.get("status") == "removed_from_tour" else ""
         rows.append(
             f'<li style="{tint_style(tint)}"><a href="{esc(p["id"])}/index.html"><span class="n">{esc(num)}</span>'
@@ -801,10 +823,39 @@ def write_lists(bpages, apages, buildings):
             + "</a></li>")
     rows.append("</ol>")
     body = (f'<section class="list-head"><h1 class="bleed giant">Artworks</h1>'
-            f'<p class="home-lede">Murals, sculpture and gardens, numbered as stops on Curtin\'s 2026 audio tour of the campus.</p></section>'
+            f'<p class="home-lede">Murals, sculpture and gardens. Numbers 1 to 25 follow the stops on Curtin\'s 2026 audio tour of the campus.</p></section>'
             f'<section class="list-body">{"".join(rows)}</section>')
     (OUT / "artworks").mkdir(exist_ok=True)
     (OUT / "artworks" / "index.html").write_text(page(f"Artworks | {SITE_NAME}", body, 1, body_class="list"))
+
+
+def write_tour(bpages, apages):
+    items = {
+        "buildings": [{"k": "b", "id": p["num"], "num": p["num"], "title": p["name"], "sub": "Building",
+                       "ink": INKS[p["tint"]], "href": f"../buildings/{p['slug']}/index.html"}
+                      for p in sorted(bpages, key=lambda p: (len(re.sub(r"\D", "", p["num"])), p["num"]))],
+        "artworks": [{"k": "a", "id": p["id"], "num": p["a"].get("num") or "", "title": p["title"],
+                      "sub": (p["a"].get("type") or "artwork").capitalize(),
+                      "ink": INKS["garden" if p["a"].get("type") == "garden" else "art"],
+                      "href": f"../artworks/{p['id']}/index.html"}
+                     for p in sorted(apages, key=lambda p: (p["a"].get("num") or 999, p["title"]))
+                     if p["a"].get("status") != "removed_from_tour"],
+    }
+    body = f"""
+<section class="list-head"><h1 class="bleed giant">Tour</h1>
+<p class="home-lede">Collect the Bentley campus. Each building and artwork page has a stamp to collect when you are standing in front of it, and every stamp lands on this card with the date you found it.</p>
+<div class="tour-status" aria-live="polite"></div>
+</section>
+<div class="tour-card">
+<section><h2 class="bleed-h">Buildings</h2><p class="got-count" data-got="buildings"></p><ol class="stamps" data-grid="buildings"></ol></section>
+<section><h2 class="bleed-h">Artworks</h2><p class="got-count" data-got="artworks"></p><ol class="stamps" data-grid="artworks"></ol></section>
+</div>
+<div class="tour-end" hidden><p>Your stamps are kept in a cookie in this browser and nowhere else.</p><button type="button" class="btn btn-ghost">End tour and clear stamps</button></div>
+<script>window.TOUR_ITEMS = {json.dumps(items, separators=(",", ":"))};</script>
+"""
+    (OUT / "tour").mkdir(exist_ok=True)
+    (OUT / "tour" / "index.html").write_text(page(f"Tour | {SITE_NAME}", body, 1, body_class="list tourpage",
+                                                   desc="Collect a stamp for every building and artwork on the Bentley campus."))
 
 
 def write_about():
@@ -823,6 +874,8 @@ def write_about():
 <h3 id="photo-terms">Photos sent in by visitors</h3>
 """ + UPLOAD_TERMS + """
 <p>Approved photos are sorted automatically into views of the outside or the inside and rated for quality. Only high-quality photos are shown: the best outside views take turns leading the page, and others appear beside the text and in each page's gallery.</p>
+<h3 id="tour-cookie">The tour and its cookie</h3>
+<p>The stamp tour saves your stamps, the dates you collected them and the name you give in one cookie, <code>bb_tour</code>, in your browser. It is only set when you start a tour, and there are no accounts, so clearing your cookies ends the tour. You can also end it on the tour page.</p>
 <h3>Not an official site</h3>
 <p>This is an independent project. It is not published or endorsed by Curtin University.</p>
 </div></div></section>"""
@@ -840,12 +893,26 @@ def main():
 
     buildings = {b["number"]: b for b in json.loads((ROOT / "buildings.json").read_text())["buildings"]}
     art_list = json.loads((ROOT / "artworks.json").read_text())["artworks"]
+    # Every artwork and garden gets a site number: the 2026 audio tour stops keep theirs (1-25),
+    # the rest follow on, works still on campus first, then murals that have left the tour.
+    nxt = max((a.get("tour_number_2026") or 0) for a in art_list)
+    for a in sorted(art_list, key=lambda a: a.get("status") == "removed_from_tour"):
+        if a.get("tour_number_2026"):
+            a["num"] = a["tour_number_2026"]
+        else:
+            nxt += 1
+            a["num"] = nxt
     art_data = {a["id"]: a for a in art_list}
     art_slugs = {p.stem for p in (ROOT / "artwork-pages").glob("*.md")}
     by_bldg: dict[str, list] = {}
     for a in art_list:
         if a.get("nearest_building"):
             by_bldg.setdefault(a["nearest_building"], []).append(a)
+
+    global TOUR_TOTAL
+    TOUR_TOTAL = (sum(1 for f in (ROOT / "pages").glob("*.md") if f.name != "README.md")
+                  + sum(1 for f in (ROOT / "artwork-pages").glob("*.md")
+                        if f.name != "README.md" and art_data.get(f.stem, {}).get("status") != "removed_from_tour"))
 
     features, locs = load_footprints()
     bpages = build_buildings(buildings, by_bldg, locs, art_slugs)
@@ -868,6 +935,7 @@ def main():
     write_home(bpages, apages, (len(bpages), len(apages)))
     write_lists(bpages, apages, buildings)
     write_about()
+    write_tour(bpages, apages)
     (OUT / ".nojekyll").write_text("")
 
     # A machine-readable list for the photo backend: where each subject is, and how far away is acceptable.

@@ -23,6 +23,7 @@ To try photo uploads against a local photo backend, build with `UPLOAD_ENDPOINT=
 | `static/home.js` | Picks the random "Selected buildings" and "Selected artworks" on each visit |
 | `static/photos.js` | Places approved visitor photos: hero, beside the text, and the Gallery |
 | `static/upload.js` | "Add a photo" on tour pages: reads EXIF GPS, checks distance, posts to the endpoint |
+| `static/tour.js` | Stamp tour: "Collect stamp" on tour pages, the start-a-tour dialog with its cookie notice, and the stamp card at `/tour/`. State is one cookie, `bb_tour` |
 
 ## Notes
 

@@ -375,3 +375,79 @@ a, button, label { -webkit-tap-highlight-color: rgba(194, 67, 31, .15); }
 @media print {
   .site-head, .upload, .where, .pager { display: none; }
 }
+
+/* ---------- tour: stamps, the collect block and the stamp card */
+.nav-count { display: inline-block; min-width: 1.35em; margin-left: .3em; padding: 0 .35em; border-radius: 1em;
+  background: var(--accent); color: var(--paper); font: 700 .72rem/1.45 var(--sign); text-align: center; vertical-align: .12em; }
+.tabbar .nav-count { position: absolute; top: .3rem; margin-left: 1.1rem; }
+.tabbar a { position: relative; }
+
+.stamp { display: block; width: 100%; height: auto; overflow: visible; transform: rotate(var(--rot, 0deg));
+  mix-blend-mode: multiply; opacity: .9; }
+.stamp text { font-family: var(--sans); }
+.stamp .st-arc { font-weight: 800; letter-spacing: .06em; }
+.stamp .st-bot { font-weight: 700; letter-spacing: .1em; }
+.stamp .st-kick { font-size: 10px; font-weight: 800; letter-spacing: .2em; }
+.stamp .st-num { font-weight: 900; letter-spacing: -.04em; }
+.stamp .st-num.bnum { font-family: var(--sign); font-weight: 700; letter-spacing: -.02em; }
+.stamp.pressed { animation: stamp-press .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes stamp-press {
+  0% { opacity: 0; transform: rotate(calc(var(--rot, 0deg) - 14deg)) scale(1.7); }
+  60% { opacity: .95; }
+  100% { opacity: .9; transform: rotate(var(--rot, 0deg)) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .stamp.pressed { animation: none; } }
+
+.slot-empty { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 50%;
+  border: 2px dashed var(--rule); color: var(--rule); font-weight: 900; font-size: clamp(1.3rem, 3vw, 2.2rem); letter-spacing: -.03em; }
+.slot-empty .bnum { font-weight: 700; }
+
+.collect { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 2rem; align-items: center;
+  margin: 0 var(--gutter) 4rem; padding: 2rem 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); max-width: 46rem; }
+.collect-slot { width: 9rem; }
+.collect .label { margin-bottom: .4rem; }
+.collect-msg { font-size: 1.2rem; line-height: 1.35; font-weight: 500; margin: 0 0 1rem; }
+.collect-actions { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+.collect-actions a { font-weight: 700; }
+
+.tour-dialog { border: 2px solid var(--ink); border-radius: 0; padding: 0; max-width: min(34rem, calc(100vw - 2rem));
+  background: var(--paper); color: var(--ink); }
+.tour-dialog::backdrop { background: rgba(17, 17, 17, .55); }
+.tour-form { padding: 2rem; }
+.tour-form h2 { font-size: clamp(2.4rem, 8vw, 3.6rem); font-weight: 900; letter-spacing: -.05em; line-height: .9; margin: 0 0 1.2rem; }
+.tour-form p { margin: 0 0 1rem; }
+.cookie-note { border-left: 6px solid var(--accent); background: #fff; padding: .9rem 1rem; margin: 0 0 1.4rem; font-size: .95rem; }
+.tour-form label { display: block; font-size: .95rem; font-weight: 700; }
+.tour-form .opt { font-weight: 400; color: var(--grey); }
+.tour-form input[type=text] { display: block; width: 100%; font: inherit; padding: .7rem; border: 2px solid var(--ink); background: #fff; margin-top: .3rem; }
+.tour-err { color: var(--accent); font-weight: 700; }
+.tour-actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.2rem; }
+
+.tour-status { margin: 0 0 6rem auto; max-width: 36rem; }
+.tour-big { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; margin: 0 0 1rem; }
+.tour-big span { font-family: var(--sign); font-weight: 700; font-size: 2.2em; color: var(--accent); }
+.tour-note { font-size: 1.1rem; margin: 0 0 1.5rem; }
+.tour-card section { margin-bottom: 7rem; }
+.tour-card .got-count { font-weight: 800; font-size: 1.1rem; margin: -1.5rem 0 2rem; }
+.stamps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 2.5rem 1.8rem; }
+.stamps a { display: block; text-decoration: none; }
+.stamps .slot { display: block; margin-bottom: .6rem; }
+.stamps .slot-t { display: block; font-size: .8rem; line-height: 1.2; font-weight: 700; color: var(--grey); }
+.stamps .got .slot-t { color: var(--ink); }
+.stamps .slot-d { display: block; font-size: .72rem; color: var(--grey); margin-top: .15rem; }
+.stamps a:hover .slot-empty { border-color: var(--ink); color: var(--ink); }
+.tour-end { border-top: 1px solid var(--rule); padding-top: 1.5rem; max-width: 46rem; }
+.tour-end p { color: var(--grey); font-size: .9rem; }
+
+@media (max-width: 760px) {
+  .tabbar { grid-template-columns: repeat(5, 1fr); }
+  .collect { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1.2rem; margin-bottom: 3rem; }
+  .collect-slot { width: 6.5rem; }
+  .collect-msg { font-size: 1.05rem; }
+  .collect-btn { width: 100%; padding: 1rem; }
+  .stamps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem 1rem; }
+  .stamps .slot-t { font-size: .72rem; }
+  .tour-form { padding: 1.4rem; }
+}
+@media print { .collect { display: none; } }
+.nav-count[hidden], .collect-btn[hidden] { display: none; }
