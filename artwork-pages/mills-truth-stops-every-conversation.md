@@ -39,7 +39,7 @@ Curtin's audio description of this stop: [https://soundcloud.com/talei-howell-pr
 
 ## Notes
 
-Primary sources are those published by Curtin University, the John Curtin Gallery or FORM, or by the artist. Everything marked *secondary* comes from someone else and should be checked before publication.
+Primary sources are those published by Curtin University, the John Curtin Gallery or FORM, or by the artist. Sources marked *secondary* come from others.
 
 [^cn2016]: Curtin News, 'Curtin gets colourful as PUBLIC Campus 2016 begins', 6 Apr 2016. <https://www.curtin.edu.au/news/curtin-gets-colourful-as-public-campus-2016-begins/> *Primary source.*
 [^mills_about]: Stormie Mills, About page. <https://www.stormiemills.com/about/> *Primary source.*

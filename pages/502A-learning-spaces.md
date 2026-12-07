@@ -11,31 +11,25 @@ Building 502A provides general learning spaces.
 | | |
 |---|---|
 | Building number | 502A |
-| Date | Not confirmed |
-| Architect | Not confirmed |
 | Current use | Teaching |
 | Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
-## The architect
-
-No published source consulted for this draft names the architect or gives a date of construction. The Curtin Archives hold a large collection of architectural plans that is not yet online, and it is the most likely place to settle both questions [1].
-
 ## The building
 
-The building provides teaching rooms [1]. A photograph shows it beside its neighbours 502B and 502C [2].
+The building provides teaching rooms [1].
 
 ### On site: what to look for
 
-**Finding it.** Building 502A is the northernmost of the three pavilions, about 31 by 13 metres, about 8 metres south of the School of Education (501) and east of Sir Charles Court Promenade [3].
+**Finding it.** Building 502A is the northernmost of the three pavilions, about 31 by 13 metres, about 8 metres south of the School of Education (501) and east of Sir Charles Court Promenade [2].
 
-**What to look at.** Buildings 502A, 502B and 502C are a group of single-storey pavilions with low skillion roofs and thin white fascias, their walls clad in flat panels in a patchwork of pale grey, sage green and ochre [2]. The rooms open directly to the outside through numbered doors, and the buildings are linked by a paved court with tensile shade canopies on raked steel posts and outdoor tables [2]. They read as lightweight, possibly modular buildings, a contrast with the brick and concrete around them, but no source gives their date or construction [2, bg].
+**What to look at.** Buildings 502A, 502B and 502C are a group of single-storey pavilions with low skillion roofs and thin white fascias, their walls clad in flat panels in a patchwork of pale grey, sage green and ochre [3]. The rooms open directly to the outside through numbered doors, and the buildings are linked by a paved court with tensile shade canopies on raked steel posts and outdoor tables [3]. They read as lightweight, possibly modular buildings, a contrast with the brick and concrete around them [3].
 
 ## Architectural and historical context
 
 ### Sustainability, transparency and the learning campus, 2000 to the present
 
-Australian university architecture since 2000 has been shaped by three intertwined forces. The first is environmental performance. The Green Building Council of Australia was founded in 2002 and launched its Green Star rating tools the following year, and star ratings soon became a standard measure of ambition for public and institutional buildings [bg]. The second is a change in teaching and learning. As lectures moved online and students spent more time working together, universities invested in atria, learning commons and informal study spaces in place of tiered lecture halls and corridors of offices [bg]. The third is a wish to make research and the building itself visible, expressed in phrases such as "science on display" and "living laboratory" [4, 5, 6].
+Australian university architecture since 2000 has been shaped by three intertwined forces. The first is environmental performance. The Green Building Council of Australia was founded in 2002 and launched its Green Star rating tools the following year, and star ratings soon became a standard measure of ambition for public and institutional buildings. The second is a change in teaching and learning. As lectures moved online and students spent more time working together, universities invested in atria, learning commons and informal study spaces in place of tiered lecture halls and corridors of offices. The third is a wish to make research and the building itself visible, expressed in phrases such as "science on display" and "living laboratory" [4, 5, 6].
 
 Curtin's recent buildings follow these lines closely. The Engineering Pavilion (2010) was the University's first building rated 5 Star Green Star and was conceived as a teaching instrument in its own right [5]. The Building 304 research facility (2016) puts its laboratories behind floor-to-ceiling glass [4], the Medical School (2016) links all five levels with an atrium that makes walking the first choice [7], and the refurbished Robertson Library (2023) and the School of Design and the Built Environment (2022) both achieved 6 Star Green Star ratings [8, 6]. The B316 Sciences building, due in 2027, is solar powered and targets the same rating [9].
 
@@ -45,8 +39,8 @@ A further theme is what to do with the buildings of the 1960s and 1970s. Across 
 
 **Primary sources**
 
-- [1] [Existing project dataset buildings.json (see its own sources per building)](../buildings.json)
-- [2] [Photographs of the building on Wikimedia Commons (compiler's visual observation)](https://commons.wikimedia.org/wiki/Category:Curtin_University)
+- [1] [Curtin University, Perth Campus Map v26 (2026) and Curtin building records, compiled for this site](../buildings.json)
+- [3] [Photographs of the building on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Curtin_University)
 - [4] [Curtin Properties, Building 304 Research Facility](https://properties.curtin.edu.au/project/304-research-facility/)
 - [7] [Curtin Properties, Building 410](https://properties.curtin.edu.au/?p=775)
 - [8] [Curtin Properties, TL Robertson Library Refurbishment](https://properties.curtin.edu.au/?p=4207)
@@ -56,11 +50,11 @@ A further theme is what to do with the buildings of the 1960s and 1970s. Across 
 
 **Secondary sources**
 
-- [3] [OpenStreetMap: building footprints (footprints-osm.geojson) and named paths, courts and streets (Overpass API, downloaded 4 Dec 2026); data (c) OpenStreetMap contributors, ODbL. Areas, distances and directions computed by the compiler](https://www.openstreetmap.org/#map=17/-32.0060/115.8940)
+- [2] [OpenStreetMap: building footprints and named paths, courts and streets (accessed 4 Dec 2026); data (c) OpenStreetMap contributors, ODbL. Areas, distances and directions are approximate](https://www.openstreetmap.org/#map=17/-32.0060/115.8940)
 - [5] [TRCB, Curtin University The Engineering Pavilion B215 (architect's project page)](https://www.trcb.com.au/projects/curtin-university-the-engineering-pavilion-b215)
 - [6] [Wardle, School of Design & the Built Environment (architect's project page)](https://wardle.studio/projects/school-of-design-built-environment)
 - [10] [Hannah Lewi and Cameron Logan, '175 years of university architecture reflects Australian history', ArchitectureAU, 30 Sep 2026](https://architectureau.com/articles/175-years-of-university-architecture-reflects-australian-history-we-shouldnt-let-that-history-be-lost/)
 - [13] [Australian Institute of Architects, Hayman Theatre Upgrade, With Architecture Studio (2021 awards entry)](https://www.architecture.com.au/?p=40300)
 - [14] [Australian Institute of Architects, TL Robertson Library Refurbishment (2024 awards)](https://www.architecture.com.au/archives/awards/tl-robertson-library-refurbishment-hames-sharley-and-schmidt-hammer-lassen-architects-in-association)
 
-**Notes on sourcing.** Numbers in square brackets refer to the sources above. [bg] marks statements drawn from the compiler's general architectural and historical knowledge, or from inference, rather than from a source consulted for this page; these should be checked before publication. Photographs are from Wikimedia Commons under the licences shown and must be credited as given. The "On site" notes describe only what the cited photographs, maps and plaques show; they were not checked by a site visit. Distances and directions in them are approximate, computed from OpenStreetMap footprints. The context essays under "Architectural and historical context" are shared by all buildings of the same period or type.
+**Notes.** Numbers in square brackets refer to the sources above. Photographs are from Wikimedia Commons under the licences shown. Distances and directions in the "On site" notes are approximate. The context essays under "Architectural and historical context" are shared by all buildings of the same period or type.

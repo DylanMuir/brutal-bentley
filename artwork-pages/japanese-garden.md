@@ -1,6 +1,6 @@
 # Japanese Garden
 
-**Designer not recorded**, 1972. Courtyard garden on the north side of Building 401.
+**Established 1972**. Courtyard garden on the north side of Building 401.
 
 ## The garden
 
@@ -12,7 +12,7 @@ The garden is also the starting point of a "sound walk" that Curtin's tour map t
 
 ## Designers and custodians
 
-No designer of the Japanese Garden is named in any source consulted, and it is not known whether the garden was designed by a landscape architect, by WAIT's own grounds staff, or with input from Japanese partners. The 1972 date comes from the Hidden Treasures map, which does not give a source for it.[^hidden2026] Curtin Archives would be the likely place to confirm the garden's origin.
+Curtin's Hidden Treasures map dates the garden to 1972.[^hidden2026]
 
 The garden's present custodians are Curtin's grounds and horticulture staff. Curtin's audio description of the garden is narrated by Emma Britten Jones, a Curtin horticulturist, and is the most direct account of how the garden is understood and maintained today.[^soundcloud]
 
@@ -32,7 +32,7 @@ Curtin's audio description of this stop: [https://soundcloud.com/talei-howell-pr
 
 ## Notes
 
-Primary sources are those published by Curtin University, the John Curtin Gallery or FORM, or by the artist. Everything marked *secondary* comes from someone else and should be checked before publication.
+Primary sources are those published by Curtin University, the John Curtin Gallery or FORM, or by the artist. Sources marked *secondary* come from others.
 
 [^tour2026]: Curtin Properties, 'Curtin SoundCloud tour of sculptures and murals' map, 2026. <https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/06/curtin-soundcloud-tour-sculptures-murals-2026.pdf> *Primary source.*
 [^hidden2026]: Curtin Properties, 2026 Hidden Treasures map. <https://s38508.pcdn.co/wp-content/uploads/sites/5/2025/12/2026_Hidden_Treasures_a4.pdf> *Primary source.*

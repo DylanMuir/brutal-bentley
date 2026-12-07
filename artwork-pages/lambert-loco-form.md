@@ -6,7 +6,7 @@
 
 *Loco Form* stands on the lawn east of Building 208 and is the fifteenth stop on Curtin's 2026 art tour.[^tour2026] It is the work of Lou Lambert, who taught sculpture at WAIT and then Curtin for well over a decade, and it therefore represents a different strand of the campus collection from the festival murals that surround it: the work of the institution's own teaching staff.[^agnsw_lambert][^sbts_lambert]
 
-No published source found to date gives the sculpture's date, material or the circumstances of its acquisition, and the John Curtin Gallery's collection records would be the authority for these. Some features of the work can nonetheless be placed within Lambert's practice. He described himself as a constructivist, working with abstract forms built up from geometric elements, and his preferred materials included copper, bronze, steel and stone.[^agnsw_lambert][^sbts_lambert] The title is suggestive. "Loco" can mean a locomotive, a form built for motion along a line, or, colloquially, something wild and unpredictable. Either reading fits a constructivist sculpture whose elements suggest movement or energy within a fixed structure. Lambert's work often drew on the landscape of the Pilbara, a region whose railways carry iron ore to the coast, and the possible echo of the locomotive in the title may connect the sculpture to that landscape; this reading is offered as a suggestion only.[^sbts_lambert]
+The work sits within Lambert's practice. He described himself as a constructivist, working with abstract forms built up from geometric elements, and his preferred materials included copper, bronze, steel and stone.[^agnsw_lambert][^sbts_lambert] The title is suggestive. "Loco" can mean a locomotive, a form built for motion along a line, or, colloquially, something wild and unpredictable. Either reading fits a constructivist sculpture whose elements suggest movement or energy within a fixed structure. Lambert's work often drew on the landscape of the Pilbara, a region whose railways carry iron ore to the coast, and the possible echo of the locomotive in the title may connect the sculpture to that landscape.[^sbts_lambert]
 
 Curtin's audio description of the work is part of its campus tour and may contain further information.[^soundcloud]
 
@@ -32,7 +32,7 @@ Curtin's audio description of this stop: [https://soundcloud.com/talei-howell-pr
 
 ## Notes
 
-Primary sources are those published by Curtin University, the John Curtin Gallery or FORM, or by the artist. Everything marked *secondary* comes from someone else and should be checked before publication.
+Primary sources are those published by Curtin University, the John Curtin Gallery or FORM, or by the artist. Sources marked *secondary* come from others.
 
 [^tour2026]: Curtin Properties, 'Curtin SoundCloud tour of sculptures and murals' map, 2026. <https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/06/curtin-soundcloud-tour-sculptures-murals-2026.pdf> *Primary source.*
 [^agnsw_lambert]: Art Gallery of NSW, Lou Lambert interview transcript (artist's own words; the PDF ends with an extracted summary). <https://media.artgallery.nsw.gov.au/downloads/files/Lambert_Lou_interview_v2018-12-11.pdf> *Primary source.*

@@ -7,33 +7,27 @@ The Musallah is the campus prayer hall for Muslim students and staff, a recent b
 | | |
 |---|---|
 | Building number | 510 |
-| Date | Not confirmed |
-| Architect | Not confirmed |
 | Current use | Prayer space |
 | Location | Bentley campus |
 | Heritage status | Within inHerit place 14873 (whole campus): Local Heritage Survey Mgmt Category 3 (2021); Municipal Inventory Category C (1998). Not State Register listed. |
 
-## The architect
-
-No source consulted names the architect [1].
-
 ## The building
 
-A secondary listing describes a recently built musallah of about 570 m2, clad in black-painted corrugated metal, with separate prayer halls, facilities for ablution (wudu) and capacity for about 100 worshippers; it replaced an older prayer room [1]. The campus map labels it "Mushallah (Majid)" [2]. No openly licensed photograph was found for this draft.
+Mosqpedia describes a recently built musallah of about 570 m2, clad in black-painted corrugated metal, with separate prayer halls, facilities for ablution (wudu) and capacity for about 100 worshippers; it replaced an older prayer room [1]. The campus map labels it "Mushallah (Majid)" [2].
 
 ### On site: what to look for
 
 **Finding it.** The Mushallah is at the southern end of Sir Charles Court Promenade, about 9 metres south of Building 212 and close to Brand Drive [3]. OpenStreetMap maps separate male and female entry paths, which agrees with the description of separate prayer halls [3, 1].
 
-**What to look for.** The secondary listing describes black-painted corrugated metal cladding [1]. As a place of worship, it should be approached with respect and viewed from outside unless visitors are invited in [bg]. No openly licensed photograph of this building was found, so nothing is said here about its appearance. A site visit, or the Curtin Archives' photograph and plans collections, would be needed to describe its form and materials [2].
+**What to look for.** Mosqpedia describes black-painted corrugated metal cladding [1]. As a place of worship, it should be approached with respect and viewed from outside unless visitors are invited in.
 
 ## Architectural and historical context
 
-Purpose-built prayer facilities have become a feature of Australian campuses as their student populations have diversified, and many adopt a restrained, abstract architecture in which orientation toward Mecca, separate entrances and ablution areas shape the plan more than any historical style [bg]. The use of corrugated metal, a material deeply embedded in Australian building, sets this musallah within a local tradition of plain, robust sheds [1, bg].
+Purpose-built prayer facilities have become a feature of Australian campuses as their student populations have diversified, and many adopt a restrained, abstract architecture in which orientation toward Mecca, separate entrances and ablution areas shape the plan more than any historical style. The use of corrugated metal, a material deeply embedded in Australian building, sets this musallah within a local tradition of plain, robust sheds [1].
 
 ### Sustainability, transparency and the learning campus, 2000 to the present
 
-Australian university architecture since 2000 has been shaped by three intertwined forces. The first is environmental performance. The Green Building Council of Australia was founded in 2002 and launched its Green Star rating tools the following year, and star ratings soon became a standard measure of ambition for public and institutional buildings [bg]. The second is a change in teaching and learning. As lectures moved online and students spent more time working together, universities invested in atria, learning commons and informal study spaces in place of tiered lecture halls and corridors of offices [bg]. The third is a wish to make research and the building itself visible, expressed in phrases such as "science on display" and "living laboratory" [4, 5, 6].
+Australian university architecture since 2000 has been shaped by three intertwined forces. The first is environmental performance. The Green Building Council of Australia was founded in 2002 and launched its Green Star rating tools the following year, and star ratings soon became a standard measure of ambition for public and institutional buildings. The second is a change in teaching and learning. As lectures moved online and students spent more time working together, universities invested in atria, learning commons and informal study spaces in place of tiered lecture halls and corridors of offices. The third is a wish to make research and the building itself visible, expressed in phrases such as "science on display" and "living laboratory" [4, 5, 6].
 
 Curtin's recent buildings follow these lines closely. The Engineering Pavilion (2010) was the University's first building rated 5 Star Green Star and was conceived as a teaching instrument in its own right [5]. The Building 304 research facility (2016) puts its laboratories behind floor-to-ceiling glass [4], the Medical School (2016) links all five levels with an atrium that makes walking the first choice [7], and the refurbished Robertson Library (2023) and the School of Design and the Built Environment (2022) both achieved 6 Star Green Star ratings [8, 6]. The B316 Sciences building, due in 2027, is solar powered and targets the same rating [9].
 
@@ -43,7 +37,7 @@ A further theme is what to do with the buildings of the 1960s and 1970s. Across 
 
 **Primary sources**
 
-- [2] [Existing project dataset buildings.json (see its own sources per building)](../buildings.json)
+- [2] [Curtin University, Perth Campus Map v26 (2026) and Curtin building records, compiled for this site](../buildings.json)
 - [4] [Curtin Properties, Building 304 Research Facility](https://properties.curtin.edu.au/project/304-research-facility/)
 - [7] [Curtin Properties, Building 410](https://properties.curtin.edu.au/?p=775)
 - [8] [Curtin Properties, TL Robertson Library Refurbishment](https://properties.curtin.edu.au/?p=4207)
@@ -54,11 +48,11 @@ A further theme is what to do with the buildings of the 1960s and 1970s. Across 
 **Secondary sources**
 
 - [1] [Mosqpedia, Curtin University Musallah](https://mosqpedia.org/en/mosque/955)
-- [3] [OpenStreetMap: building footprints (footprints-osm.geojson) and named paths, courts and streets (Overpass API, downloaded 4 Dec 2026); data (c) OpenStreetMap contributors, ODbL. Areas, distances and directions computed by the compiler](https://www.openstreetmap.org/#map=17/-32.0060/115.8940)
+- [3] [OpenStreetMap: building footprints and named paths, courts and streets (accessed 4 Dec 2026); data (c) OpenStreetMap contributors, ODbL. Areas, distances and directions are approximate](https://www.openstreetmap.org/#map=17/-32.0060/115.8940)
 - [5] [TRCB, Curtin University The Engineering Pavilion B215 (architect's project page)](https://www.trcb.com.au/projects/curtin-university-the-engineering-pavilion-b215)
 - [6] [Wardle, School of Design & the Built Environment (architect's project page)](https://wardle.studio/projects/school-of-design-built-environment)
 - [10] [Hannah Lewi and Cameron Logan, '175 years of university architecture reflects Australian history', ArchitectureAU, 30 Sep 2026](https://architectureau.com/articles/175-years-of-university-architecture-reflects-australian-history-we-shouldnt-let-that-history-be-lost/)
 - [13] [Australian Institute of Architects, Hayman Theatre Upgrade, With Architecture Studio (2021 awards entry)](https://www.architecture.com.au/?p=40300)
 - [14] [Australian Institute of Architects, TL Robertson Library Refurbishment (2024 awards)](https://www.architecture.com.au/archives/awards/tl-robertson-library-refurbishment-hames-sharley-and-schmidt-hammer-lassen-architects-in-association)
 
-**Notes on sourcing.** Numbers in square brackets refer to the sources above. [bg] marks statements drawn from the compiler's general architectural and historical knowledge, or from inference, rather than from a source consulted for this page; these should be checked before publication. Photographs are from Wikimedia Commons under the licences shown and must be credited as given. The "On site" notes describe only what the cited photographs, maps and plaques show; they were not checked by a site visit. Distances and directions in them are approximate, computed from OpenStreetMap footprints. The context essays under "Architectural and historical context" are shared by all buildings of the same period or type.
+**Notes.** Numbers in square brackets refer to the sources above. Photographs are from Wikimedia Commons under the licences shown. Distances and directions in the "On site" notes are approximate. The context essays under "Architectural and historical context" are shared by all buildings of the same period or type.

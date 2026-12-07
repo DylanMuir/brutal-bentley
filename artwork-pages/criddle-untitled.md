@@ -6,9 +6,9 @@
 
 Jae Criddle's untitled mural at the east end of Building 204 was the eighth stop on FORM's PUBLIC Campus 2016 map, and it carries a particular resonance among the festival's works: its author had graduated from Curtin's design programme thirteen years earlier.[^formmap][^criddle_about] The festival paired international names with Perth artists, and Criddle's inclusion brought a graduate back to paint the campus where the artist's training began.[^cn2016][^criddle_about]
 
-A visitor's guide describes the mural as a crowd of misshapen characters walking in different directions.[^blog_outabout] That description, though secondary, matches the artist's own account of an approach that favours intuitive, off-kilter compositions built from loose and crooked shapes.[^criddle_about] On a university building, a crowd of figures heading every which way reads readily as an image of campus life: thousands of people with separate purposes crossing the same ground. The deliberate irregularity of the figures resists the uniformity that institutional architecture tends to impose, and gives the wall a human and slightly comic presence.
+A visitor's guide describes the mural as a crowd of misshapen characters walking in different directions.[^blog_outabout] That description matches the artist's own account of an approach that favours intuitive, off-kilter compositions built from loose and crooked shapes.[^criddle_about] On a university building, a crowd of figures heading every which way reads readily as an image of campus life: thousands of people with separate purposes crossing the same ground. The deliberate irregularity of the figures resists the uniformity that institutional architecture tends to impose, and gives the wall a human and slightly comic presence.
 
-Criddle narrates Curtin's audio description of the work, which makes the recording a primary source for the mural's intentions.[^soundcloud] It had not been transcribed when this page was drafted.
+Criddle narrates Curtin's audio description of the work, which makes the recording a primary source for the mural's intentions.[^soundcloud]
 
 ## The artist
 
@@ -36,7 +36,7 @@ Curtin's audio description of this stop: [https://soundcloud.com/talei-howell-pr
 
 ## Notes
 
-Primary sources are those published by Curtin University, the John Curtin Gallery or FORM, or by the artist. Everything marked *secondary* comes from someone else and should be checked before publication.
+Primary sources are those published by Curtin University, the John Curtin Gallery or FORM, or by the artist. Sources marked *secondary* come from others.
 
 [^formmap]: FORM, PUBLIC Campus 2016 map and artist list (PDF hosted by Curtin Properties). <https://properties.curtin.edu.au/wp-content/uploads/sites/5/2021/03/form-curtin2016.pdf> *Primary source.*
 [^criddle_about]: Jae Criddle, About page. <https://jaecriddle.com.au/about/> *Primary source.*

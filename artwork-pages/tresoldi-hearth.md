@@ -34,7 +34,7 @@ Curtin's audio description of this stop: [https://soundcloud.com/talei-howell-pr
 
 ## Notes
 
-Primary sources are those published by Curtin University, the John Curtin Gallery or FORM, or by the artist. Everything marked *secondary* comes from someone else and should be checked before publication.
+Primary sources are those published by Curtin University, the John Curtin Gallery or FORM, or by the artist. Sources marked *secondary* come from others.
 
 [^formmap]: FORM, PUBLIC Campus 2016 map and artist list (PDF hosted by Curtin Properties). <https://properties.curtin.edu.au/wp-content/uploads/sites/5/2021/03/form-curtin2016.pdf> *Primary source.*
 [^pc2016]: Curtin Properties, Public Campus 2016 page. <https://properties.curtin.edu.au/visit-curtin/art-culture/public-campus-2016/> *Primary source.*

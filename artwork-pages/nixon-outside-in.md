@@ -2,7 +2,7 @@
 
 **Chris Nixon**, 2016. Ceiling mural. Building 302. Painted for PUBLIC Campus 2016.
 
-*Status: this mural appeared on Curtin's 2021 art tour map but not on the 2026 map. A photograph from November 2018 appears to show it in place; whether it survives today has not been confirmed.*[^tour2021][^tour2026][^commons_302]
+*Status: this mural appeared on Curtin's 2021 art tour map but not on the 2026 map.*[^tour2021][^tour2026]
 
 ## The work
 
@@ -36,14 +36,14 @@ Curtin's audio description of this stop: [https://soundcloud.com/talei-howell-pr
 
 ## Notes
 
-Primary sources are those published by Curtin University, the John Curtin Gallery or FORM, or by the artist. Everything marked *secondary* comes from someone else and should be checked before publication.
+Primary sources are those published by Curtin University, the John Curtin Gallery or FORM, or by the artist. Sources marked *secondary* come from others.
 
 [^tour2021]: Curtin Properties, 'Curtin SoundCloud tour of sculptures and murals' map, 2021. <https://s38508.pcdn.co/wp-content/uploads/sites/5/2021/12/curtin-soundcloud-tour-sculptures-murals.pdf> *Primary source.*
 [^tour2026]: Curtin Properties, 'Curtin SoundCloud tour of sculptures and murals' map, 2026. <https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/06/curtin-soundcloud-tour-sculptures-murals-2026.pdf> *Primary source.*
-[^commons_302]: Orderinchaos, 'Curtin Building 302 covered area 2', Wikimedia Commons, 3 Nov 2018. <https://commons.wikimedia.org/wiki/File:Curtin_Building_302_covered_area_2.jpg> *Secondary source.*
 [^formmap]: FORM, PUBLIC Campus 2016 map and artist list (PDF hosted by Curtin Properties). <https://properties.curtin.edu.au/wp-content/uploads/sites/5/2021/03/form-curtin2016.pdf> *Primary source.*
 [^cn2016]: Curtin News, 'Curtin gets colourful as PUBLIC Campus 2016 begins', 6 Apr 2016. <https://www.curtin.edu.au/news/curtin-gets-colourful-as-public-campus-2016-begins/> *Primary source.*
 [^nixon_about]: Chris Nixon, About page. <https://www.chrisnixon.net/about> *Primary source.*
+[^commons_302]: Orderinchaos, 'Curtin Building 302 covered area 2', Wikimedia Commons, 3 Nov 2018. <https://commons.wikimedia.org/wiki/File:Curtin_Building_302_covered_area_2.jpg> *Secondary source.*
 [^soundcloud]: Curtin University Bentley Art and Gardens Audio Tour (SoundCloud playlist, 2017). <https://soundcloud.com/talei-howell-price/sets/audio-descriptions-of-artwork-and-gardens-found-on-curtin-university-bentley-campus> *Primary source.*
 [^fremantlepress_nixon]: Fremantle Press, Chris Nixon. <https://fremantlepress.com.au/?p=17481> *Secondary source.*
 [^amok_site]: Amok Island, website (public works list). <https://www.amokisland.com/> *Primary source.*

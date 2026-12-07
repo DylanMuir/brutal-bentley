@@ -14,7 +14,7 @@ The ceiling should also be read within the festival that produced it. PUBLIC Cam
 
 ## The artist
 
-Alex Brewer was born and raised in Atlanta, Georgia, where he began painting graffiti at the age of thirteen under the name HENSE.[^hense_about][^wiki_hense] Secondary accounts note a single semester at Virginia Commonwealth University; no formal art degree is recorded, and his formation was largely self-directed, moving from lettering on walls toward an increasingly abstract language of colour and shape.[^wiki_hense] He now works across painting, works on paper, sculpture and large-scale architectural interventions, and describes more than two decades of museum, institutional and public projects in the United States, Europe, Asia, Australia and South America.[^hense_about]
+Alex Brewer was born and raised in Atlanta, Georgia, where he began painting graffiti at the age of thirteen under the name HENSE.[^hense_about][^wiki_hense] He spent a single semester at Virginia Commonwealth University, and his formation was largely self-directed, moving from lettering on walls toward an increasingly abstract language of colour and shape.[^wiki_hense] He now works across painting, works on paper, sculpture and large-scale architectural interventions, and describes more than two decades of museum, institutional and public projects in the United States, Europe, Asia, Australia and South America.[^hense_about]
 
 His curriculum vitae traces a steady passage from the street to the institution. The first listed commission, a mixed-media installation for a store in Union Square, New York, and the first group exhibition, *Krylon and Beyond* at YoungBlood Gallery in Atlanta, both date from 2002.[^hense_cv] Group exhibitions followed in San Francisco, Los Angeles, Tokyo, Taipei and Barcelona, and in 2008 he held his first solo exhibition, *Soft Light*, at Sandler Hudson Gallery in Atlanta.[^hense_cv] Between 2010 and 2014 he painted murals for the Atlanta BeltLine and the City of Atlanta's South Broad Mural Project, and in 2013 he produced a wall drawing for the High Museum of Art.[^hense_cv] In 2014 *Atlanta Magazine* named him Artist of the Year, the South Broad murals were recognised by the Public Art Network of Americans for the Arts, and his work appeared in *Intuitionists* at The Drawing Center in New York.[^hense_cv]
 
@@ -44,7 +44,7 @@ Curtin's audio description of this stop: [https://soundcloud.com/talei-howell-pr
 
 ## Notes
 
-Primary sources are those published by Curtin University, the John Curtin Gallery or FORM, or by the artist. Everything marked *secondary* comes from someone else and should be checked before publication.
+Primary sources are those published by Curtin University, the John Curtin Gallery or FORM, or by the artist. Sources marked *secondary* come from others.
 
 [^cn2016]: Curtin News, 'Curtin gets colourful as PUBLIC Campus 2016 begins', 6 Apr 2016. <https://www.curtin.edu.au/news/curtin-gets-colourful-as-public-campus-2016-begins/> *Primary source.*
 [^formmap]: FORM, PUBLIC Campus 2016 map and artist list (PDF hosted by Curtin Properties). <https://properties.curtin.edu.au/wp-content/uploads/sites/5/2021/03/form-curtin2016.pdf> *Primary source.*

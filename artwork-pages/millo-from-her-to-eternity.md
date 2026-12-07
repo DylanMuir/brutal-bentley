@@ -2,7 +2,7 @@
 
 **MILLO (Francesco Camillo Giorgino)**, 2016. Mural in black and white line work with coloured figures. Outside the T. L. Robertson Library (Building 105), south-west side. Painted for PUBLIC Campus 2016.
 
-*Status: this mural appeared on Curtin's 2021 art tour map but not on the 2026 map. Whether it survives has not been confirmed.*[^tour2021][^tour2026]
+*Status: this mural appeared on Curtin's 2021 art tour map but not on the 2026 map.*[^tour2021][^tour2026]
 
 ## The work
 
@@ -39,7 +39,7 @@ Curtin's audio description of this stop: [https://soundcloud.com/talei-howell-pr
 
 ## Notes
 
-Primary sources are those published by Curtin University, the John Curtin Gallery or FORM, or by the artist. Everything marked *secondary* comes from someone else and should be checked before publication.
+Primary sources are those published by Curtin University, the John Curtin Gallery or FORM, or by the artist. Sources marked *secondary* come from others.
 
 [^tour2021]: Curtin Properties, 'Curtin SoundCloud tour of sculptures and murals' map, 2021. <https://s38508.pcdn.co/wp-content/uploads/sites/5/2021/12/curtin-soundcloud-tour-sculptures-murals.pdf> *Primary source.*
 [^tour2026]: Curtin Properties, 'Curtin SoundCloud tour of sculptures and murals' map, 2026. <https://s38508.pcdn.co/wp-content/uploads/sites/5/2026/06/curtin-soundcloud-tour-sculptures-murals-2026.pdf> *Primary source.*

@@ -90,7 +90,7 @@ def build():
             out += ["", "## Listen", "", f"Curtin's audio description of this stop: [{a['audio_url']}]({a['audio_url']})"]
         out += ["", "## Notes", "",
                 "Primary sources are those published by Curtin University, the John Curtin Gallery or FORM, or by the artist. "
-                "Everything marked *secondary* comes from someone else and should be checked before publication.", ""]
+                "Sources marked *secondary* come from others.", ""]
         for k in keys:
             if k in S:
                 t, u, prim = S[k]

@@ -938,7 +938,7 @@ No designer or artist is credited in any source found.
 
 ## Spiritual Garden
 
-*garden · North of Building 310, near Building 404 (blue dot on the tour map)*
+*garden · North of Building 310, near Building 404*
 
 ### About the work
 
@@ -960,7 +960,7 @@ No designer or artist is credited in any source found.
 
 ## Sailor Story
 
-*Rustam QBic · 2016 · mural · Between Buildings 102 and 105 (2021 map)*
+*Rustam QBic · 2016 · mural · Between Buildings 102 and 105*
 
 Status: on the 2021 tour map but not the 2026 map; check it still exists.
 
@@ -1003,7 +1003,7 @@ Artist sources: [Sea Walls (PangeaSeed), Rustam QBic](https://seawalls.org/?p=75
 
 ## From Her to Eternity
 
-*MILLO · 2016 · mural · Outside the TL Robertson Library (Building 105), south-west side (2021 map)*
+*MILLO · 2016 · mural · Outside the TL Robertson Library (Building 105), south-west side*
 
 Status: on the 2021 tour map but not the 2026 map; check it still exists.
 
@@ -1047,7 +1047,7 @@ Artist sources: [MILLO, Bio page](https://www.millo.biz/bio/); [MILLO, Resume pa
 
 ## Outside In
 
-*Chris Nixon · 2016 · mural · Ceiling at Building 302 (Curtin News; 2021 map)*
+*Chris Nixon · 2016 · mural · Ceiling at Building 302*
 
 Status: on the 2021 tour map but not the 2026 map; check it still exists.
 

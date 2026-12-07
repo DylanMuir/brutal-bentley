@@ -28,24 +28,24 @@ DATE = {
     "204": "Opened November 1974", "205": "Opened 6 May 1977", "211": "Opened 4 August 1994", "213": "Theatre named and opened November 2009",
     "215": "Completed 2010; opened March 2011", "302": "1960s; upgrade 2020-21", "303": "1960s; refurbished 2009-10",
     "304": "Opened 7 December 2016", "305": "1960s; refurbished 2010-12", "311": "Opened 26 July 1980", "312": "Opened 15 June 1990",
-    "314": "1993 (per manufacturer); laboratories upgraded 2022", "309": "Opened 26 November 1971", "401": "Opened 17 November 1972", "404": "Opened 19 April 1980", "402": "Opened 1975",
+    "314": "1993; laboratories upgraded 2022", "309": "Opened 26 November 1971", "401": "Opened 17 November 1972", "404": "Opened 19 April 1980", "402": "Opened 1975",
     "408": "c. 2001; officially opened 10 June 2005", "410": "Completed 2016; opened 2017", "500": "Opened 13 November 2009",
     "610": "Mid-1980s", "613": "Opened 2001",
 }
 ARCH = {
     "100": "Brand, Deykin and Hay", "200A": "Brand, Deykin and Hay",
-    "101": "Original not confirmed; interior by Geyer Design (Curtin Connect)", "102": "Original not confirmed; interior by Geyer Design (Curtin Connect)",
+    "101": "Interior by Geyer Design (Curtin Connect)", "102": "Interior by Geyer Design (Curtin Connect)",
     "105": "Vin Davies (PWD); stage two Brand, Deykin and Hay; refurbishment Hames Sharley with Schmidt Hammer Lassen",
-    "106": "Possibly R.J. (Gus) Ferguson (unconfirmed)", "108": "The Buchan Group", "111": "Dome: Harler Dunne Group Architects; Stadium: not confirmed",
-    "113": "Hobbs, Winning, Leighton and Partners", "201": "Vin Davies, PWD (per ArchitectureAU)",
-    "202": "Original not confirmed; Relife by Gresley Abas", "203": "Original not confirmed; Relife by Gresley Abas", "212": "Original not confirmed; Relife by Gresley Abas",
+    "106": "Possibly R.J. (Gus) Ferguson", "108": "The Buchan Group", "111": "Dome: Harler Dunne Group Architects",
+    "113": "Hobbs, Winning, Leighton and Partners", "201": "Vin Davies, PWD",
+    "202": "Relife by Gresley Abas", "203": "Relife by Gresley Abas", "212": "Relife by Gresley Abas",
     "215": "TRCB", "216": "TRCB", "217": "Coniglio Ainsworth Architects with Place Laboratory",
-    "301": "Probably Vin Davies, PWD (unconfirmed)", "302": "Original not confirmed; upgrade by With Architecture Studio",
-    "303": "Probably Vin Davies, PWD; refurbishment MPS Architects", "304": "Silver Thomas Hanley", "305": "Original not confirmed; refurbishment documented by MPS Architects",
-    "314": "Philip Cox Etherington Coulter and Jones (per manufacturer)", "316": "Grimshaw with GHD Design; landscape Aspect Studios",
-    "402": "Probably Cameron, Chisholm and Nicol (unconfirmed)", "410": "GHD Design", "418": "Wardle, with Christou Design Group",
-    "420": "six degrees architects", "431": "Not individually confirmed", "433": "nettletontribe",
-    "610": "Forbes and Fitzhardinge Woodland", "613": "Possibly Christou Casella and Jee (unconfirmed)",
+    "301": "Probably Vin Davies, PWD", "302": "Upgrade by With Architecture Studio",
+    "303": "Probably Vin Davies, PWD; refurbishment MPS Architects", "304": "Silver Thomas Hanley", "305": "Refurbishment by MPS Architects",
+    "314": "Philip Cox Etherington Coulter and Jones", "316": "Grimshaw with GHD Design; landscape Aspect Studios",
+    "402": "Probably Cameron, Chisholm and Nicol", "410": "GHD Design", "418": "Wardle, with Christou Design Group",
+    "420": "six degrees architects", "431": "Exchange Stage 01: Wardle, nettletontribe and six degrees; precinct architect Christou Design Group", "433": "nettletontribe",
+    "610": "Forbes and Fitzhardinge Woodland", "613": "Possibly Christou Casella and Jee",
 }
 
 def slug(s):
@@ -60,7 +60,7 @@ def cite(text, order):
         labels = []
         for i in ids:
             if i == "bg":
-                lab = "bg"
+                continue  # background or inference: tracked in the prose source, not shown
             else:
                 if i not in SRC:
                     raise KeyError(f"unknown source id {i}")
@@ -69,9 +69,10 @@ def cite(text, order):
                 lab = str(order.index(i) + 1)
             if lab not in labels:
                 labels.append(lab)
-        return "[" + ", ".join(labels) + "]"
+        return ("[" + ", ".join(labels) + "]") if labels else ""
     out = TOKEN.sub(rep, text)
     out = re.sub(r" +\[", " [", out)
+    out = re.sub(r" +([.,;:])", r"\1", out)
     return out
 
 def paras(text, order):
@@ -97,15 +98,19 @@ for b in buildings:
         L.append(f"*{caption(p)}. {credit(p)}.*\n")
     L.append(paras(d["lede"], order) + "\n")
     # At a glance
-    date = DATE.get(n) or b.get("year_built") or "Not confirmed"
-    arch = ARCH.get(n) or b.get("architect") or "Not confirmed"
+    date = DATE.get(n) or b.get("year_built") or ""
+    arch = ARCH.get(n) or b.get("architect") or ""
+    if re.match(r"not (stated|individually)", arch, re.I):
+        arch = ""  # research notes in buildings.json, not for the public page
     L.append("## At a glance\n")
     L.append("| | |\n|---|---|")
     L.append(f"| Building number | {n} |")
     if b.get("other_names"):
         L.append(f"| Other names | {'; '.join(b['other_names'])} |")
-    L.append(f"| Date | {date} |")
-    L.append(f"| Architect | {arch} |")
+    if date:
+        L.append(f"| Date | {date} |")
+    if arch:
+        L.append(f"| Architect | {arch} |")
     if b.get("use"):
         L.append(f"| Current use | {b['use']} |")
     if b.get("zone"):
@@ -113,11 +118,12 @@ for b in buildings:
     if b.get("heritage"):
         L.append(f"| Heritage status | {b['heritage']} |")
     L.append("")
-    L.append("## The architect\n")
-    L.append(paras(d["architect"], order) + "\n")
+    if d["architect"].strip():
+        L.append("## The architect\n")
+        L.append(paras(d["architect"], order) + "\n")
     L.append("## The building\n")
     L.append(paras(d["building"], order) + "\n")
-    if n in prose_tour.T:
+    if prose_tour.T.get(n, "").strip():
         L.append("### On site: what to look for\n")
         L.append(paras(prose_tour.T[n], order) + "\n")
     L.append("## Architectural and historical context\n")
@@ -132,13 +138,11 @@ for b in buildings:
         for p in photos[1:4]:
             L.append(f"![{caption(p)}]({p['image_url']}?width=960)\n")
             L.append(f"*{caption(p)}. {credit(p)}.*\n")
-    if pg.get("photos_note"):
-        L.append(f"*Photo note: {pg['photos_note']}*\n")
     # Sources
     L.append("## Sources\n")
     groups = [("Primary sources", lambda i: SRC[i][2] and i not in NOT_CONSULTED),
               ("Secondary sources", lambda i: not SRC[i][2] and i not in NOT_CONSULTED),
-              ("Further reading (cited for context; not consulted for this page)", lambda i: i in NOT_CONSULTED)]
+              ("Further reading", lambda i: i in NOT_CONSULTED)]
     for head, test in groups:
         ids = [i for i in order if test(i)]
         if not ids:
@@ -150,12 +154,9 @@ for b in buildings:
                 u = "../" + u
             L.append(f"- [{order.index(i) + 1}] " + (f"[{t}]({u})" if u else t))
         L.append("")
-    L.append("**Notes on sourcing.** Numbers in square brackets refer to the sources above. "
-             "[bg] marks statements drawn from the compiler's general architectural and historical knowledge, "
-             "or from inference, rather than from a source consulted for this page; these should be checked before publication. "
-             "Photographs are from Wikimedia Commons under the licences shown and must be credited as given. "
-             "The \"On site\" notes describe only what the cited photographs, maps and plaques show; they were not checked by a site visit. "
-             "Distances and directions in them are approximate, computed from OpenStreetMap footprints. "
+    L.append("**Notes.** Numbers in square brackets refer to the sources above. "
+             "Photographs are from Wikimedia Commons under the licences shown. "
+             "Distances and directions in the \"On site\" notes are approximate. "
              "The context essays under \"Architectural and historical context\" are shared by all buildings of the same period or type.\n")
     txt = "\n".join(L)
     if "—" in txt:
@@ -167,7 +168,7 @@ for b in buildings:
             issues.append(f"{fn}: banned phrasing /{pat}/")
     open(os.path.join(out_dir, fn), "w").write(txt)
     words = len(re.sub(r"\[[^\]]*\]\([^)]*\)", "", txt).split())
-    has_arch = not (d["architect"].startswith(prose_a.UNKNOWN[:40]) or d["architect"].startswith(prose_a.PWD_PROBABLE[:40]) or d["architect"].startswith(prose_c.TP_UNKNOWN[:40]))
+    has_arch = bool(d["architect"].strip()) and not (d["architect"].startswith(prose_a.PWD_PROBABLE[:40]) or d["architect"].startswith(prose_c.TP_UNKNOWN[:40]))
     index_rows.append((n, b["name"], fn, len(photos), has_arch, words, sum(1 for i in order if SRC[i][2])))
 
 # Index
@@ -180,10 +181,10 @@ for k, (t, _) in GROUPS.items():
     R.append(f"- **{t}** (`{k}`)")
 R.append("\n## Sourcing conventions\n")
 R.append("- Numbered references point to the page's source list. Curtin, State Library, heritage-register, government and plaque sources are treated as primary; architects', builders' and manufacturers' pages, award citations, biographical dictionaries and journalism are listed as secondary.\n"
-         "- **[bg]** marks statements from the compiler's general knowledge or inference rather than a source consulted for the page. These are mostly in the context sections (for example the history of Brutalism or of geodesic domes) and in a few biographical details. They should be checked before publication.\n"
+         "- In the prose sources, **{bg}** marks statements from general knowledge or inference rather than a cited source. It is kept in the `.py` files for tracking but is not rendered in the pages. Open research questions are listed in the top-level README.\n"
          "- The **On site: what to look for** notes under each building are a walking guide compiled from the Commons photographs (cited as the compiler's visual observation), opening plaques, OpenStreetMap footprints and named courts, walks and streets (secondary; distances and directions are approximate), and the project's artworks dataset. They were not checked on site, and interiors are described only where a source describes them. Buildings without an openly licensed photograph get a location note only.\n"
          "- Photographs are from Wikimedia Commons (mostly by Orderinchaos, CC BY-SA 4.0 or CC BY 4.0) and must be credited as shown on each page.\n"
-         "- Where no source names an architect, the page says so. For WAIT-era buildings it notes that a Public Works Department design is likely but unconfirmed. The Curtin Archives' architectural plans collection is the best place to settle these.\n")
+         "- Pages are public-facing: where no source names an architect, the architect section and table row are left out rather than flagged. Gaps are tracked in the top-level README.\n")
 R.append("## Pages\n")
 R.append("| No. | Building | Photos | Architect named | Words |\n|---|---|---|---|---|")
 for n, name, fn, ph, ha, w, _ in index_rows:

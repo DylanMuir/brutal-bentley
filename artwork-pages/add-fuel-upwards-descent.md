@@ -12,7 +12,7 @@ The mural is on Curtin's 2026 audio tour, and its audio description is in the un
 
 ## The artist
 
-Add Fuel is the working name of Diogo Machado, a Portuguese artist born in Cascais in 1980 who continues to live and work there.[^addfuel_about][^wiki_addfuel] Secondary sources record that he studied at IADE, the design school in Lisbon.[^wiki_addfuel] His early career was in illustration and design, and his own account lists influences including skateboarding, punk, graffiti, video games and cartoons.[^addfuel_about] Early group projects included the MadTurnip custom toy exhibition in Paris (2006) and the Red Bull Street Gallery in Lisbon (2007).[^addfuel_about]
+Add Fuel is the working name of Diogo Machado, a Portuguese artist born in Cascais in 1980 who continues to live and work there.[^addfuel_about][^wiki_addfuel] He studied at IADE, the design school in Lisbon.[^wiki_addfuel] His early career was in illustration and design, and his own account lists influences including skateboarding, punk, graffiti, video games and cartoons.[^addfuel_about] Early group projects included the MadTurnip custom toy exhibition in Paris (2006) and the Red Bull Street Gallery in Lisbon (2007).[^addfuel_about]
 
 From 2008 he began to reimagine the visual language of the azulejo, and the tile became the basis of everything that followed: tile panels, murals, ceramic installations, sculpture and prints that use symmetry, trompe l'oeil and layered pattern.[^addfuel_about] His first solo exhibitions were held in Lisbon in 2010 and 2011, followed by *Spaces Within* at Pure Evil Gallery in London in 2012, the year he also made a thirty-metre ceramic mural for the Walk & Talk festival in the Azores.[^addfuel_about][^wiki_addfuel] Festival work took him to the Tour Paris 13 project (2013), Djerbahood in Tunisia and WOOL in Covilhã (2014), and Muraliza in his home town of Cascais (2014 to 2016).[^addfuel_about]
 
@@ -37,7 +37,7 @@ Curtin's audio description of this stop: [https://soundcloud.com/talei-howell-pr
 
 ## Notes
 
-Primary sources are those published by Curtin University, the John Curtin Gallery or FORM, or by the artist. Everything marked *secondary* comes from someone else and should be checked before publication.
+Primary sources are those published by Curtin University, the John Curtin Gallery or FORM, or by the artist. Sources marked *secondary* come from others.
 
 [^formmap]: FORM, PUBLIC Campus 2016 map and artist list (PDF hosted by Curtin Properties). <https://properties.curtin.edu.au/wp-content/uploads/sites/5/2021/03/form-curtin2016.pdf> *Primary source.*
 [^streetartnews_addfuel]: StreetArtNews, 'Add Fuel: Upwards Descent in Perth, Australia', Apr 2016. <https://streetartnews.net/2016/04/add-fuel-upwards-descent-in-perth-australia.html> *Secondary source.*

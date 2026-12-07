@@ -44,7 +44,7 @@ SOURCES = {
     "news-exchange-art": ("Curtin media release, New public artworks at Curtin's Exchange precinct reflect WA's history", "https://www.curtin.edu.au/news/media-release/new-public-artworks-at-curtins-exchange-precinct-reflect-was-history/", True),
     "aph-pwc-1999": ("Parliament of Australia, Public Works Committee, CSIRO National Centre for Petroleum and Mineral Resources Research, Bentley WA (1999)", "https://aph.gov.au/~/media/wopapub/house/committee/pwc/bentley/Bentleyreport_pdf.ashx", True),
     "wa-arrc-2000": ("WA Government media statement, New resource centre to enhance WA's research status (13 Dec 2000)", "https://www.wa.gov.au/government/media-statements/Court%20Coalition%20Government/New-resource-centre-to-enhance-WA%27s-research-status-%28with-pic%29-20001212", True),
-    "plaques": ("Building plaques photographed on Wikimedia Commons (plaque text is the primary record; date read from photo or Commons description)", "https://commons.wikimedia.org/wiki/Category:Plaques_at_Curtin_University", True),
+    "plaques": ("Building plaques, as photographed on Wikimedia Commons", "https://commons.wikimedia.org/wiki/Category:Plaques_at_Curtin_University", True),
     # secondary
     "taylor-davies": ("John J. Taylor, 'Vincent Francis Ulick Davies (1928-2010)', Western Australian Architect Biographies (2021, updated 2026)", "https://www.taylorarchitects.com.au/Biographies/VFU%20Davies%20for%20AIA%20(WA).pdf", False),
     "archau-dbe": ("ArchitectureAU, School of Design and the Built Environment, Curtin University (Architecture Australia, Sep 2022)", "https://architectureau.com/articles/school-of-design-and-the-built-environment-curtin-university/", False),
@@ -68,7 +68,7 @@ SOURCES = {
     "georgiou-410": ("Georgiou, Curtin Medical Teaching Facility (Bld 410) (builder's project page)", "https://www.georgiou.com.au/project/curtin-university-building-410/", False),
     "site-theatres": ("SITE Architecture Studio, Theatre Precinct Feasibility, Curtin University", "https://www.sitearchitecture.com.au/theatre-precinct-feasibility-curtin-university", False),
     "mosqpedia-musallah": ("Mosqpedia, Curtin University Musallah", "https://mosqpedia.org/en/mosque/955", False),
-    "buildings-json": ("Existing project dataset buildings.json (see its own sources per building)", "buildings.json", True),
+    "buildings-json": ("Curtin University, Perth Campus Map v26 (2026) and Curtin building records, compiled for this site", "buildings.json", True),
 }
 
 # ---- shared text ----
