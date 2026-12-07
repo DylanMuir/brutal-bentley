@@ -99,6 +99,18 @@ Open http://localhost:8787/admin. The tabs are the buckets. On each photo you ca
 
 Reload the building page: the photo is now the hero image and appears in the Gallery.
 
+### Debug the Claude check
+
+Every photo in the queue and Claude buckets has a **Debug Claude** button. It shows the exact inputs the check would send now (prompt, reference photos, submitted photo, model and settings) and three ways to try them on your own computer:
+
+```bash
+node scripts/claude-debug.mjs <photo-id> --api          # the same API call the Worker makes (needs ANTHROPIC_API_KEY)
+node scripts/claude-debug.mjs <photo-id> --claude-code  # same prompt and images through Claude Code (`claude -p`)
+node scripts/claude-debug.mjs <photo-id>                # just unpack prompt.md and the images
+```
+
+The script fetches the request from the local Worker (`npx wrangler dev`), unpacks it into `backend/debug/<photo-id>/` (not committed), and prints the new answer beside the one the Worker stored. For the live Worker, use **Download bundle** in the same panel and pass the downloaded file's path instead of the photo ID. For **Claude Desktop**, drag in the images in the order shown and paste the prompt from **Copy prompt**. Desktop and Claude Code add their own instructions and cannot use the medium effort setting, so only `--api` is an exact replay. The request is built by the same code as the real check (`buildCheckRequest` in `src/claude.ts`), so they cannot drift apart.
+
 ### What differs from the live setup
 
 - No Cloudflare Access: `DEV_ADMIN` lets you straight in.

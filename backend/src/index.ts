@@ -13,12 +13,13 @@
  *   GET  /admin/api/subjects           the site's buildings and artworks
  *   POST /admin/api/photos/:id/approve | reject | requeue | check | classify
  *   POST /admin/api/photos/:id/set     {view, quality}: correct Claude's classification
+ *   GET  /admin/api/photos/:id/debug   the Claude check's exact request, for scripts/claude-debug.mjs
  *   GET  /admin/img/:id[?original=1]   any photo
  */
 import exifr from "exifr/dist/lite.esm.mjs";
 import adminHtml from "./admin.html";
 import { verifyAccess } from "./access";
-import { checkWithClaude, classifyPhoto, HIGH_QUALITY } from "./claude";
+import { checkWithClaude, classifyPhoto, debugBundle, HIGH_QUALITY } from "./claude";
 import { metres, getSubject, loadSubjects } from "./subjects";
 
 export interface Env {
@@ -210,6 +211,16 @@ async function admin(req: Request, env: Env, url: URL, p: string, ctx: Execution
     const obj = await env.PHOTOS.get(key);
     if (!obj) return text("Not found", 404);
     return new Response(obj.body, { headers: { "Content-Type": obj.httpMetadata?.contentType || "image/jpeg", "Cache-Control": "private, max-age=3600" } });
+  }
+  // The Claude check's exact request and inputs, to replay locally (scripts/claude-debug.mjs). Read-only, no API call.
+  const dbg = p.match(/^\/admin\/api\/photos\/([\w-]+)\/debug$/);
+  if (dbg && req.method === "GET") {
+    const row = await env.DB.prepare("SELECT * FROM photos WHERE id = ?").bind(dbg[1]).first<Record<string, any>>();
+    if (!row) return text("Not found", 404);
+    return json(await debugBundle(env, row), {
+      "Cache-Control": "no-store",
+      ...(url.searchParams.get("download") ? { "Content-Disposition": `attachment; filename="claude-check-${row.id}.json"` } : {}),
+    });
   }
   const act = p.match(/^\/admin\/api\/photos\/([\w-]+)\/(approve|reject|requeue|check|classify|set)$/);
   if (act && req.method === "POST") {

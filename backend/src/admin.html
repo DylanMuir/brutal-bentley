@@ -50,6 +50,15 @@
   dialog img { max-width:95vw; max-height:90vh; display:block; }
   dialog a { color:#fff; display:block; padding:.5rem; font-size:13px; }
   .help { padding:0 2rem; color:var(--grey); max-width:60rem; }
+  #debug { background:var(--paper); color:var(--ink); width:min(56rem,95vw); padding:1.5rem 2rem; }
+  #debug h2 { font-weight:900; letter-spacing:-.03em; font-size:2rem; margin:0 0 .5rem; }
+  #debug h4 { margin:1.2rem 0 .3rem; }
+  #debug pre { background:#fff; border:1px solid var(--rule); padding:.6rem .8rem; white-space:pre-wrap; word-break:break-all; font-size:12.5px; margin:.3rem 0; }
+  #debug .row { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; }
+  #debug .imgs { display:flex; gap:.6rem; flex-wrap:wrap; }
+  #debug .imgs a { color:var(--ink); font-size:12px; text-align:center; text-decoration:none; }
+  #debug .imgs img { width:110px; height:82px; object-fit:cover; display:block; }
+  #debug a.x { color:var(--ink); display:inline; padding:0; }
 </style>
 </head>
 <body>
@@ -67,6 +76,7 @@
   <button class="act warn" data-bulk="reject" disabled>Reject selected</button>
 </div>
 <main id="grid"></main>
+<dialog id="debug"></dialog>
 <dialog id="zoom"><img alt=""><a target="_blank" rel="noopener">Open original file</a></dialog>
 <script>
 const SITE = "__SITE_URL__".replace(/\/?$/, "/");
@@ -142,6 +152,7 @@ function card(p) {
     current === "approved" && q == null ? b("classify", "Classify with Claude", "ghost") : "",
     current !== "queue" ? b("requeue", current === "approved" ? "Take down" : "Back to queue", "ghost") : "",
     current !== "rejected" ? b("reject", "Reject", "warn") : "",
+    current !== "approved" && current !== "rejected" ? b("debug", "Debug Claude", "ghost") : "",
   ].join("");
   return `<article class="card${picked.has(p.id) ? " picked" : ""}" data-card="${p.id}">
     <div class="ph" data-zoom="${p.id}"><img src="/admin/img/${p.id}" alt="" loading="lazy"><input type="checkbox" class="pick" data-pick="${p.id}" ${picked.has(p.id) ? "checked" : ""} aria-label="Select"></div>
@@ -186,6 +197,8 @@ async function act(id, action) {
 document.addEventListener("click", async (e) => {
   const t = e.target;
   if (t.dataset.tab) { current = t.dataset.tab; load(); return; }
+  if (t.dataset.act === "debug") { debug(t.dataset.id); return; }
+  if (t.dataset.copy != null) { copy(t, t.dataset.copy || debugPrompt); return; }
   if (t.dataset.act) { await act(t.dataset.id, t.dataset.act); render(); counts(); return; }
   if (t.dataset.pick) { t.checked ? picked.add(t.dataset.pick) : picked.delete(t.dataset.pick); render(); return; }
   if (t.id === "all") { photos.forEach((p) => picked.add(p.id)); render(); return; }
@@ -215,6 +228,42 @@ document.addEventListener("change", async (e) => {
     render();
   } catch (err) { alert("That did not work: " + err.message); }
 });
+// Debug the Claude check: the exact same request, to replay on your own computer
+// with backend/scripts/claude-debug.mjs, or to paste into Claude Desktop.
+let debugPrompt = "";
+async function debug(id) {
+  const d = $("#debug"), local = ["localhost", "127.0.0.1"].includes(location.hostname);
+  d.innerHTML = `<h2>Debug Claude check</h2><p class="meta">Building the request...</p>`;
+  d.showModal();
+  let b;
+  try { b = await api(`/admin/api/photos/${id}/debug`); } catch (e) { d.innerHTML += `<p>That did not work: ${esc(e.message)}</p>`; return; }
+  if (b.error) { d.innerHTML = `<h2>Debug Claude check</h2><p>${esc(b.error)}</p><button class="act" data-close>Close</button>`; return; }
+  debugPrompt = b.prompt_markdown;
+  const imgs = b.request.messages[0].content.filter((c) => c.type === "image");
+  const file = `~/Downloads/claude-check-${id}.json`;
+  const cmd = (extra) => local ? `cd backend && node scripts/claude-debug.mjs ${id}${extra}` : `cd backend && node scripts/claude-debug.mjs ${file}${extra}`;
+  const line = (c) => `<div class="row"><pre style="flex:1">${esc(c)}</pre><button class="act ghost" data-copy="${esc(c)}">Copy</button></div>`;
+  const p = b.photo;
+  d.innerHTML = `<h2>Debug Claude check</h2>
+    <p class="meta">${esc(b.label)}. Model ${esc(b.request.model)}, effort ${esc(b.request.output_config.effort)}, ${imgs.length - 1} reference photo${imgs.length === 2 ? "" : "s"}. These are the inputs a check would send now; approved uploads added since the last check can change the references.</p>
+    ${p.claude_verdict ? `<div class="claude ${p.claude_verdict === "pass" ? "pass" : "fail"}"><b>Last cloud result: ${esc(p.claude_verdict)}</b> (${Math.round((p.claude_confidence || 0) * 100)}%, ${esc(p.claude_model)}). ${esc(p.claude_reason)} View ${esc(p.view || "?")}, quality ${esc(p.quality ?? "?")}.</div>` : `<p class="meta">Not checked by Claude yet.</p>`}
+    <h4>1. Run it on your computer</h4>
+    ${local ? "" : `<p class="meta">First <a class="x" href="/admin/api/photos/${id}/debug?download=1">download the bundle</a> (it goes to ${esc(file)}).</p>`}
+    <p class="meta">Exact replay of the cloud API call (needs ANTHROPIC_API_KEY in backend/.dev.vars, a few cents):</p>${line(cmd(" --api"))}
+    <p class="meta">Same prompt and images through Claude Code (<code>claude -p</code>):</p>${line(cmd(" --claude-code"))}
+    <p class="meta">Just unpack prompt.md and the images into backend/debug/${esc(id)}/:</p>${line(cmd(""))}
+    <h4>2. Or paste into Claude Desktop</h4>
+    <p class="meta">Save or drag in these images in this order, then paste the prompt. Desktop adds its own instructions and does not enforce the answer format, so expect close but not identical results.</p>
+    <div class="imgs">${imgs.map((c, i) => { const u = `data:${c.source.media_type};base64,${c.source.data}`; return `<a href="${u}" download="${esc(b.image_names[i])}"><img src="${u}" alt="">${esc(b.image_names[i])}</a>`; }).join("")}</div>
+    <div class="row" style="margin-top:.8rem"><button class="act" data-copy="">Copy prompt</button>${local ? "" : `<a class="act ghost x" style="padding:.55rem .9rem;border:2px solid var(--ink);font:700 13px var(--sans)" href="/admin/api/photos/${id}/debug?download=1">Download bundle</a>`}<span style="flex:1"></span><button class="act ghost" data-close>Close</button></div>
+    <details><summary class="meta">Show prompt</summary><pre>${esc(b.prompt_markdown)}</pre></details>`;
+}
+async function copy(btn, s) {
+  try { await navigator.clipboard.writeText(s); const t = btn.textContent; btn.textContent = "Copied"; setTimeout(() => (btn.textContent = t), 1200); }
+  catch { alert("Could not copy. Select the text and copy it by hand."); }
+}
+$("#debug").addEventListener("click", (e) => { if (e.target.dataset.close != null) e.currentTarget.close(); });
+
 $("#zoom").addEventListener("click", (e) => { if (e.target.tagName !== "A") e.currentTarget.close(); });
 
 loadSubjects().then(load);

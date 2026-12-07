@@ -92,12 +92,20 @@ const CLASSIFY_SYSTEM = `You classify visitor photographs that have already been
 
 ${RATING}`;
 
-export async function checkWithClaude(env: Env, row: Record<string, any>): Promise<CheckResult> {
-  const model = env.CLAUDE_MODEL || "claude-opus-5-5";
-  if (!env.ANTHROPIC_API_KEY) return failed(model, "Claude check is not set up (no ANTHROPIC_API_KEY).");
+/** Everything the check sends to Claude, built once so the cloud call and the debug bundle match exactly. */
+export interface CheckRequest {
+  model: string;
+  label: string;
+  /** The exact body passed to client.beta.messages.create(). */
+  params: Anthropic.Beta.MessageCreateParamsNonStreaming;
+  /** One name per image block, in order: reference-1.jpg ... submitted.jpg. */
+  imageNames: string[];
+}
 
+export async function buildCheckRequest(env: Env, row: Record<string, any>): Promise<CheckRequest | { error: string; model: string }> {
+  const model = env.CLAUDE_MODEL || "claude-opus-5-5";
   const subject = await getSubject(env, row.kind, row.subject);
-  if (!subject) return failed(model, "This page no longer exists on the site.");
+  if (!subject) return { model, error: "This page no longer exists on the site." };
 
   // References: the page's own photos first, then earlier approved uploads.
   const refs: { type: ImgType; data: string; label: string }[] = [];
@@ -115,23 +123,25 @@ export async function checkWithClaude(env: Env, row: Record<string, any>): Promi
     }
   }
   const cand = await env.PHOTOS.get(`display/${row.id}.jpg`);
-  if (!cand) return failed(model, "The submitted file is missing from storage.");
+  if (!cand) return { model, error: "The submitted file is missing from storage." };
 
   const label = row.kind === "building" ? `Building ${row.subject}: ${subject.name}` : `Artwork: ${subject.name}`;
   const content: Anthropic.Beta.BetaContentBlockParam[] = [
     { type: "text", text: `Subject: ${label}\nDescription: ${subject.desc || "(none)"}\nReference photographs: ${refs.length}` },
   ];
+  const imageNames: string[] = [];
   refs.forEach((r, i) => {
     content.push({ type: "text", text: `Reference ${i + 1} (${r.label}):` });
     content.push({ type: "image", source: { type: "base64", media_type: r.type, data: r.data } });
+    imageNames.push(`reference-${i + 1}.${r.type.split("/")[1].replace("jpeg", "jpg")}`);
   });
   content.push({ type: "text", text: "Submitted photograph:" });
   content.push({ type: "image", source: { type: "base64", media_type: "image/jpeg", data: Buffer.from(await cand.arrayBuffer()).toString("base64") } });
+  imageNames.push("submitted.jpg");
 
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-  let response: Anthropic.Beta.BetaMessage;
-  try {
-    response = await client.beta.messages.create({
+  return {
+    model, label, imageNames,
+    params: {
       model,
       max_tokens: 16000,
       betas: ["server-side-fallback-2026-07-01"],
@@ -139,13 +149,30 @@ export async function checkWithClaude(env: Env, row: Record<string, any>): Promi
       output_config: { effort: "medium", format: { type: "json_schema", schema: SCHEMA } },
       system: SYSTEM,
       messages: [{ role: "user", content }],
-    });
+    } as Anthropic.Beta.MessageCreateParamsNonStreaming,
+  };
+}
+
+export async function checkWithClaude(env: Env, row: Record<string, any>): Promise<CheckResult> {
+  const model = env.CLAUDE_MODEL || "claude-opus-5-5";
+  if (!env.ANTHROPIC_API_KEY) return failed(model, "Claude check is not set up (no ANTHROPIC_API_KEY).");
+  const req = await buildCheckRequest(env, row);
+  if ("error" in req) return failed(req.model, req.error);
+
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+  let response: Anthropic.Beta.BetaMessage;
+  try {
+    response = await client.beta.messages.create(req.params);
   } catch (err) {
     if (err instanceof Anthropic.RateLimitError) return failed(model, "Claude is rate limited just now. Try the check again in a minute.");
     if (err instanceof Anthropic.APIError) return failed(model, `Claude API error ${err.status ?? ""}: ${err.message}`);
     throw err;
   }
+  return readCheck(response);
+}
 
+/** Turn Claude's reply into a CheckResult. The local debug script mirrors this (scripts/claude-debug.mjs). */
+export function readCheck(response: Anthropic.Beta.BetaMessage): CheckResult {
   if (response.stop_reason === "refusal") return failed(response.model, "Claude declined to assess this photo; please review it yourself.");
   const textBlock = response.content.find((b) => b.type === "text");
   if (!textBlock || textBlock.type !== "text") return failed(response.model, "Claude gave no answer.");
@@ -157,6 +184,45 @@ export async function checkWithClaude(env: Env, row: Record<string, any>): Promi
   } catch {
     return failed(response.model, "Claude's answer could not be read.");
   }
+}
+
+/**
+ * The same request as a self-contained bundle for testing on your own computer
+ * (backend/scripts/claude-debug.mjs): the exact API body, plus a plain-text
+ * prompt for pasting into Claude Desktop or Claude Code with the images attached.
+ */
+export async function debugBundle(env: Env, row: Record<string, any>) {
+  const req = await buildCheckRequest(env, row);
+  const { ip_hash, ...photo } = row;
+  const base = { format: "bentley-claude-debug/1", built_at: new Date().toISOString(), photo };
+  if ("error" in req) return { ...base, error: req.error };
+  const content = req.params.messages[0].content as Anthropic.Beta.BetaContentBlockParam[];
+  let img = 0;
+  const lines = content.map((b) => b.type === "text" ? b.text : b.type === "image" ? `[Image: ${req.imageNames[img++]}]` : "");
+  const prompt = [
+    `# Bentley Built photo check, debug copy`,
+    ``,
+    `Photo ${row.id}, ${req.label}. Same inputs as the cloud check (model ${req.model}, effort medium), built ${base.built_at}.`,
+    `Attach the ${req.imageNames.length} images in the order listed below, or read them from the folder they are in.`,
+    ``,
+    `## Instructions`,
+    ``,
+    SYSTEM,
+    ``,
+    `## Request`,
+    ``,
+    lines.join("\n"),
+    ``,
+    `## Answer format`,
+    ``,
+    `Reply with only a JSON object that matches this JSON Schema, and nothing else:`,
+    ``,
+    "```json",
+    JSON.stringify(SCHEMA, null, 2),
+    "```",
+    ``,
+  ].join("\n");
+  return { ...base, label: req.label, image_names: req.imageNames, system: SYSTEM, schema: SCHEMA, prompt_markdown: prompt, request: req.params };
 }
 
 function failed(model: string, reason: string): CheckResult {
