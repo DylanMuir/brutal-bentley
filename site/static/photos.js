@@ -1,4 +1,7 @@
 /* Visitors' approved photos on a tour page.
+   The build writes the page's approved photos from the photo library into
+   <script id="library-photos">. If the photo backend is reachable, photos approved since the
+   last build are fetched and added too, so they show before the next build.
    The photo service sorts each approved photo as an interior or exterior view and rates
    its quality from 1 to 5 (with Claude, or by hand in the review page). Only high-quality
    photos (4 or 5) are used here:
@@ -10,14 +13,21 @@
 (function () {
   var endpoint = window.SITE && window.SITE.uploadEndpoint;
   var sec = document.querySelector(".upload");
-  if (!endpoint || !sec) return;
+  if (!sec) return;
   var ROOT = (window.SITE && window.SITE.root) || "";
   var name = sec.dataset.name;
+  var built = [];
+  try { built = JSON.parse((document.getElementById("library-photos") || {}).textContent || "[]"); } catch (e) {}
 
+  if (!endpoint) { place(built); return; }
   fetch(endpoint.replace(/\/$/, "") + "/photos?kind=" + encodeURIComponent(sec.dataset.kind) + "&subject=" + encodeURIComponent(sec.dataset.id))
     .then(function (r) { return r.ok ? r.json() : { photos: [] }; })
-    .then(function (d) { place((d.photos || []).filter(function (p) { return p.high; })); })
-    .catch(function () {});
+    .then(function (d) {
+      var seen = {};
+      built.forEach(function (p) { seen[p.id] = 1; });
+      place(built.concat((d.photos || []).filter(function (p) { return p.high && !seen[p.id]; })));
+    })
+    .catch(function () { place(built); });
 
   function place(photos) {
     if (!photos.length) return;

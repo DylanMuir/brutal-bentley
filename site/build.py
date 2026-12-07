@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the static website from the content in this repo.
 
-Reads pages/*.md, artwork-pages/*.md, buildings.json, artworks.json and
-footprints-osm.geojson, and writes a self-contained static site to _site/
+Reads pages/*.md, artwork-pages/*.md, buildings.json, artworks.json,
+footprints-osm.geojson and the photo library (see load_library), and writes a self-contained static site to _site/
 (or the folder given as the first argument). Every link is relative, so the
 output works on GitHub Pages under a project path, on any static host, or
 opened from disk.
@@ -22,6 +22,7 @@ import math
 import re
 import shutil
 import sys
+import urllib.request
 from pathlib import Path
 
 import markdown
@@ -35,7 +36,9 @@ CONFIG = json.loads((SITE_SRC / "config.json").read_text())
 # without touching config.json.
 if os.environ.get("UPLOAD_ENDPOINT"):
     CONFIG["upload_endpoint"] = os.environ["UPLOAD_ENDPOINT"]
-SITE_NAME = CONFIG.get("site_name", "Bentley Built")
+SITE_NAME = CONFIG.get("site_name", "Brutal Bentley")
+PHOTO_SNAPSHOT = ROOT / "photos" / "library.json"
+HIGH_QUALITY = 4  # visitor photos rated 4 or 5 are shown (HIGH_QUALITY in backend/src/claude.ts)
 
 # Duotone pairs (shadow, highlight) chosen by the period essay a page carries.
 TINTS = {
@@ -209,6 +212,91 @@ LEAFLET_HEAD = (
 EXIFR_HEAD = '<script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js"></script>'
 
 
+# ------------------------------------------------------------ photo library
+
+def load_library():
+    """Read the photo library: every published photo, curated and visitor, in one list.
+
+    The library lives in the photo backend's database (backend/schema.sql). The build reads it from,
+    in order: the PHOTO_LIBRARY env var (a URL, a library .json file, or a backup directory made by
+    scripts/photos_backup.py); else <upload_endpoint>/library.json from the live backend; else, or
+    if the backend cannot be reached, the snapshot photos/library.json committed in the repo.
+    Returns {(kind, subject): {"curated": [...], "visitors": [...]}}.
+    """
+    endpoint = CONFIG.get("upload_endpoint")
+    explicit = os.environ.get("PHOTO_LIBRARY")
+    sources = [explicit] if explicit else ([endpoint.rstrip("/") + "/library.json"] if endpoint else []) + [str(PHOTO_SNAPSHOT)]
+    for src in sources:
+        try:
+            if re.match(r"https?://", src):
+                req = urllib.request.Request(src, headers={"User-Agent": "BrutalBentleySiteBuild/1.0"})
+                with urllib.request.urlopen(req, timeout=30) as resp:
+                    data = json.load(resp)
+            else:
+                path = Path(src).expanduser()
+                data = json.loads((path / "index.json" if path.is_dir() else path).read_text())
+            if data.get("format") not in ("brutal-bentley-photo-library", "bentley-built-photo-library"):
+                raise ValueError("not a photo library file")
+        except Exception as e:
+            print(f"warning: photo library not read from {src}: {e}", file=sys.stderr)
+            if explicit:
+                sys.exit("error: PHOTO_LIBRARY could not be read")
+            continue
+        lib: dict = {}
+        n = 0
+        for ph in data.get("photos", []):
+            if ph.get("bucket", "approved") != "approved":
+                continue
+            if ph.get("origin") == "visitor":
+                if not ph.get("url") and endpoint:
+                    ph["url"] = endpoint.rstrip("/") + "/img/" + ph["id"]
+                if not ph.get("url"):
+                    continue  # no backend to serve it from
+            ph.setdefault("url", ph.get("image_url"))
+            if not ph.get("url"):
+                continue
+            slot = lib.setdefault((ph["kind"], str(ph["subject"])), {"curated": [], "visitors": []})
+            slot["curated" if ph.get("origin") == "curated" else "visitors"].append(ph)
+            n += 1
+        for slot in lib.values():
+            slot["curated"].sort(key=lambda x: (x.get("position") if x.get("position") is not None else 999999, x["id"]))
+            slot["visitors"].sort(key=lambda x: (-(x.get("quality") or 0), x.get("decided_at") or ""), reverse=False)
+        print(f"Photo library: {n} published photos from {src}")
+        return lib
+    sys.exit("error: no photo library could be read (photos/library.json is missing; run scripts/photos_seed.py)")
+
+
+LIBRARY: dict = {}
+
+
+def library_photos(kind: str, subject: str):
+    """(curated, high-quality visitor photos) for one page."""
+    slot = LIBRARY.get((kind, str(subject)), {"curated": [], "visitors": []})
+    return slot["curated"], [v for v in slot["visitors"] if (v.get("quality") or 0) >= HIGH_QUALITY]
+
+
+def curated_caption(ph) -> str:
+    """Markdown credit line for a curated building photo."""
+    if ph.get("caption"):
+        return ph["caption"]
+    site = "Wikimedia Commons" if "wikimedia" in (ph.get("source_url") or "") else "source"
+    src = f", via [{site}]({ph['source_url']})" if ph.get("source_url") else ""
+    return f"{ph.get('title') or 'Photograph'}. Photo: {ph.get('credit') or 'unknown'}, {ph.get('licence') or 'licence unknown'}{src}."
+
+
+def visitor_json(visitors) -> str:
+    """The page's approved visitor photos as of this build, for photos.js to place."""
+    keep = ("id", "url", "credit", "taken_at", "width", "height", "view", "quality")
+    rows = [{**{k: v.get(k) for k in keep}, "high": True} for v in visitors]
+    data = json.dumps(rows, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/json" id="library-photos">{data}</script>'
+
+
+def visitor_card_img(visitors) -> str:
+    ext = [v for v in visitors if v.get("view") != "interior"]
+    return ext[0]["url"] if ext else ""
+
+
 def tint_style(key: str) -> str:
     d, l = TINTS.get(key, TINTS["services"])
     return f"--tint-dark:{d};--tint-light:{l};"
@@ -236,11 +324,11 @@ def extract_figures(text: str):
 
 # Shown on the upload form and the About page. UPLOAD_LICENCE must match LICENCE in backend/src/index.ts;
 # change both (to a new version) if the wording changes, so each photo records the terms it was sent under.
-UPLOAD_LICENCE = "bentley-built-contributor-2"
+UPLOAD_LICENCE = "brutal-bentley-contributor-2"
 UPLOAD_TERMS = (
     "<p>By sending a photo you confirm that you took it, or that you otherwise own the copyright in it, "
     "and that you are free to license it.</p>"
-    "<p>You give Bentley Built a free, worldwide, non-exclusive and irrevocable licence to display, copy, "
+    "<p>You give Brutal Bentley a free, worldwide, non-exclusive and irrevocable licence to display, copy, "
     "edit, adapt, publish and re-use the photo, in any medium and for any purpose, including commercial "
     "purposes, without royalties or other payment, and to pass these rights on (sublicense them) to others, "
     "such as Curtin University.</p>"
@@ -274,8 +362,8 @@ def upload_block(kind: str, ident: str, name: str, lat, lon, radius) -> str:
     <p class="upload-lede">Standing in front of it? Take or choose a photograph of {esc(name)}. Every photo is checked before it appears on this page.</p>
     <form class="upload-form" novalidate>
       <div class="upload-pick">
-        <label class="btn"><input type="file" accept="image/*" capture="environment" data-pick hidden>Take a photo</label>
-        <label class="btn btn-ghost"><input type="file" accept="image/jpeg,image/heic,image/heif,image/png,image/webp" data-pick hidden>Choose from library</label>
+        <label class="btn" tabindex="0" role="button"><input type="file" accept="image/*" capture="environment" data-pick hidden tabindex="-1">Take a photo</label>
+        <label class="btn btn-ghost" tabindex="0" role="button"><input type="file" accept="image/*" data-pick hidden tabindex="-1">Choose from library</label>
       </div>
       <div class="upload-preview" hidden>
         <img alt="Your photo">
@@ -284,7 +372,7 @@ def upload_block(kind: str, ident: str, name: str, lat, lon, radius) -> str:
       <div class="upload-fields" hidden>
         <label>Your name for the photo credit <input type="text" name="credit" maxlength="80" autocomplete="name"></label>
         <details class="terms"><summary>Photo terms</summary>{UPLOAD_TERMS}</details>
-        <label class="check"><input type="checkbox" name="licence" value="{UPLOAD_LICENCE}" required> I took this photo or own its copyright, and I agree to the photo terms above, including a free, irrevocable licence for Bentley Built to publish, re-use and pass on, and CC BY-NC 4.0 for everyone else.</label>
+        <label class="check"><input type="checkbox" name="licence" value="{UPLOAD_LICENCE}" required> I took this photo or own its copyright, and I agree to the photo terms above, including a free, irrevocable licence for Brutal Bentley to publish, re-use and pass on, and CC BY-NC 4.0 for everyone else.</label>
         <button type="submit" class="btn">Send for review</button>
       </div>
       <p class="upload-status" aria-live="polite"></p>
@@ -360,12 +448,12 @@ def cite(text: str, kinds: dict) -> str:
         bits = []
         for t in re.split(r",\s*", m.group(1)):
             if t == "bg":
-                bits.append('<a class="c c-bg" href="#sourcing" title="Background or inference, not from a cited source">bg</a>')
+                continue  # background flags are for the README's research notes, not the public page
             else:
                 k = kinds.get(t, "primary")
-                title = {"primary": "Primary source", "secondary": "Secondary source", "further": "Further reading, not consulted"}[k]
+                title = {"primary": "Primary source", "secondary": "Secondary source", "further": "Further reading"}[k]
                 bits.append(f'<a class="c c-{k}" href="#src-{t}" title="{title}">{t}</a>')
-        return '<span class="cites">' + "".join(bits) + "</span>"
+        return ('<span class="cites">' + "".join(bits) + "</span>") if bits else ""
     return CITE.sub(rep, text)
 
 
@@ -399,13 +487,11 @@ def build_buildings(buildings, artworks_by_bldg, locs, art_slugs):
         sec = {h: body for h, body in secs}
 
         src_html, kinds = parse_sources(sec.get("Sources", ""))
-        # Split off the sourcing note so [bg] links have a target.
-        src_html = src_html.replace('<div class="src-note"><p><strong>Notes on sourcing.',
-                                    '<div class="src-note" id="sourcing"><p><strong>Notes on sourcing.')
 
-        hero_figs, lead = extract_figures(pre)
-        more_figs, _ = extract_figures(sec.get("Further photographs", ""))
-        figs = hero_figs + more_figs
+        # Photos come from the photo library; figures left in the Markdown are only stripped out.
+        _, lead = extract_figures(pre)
+        curated, visitors = library_photos("building", num)
+        figs = [{"url": ph["url"], "alt": ph.get("alt") or ph.get("title") or "", "cap": curated_caption(ph)} for ph in curated]
 
         ctx_pre, essays = split_sections(sec.get("Architectural and historical context", ""), "### ")
         tint = "services"
@@ -420,11 +506,11 @@ def build_buildings(buildings, artworks_by_bldg, locs, art_slugs):
 
         glance = parse_glance(sec.get("At a glance", ""))
         g = dict(glance)
-        arch_known = g.get("Architect", "Not confirmed") != "Not confirmed"
+        arch_known = bool(g.get("Architect"))
 
         # Richness: building-specific prose plus photos and a named architect.
         specific = words(lead) + words(sec.get("The architect", "")) + words(sec.get("The building", "")) + words(ctx_pre)
-        score = specific + 120 * min(len(figs), 4) + (200 if arch_known else 0)
+        score = specific + 120 * min(len(figs) + len(visitors), 4) + (200 if arch_known else 0)
 
         lat = lon = None
         radius = 0
@@ -434,7 +520,7 @@ def build_buildings(buildings, artworks_by_bldg, locs, art_slugs):
 
         pages.append({
             "num": num, "slug": slug, "name": name, "title": title, "text": text, "lead": lead.strip(),
-            "sec": sec, "ctx_pre": ctx_pre, "essays": essays, "figs": figs, "kinds": kinds,
+            "sec": sec, "ctx_pre": ctx_pre, "essays": essays, "figs": figs, "visitors": visitors, "kinds": kinds,
             "src_html": src_html, "glance": glance, "tint": tint, "score": score,
             "specific_words": specific, "lat": lat, "lon": lon, "radius": radius,
             "year": g.get("Date", ""), "architect": g.get("Architect", ""),
@@ -504,7 +590,8 @@ def write_building(p, arts, art_slugs, all_pages):
         return (f'<section class="prose-sec" id="{slugify(label)}"><h2 class="bleed-h">{label}</h2>'
                 f'<div class="cols">{img}<div class="prose">{md(cite(md_text, k))}</div></div></section>')
 
-    parts.append(body_section("Architect", p["sec"].get("The architect", ""), figs.pop(0) if figs else None))
+    arch_md = p["sec"].get("The architect", "")
+    parts.append(body_section("Architect", arch_md, figs.pop(0) if figs and arch_md.strip() else None))
     bldg, _, onsite = p["sec"].get("The building", "").partition("### On site: what to look for")
     parts.append(body_section("Building", bldg, figs.pop(0) if figs else None, flip=True))
     if onsite.strip():
@@ -550,8 +637,7 @@ def write_building(p, arts, art_slugs, all_pages):
     parts.append(f'<section class="sources-sec"><h2 class="bleed-h">Sources</h2>{p["src_html"]}'
                  '<p class="legend"><span class="c c-primary">1</span> primary source '
                  '<span class="c c-secondary">2</span> secondary source '
-                 '<span class="c c-further">3</span> further reading, not consulted '
-                 '<span class="c c-bg">bg</span> background knowledge or inference, to be checked</p></section>')
+                 '<span class="c c-further">3</span> further reading</p></section>')
 
     nums = sorted(all_pages)
     i = nums.index(p["num"])
@@ -559,6 +645,7 @@ def write_building(p, arts, art_slugs, all_pages):
     parts.append(f'<nav class="pager"><a href="../{esc(prev_p["slug"])}/index.html"><span>Previous</span>{esc(prev_p["num"])} {esc(prev_p["name"])}</a>'
                  f'<a href="../{esc(next_p["slug"])}/index.html"><span>Next</span>{esc(next_p["num"])} {esc(next_p["name"])}</a></nav>')
 
+    parts.append(visitor_json(p["visitors"]))
     html_out = page(
         f"{p['title']} | {SITE_NAME}", "\n".join(x for x in parts if x), depth,
         desc=first_sentence(p["lead"]), extra_head=LEAFLET_HEAD + EXIFR_HEAD,
@@ -602,13 +689,17 @@ def build_artworks(art_data, buildings_pages):
             m = re.match(r"\[\^([^\]]+)\]:", l)
             if m:
                 kinds[m.group(1)] = "secondary" if "Secondary source" in l else "primary"
-        photos = [m.groupdict() for m in PHOTO_LINE.finditer(photos_md)]
+        curated, visitors = library_photos("artwork", aid)
+        photos = [{"name": ph.get("title") or "Photograph", "by": ph.get("credit") or "unknown",
+                   "lic": ph.get("licence") or "licence unknown", "licurl": ph.get("licence_url") or "",
+                   "page": ph.get("source_url") or ph["url"], "img": ph["url"], "match": ph.get("match") or "possible"}
+                  for ph in curated]
         # Notes, Photographs and Listen are drawn by write_artwork in their own sections.
         prose_secs = [(h, b) for h, b in secs if h in sec and b.strip()]
         specific = sum(words(b) for _, b in prose_secs) + words(pre)
-        score = specific + 150 * min(len(photos), 3)
+        score = specific + 150 * min(len(photos) + len(visitors), 3)
         pages.append({"id": aid, "title": title, "a": a, "pre": pre.strip(), "secs": prose_secs, "defs": defs,
-                      "notes_intro": notes_intro, "photos": photos, "listen": listen.strip(), "kinds": kinds,
+                      "notes_intro": notes_intro, "photos": photos, "visitors": visitors, "listen": listen.strip(), "kinds": kinds,
                       "score": score, "specific_words": specific})
     for p in pages:
         write_artwork(p, buildings_pages)
@@ -622,8 +713,7 @@ def write_artwork(p, bpages):
 
     def credit(ph):
         return (f'{esc(ph["name"].removesuffix(".jpg"))}. Photo: {esc(ph["by"])}, '
-                f'<a href="{esc(ph["licurl"])}">{esc(ph["lic"])}</a>, via <a href="{esc(ph["page"])}">source</a>. '
-                f'Identification: {esc(ph["match"])}.')
+                f'<a href="{esc(ph["licurl"])}">{esc(ph["lic"])}</a>, via <a href="{esc(ph["page"])}">source</a>.')
 
     def can_tint(ph):
         return "ND" not in ph["lic"]
@@ -717,8 +807,9 @@ def write_artwork(p, bpages):
     intro = md(p["notes_intro"]) if p["notes_intro"] else ""
     parts.append(f'<section class="sources-sec art-sources"><h2 class="bleed-h">Sources</h2>{intro}{fn}'
                  '<p class="legend"><span class="c c-primary">1</span> primary source '
-                 '<span class="c c-secondary">2</span> secondary source, to be checked</p></section>')
+                 '<span class="c c-secondary">2</span> secondary source</p></section>')
 
+    parts.append(visitor_json(p["visitors"]))
     html_out = page(f"{p['title']} | {SITE_NAME}", "\n".join(parts), 2,
                     desc=first_sentence(p["pre"]), extra_head=LEAFLET_HEAD + EXIFR_HEAD,
                     scripts=["map.js", "upload.js", "photos.js"], body_class="tour artwork", style=tint_style(tint))
@@ -730,7 +821,7 @@ def write_artwork(p, bpages):
 # ------------------------------------------------------------ index pages
 
 def card_building(p, prefix):
-    img = commons_width(p["figs"][0]["url"], 800) if p["figs"] else ""
+    img = commons_width(p["figs"][0]["url"], 800) if p["figs"] else visitor_card_img(p["visitors"])
     return {"href": f"{prefix}buildings/{p['slug']}/index.html", "num": p["num"], "title": p["name"],
             "meta": " &middot; ".join(esc(x) for x in [p["year"], p["architect"]] if x and x != "Not confirmed"),
             "img": img, "tint": p["tint"], "blurb": first_sentence(p["lead"], 160)}
@@ -741,16 +832,17 @@ def card_art(p, prefix):
     ph = next((x for x in p["photos"] if x["match"] in ("confirmed", "probable")), None)
     return {"href": f"{prefix}artworks/{p['id']}/index.html", "num": str(a.get("num") or ""),
             "title": p["title"], "meta": " &middot; ".join(esc(x) for x in [a.get("artist"), a.get("year")] if x),
-            "img": ph["img"] if ph else "", "tint": "garden" if a.get("type") == "garden" else "art",
+            "img": ph["img"] if ph else visitor_card_img(p["visitors"]), "tint": "garden" if a.get("type") == "garden" else "art",
             "blurb": first_sentence(p["pre"], 160)}
 
 
 def write_home(bpages, apages, map_counts):
-    # The pool is the richest third of buildings (at least 12) and richest half of artworks.
-    bpool = sorted(bpages, key=lambda p: -p["score"])
-    bpool = [p for p in bpool if p["figs"]][: max(12, len(bpool) // 4)]
-    apool = sorted(apages, key=lambda p: -p["score"])[: max(8, len(apages) // 2)]
-    pool = {"buildings": [card_building(p, "") for p in bpool], "artworks": [card_art(p, "") for p in apool],
+    # The pool is the richest quarter of buildings (at least 12) and richest half of artworks,
+    # counting only pages whose card has an image: the home page shows illustrated picks only.
+    bcards = [card_building(p, "") for p in sorted(bpages, key=lambda p: -p["score"])]
+    acards = [card_art(p, "") for p in sorted(apages, key=lambda p: -p["score"])]
+    pool = {"buildings": [c for c in bcards if c["img"]][: max(12, len(bpages) // 4)],
+            "artworks": [c for c in acards if c["img"]][: max(8, len(apages) // 2)],
             "tints": TINTS}
     body = f"""
 <section class="home-hero">
@@ -791,7 +883,7 @@ def write_lists(bpages, apages, buildings):
     for z in order:
         rows.append(f'<h2 class="zone">{esc(z)}</h2><ol class="index-list">')
         for p in groups[z]:
-            img = commons_width(p["figs"][0]["url"], 480) if p["figs"] else ""
+            img = commons_width(p["figs"][0]["url"], 480) if p["figs"] else visitor_card_img(p["visitors"])
             rows.append(
                 f'<li style="{tint_style(p["tint"])}"><a href="{esc(p["slug"])}/index.html">'
                 f'<span class="n bnum">{esc(p["num"])}</span><span class="t">{esc(p["name"])}</span>'
@@ -813,13 +905,14 @@ def write_lists(bpages, apages, buildings):
         a = p["a"]
         tint = "garden" if a.get("type") == "garden" else "art"
         ph = next((x for x in p["photos"] if x["match"] in ("confirmed", "probable")), None)
+        thumb = ph["img"] if ph else visitor_card_img(p["visitors"])
         num = a.get("num") or ""
         status = " (no longer on the tour)" if a.get("status") == "removed_from_tour" else ""
         rows.append(
             f'<li style="{tint_style(tint)}"><a href="{esc(p["id"])}/index.html"><span class="n">{esc(num)}</span>'
             f'<span class="t">{esc(p["title"])}</span><span class="m">{esc(a.get("artist") or "")}</span>'
             f'<span class="m2">{esc((a.get("type") or "").capitalize())}{esc(", " + str(a["year"]) if a.get("year") else "")}{esc(status)}</span>'
-            + (f'<span class="thumb duo"><img src="{esc(ph["img"])}" alt="" loading="lazy"></span>' if ph else "")
+            + (f'<span class="thumb duo"><img src="{esc(thumb)}" alt="" loading="lazy"></span>' if thumb else "")
             + "</a></li>")
     rows.append("</ol>")
     body = (f'<section class="list-head"><h1 class="bleed giant">Artworks</h1>'
@@ -864,7 +957,7 @@ def write_about():
 <section class="prose-sec"><div class="cols"><div class="prose">
 <p>This guide collects what can be found in published sources about each building and artwork on Curtin University's Bentley campus, written as a self-guided tour you can read on site.</p>
 <h3>How sources are marked</h3>
-<p>Every statement carries a reference. <span class="c c-primary">1</span> marks a primary source: Curtin University, Curtin Archives, Curtin Properties, the John Curtin Gallery, heritage registers, government records and building plaques. <span class="c c-secondary">2</span> marks a secondary source, such as an architect's or builder's website, an award citation, journalism or Wikipedia. <span class="c c-further">3</span> marks further reading cited for context but not consulted. <span class="c c-bg">bg</span> marks background knowledge or inference that has not been checked against a source.</p>
+<p>Every statement carries a reference. <span class="c c-primary">1</span> marks a primary source: Curtin University, Curtin Archives, Curtin Properties, the John Curtin Gallery, heritage registers, government records and building plaques. <span class="c c-secondary">2</span> marks a secondary source, such as an architect's or builder's website, an award citation, journalism or Wikipedia. <span class="c c-further">3</span> marks further reading.</p>
 <h3>Building list and outlines</h3>
 <p>Building numbers, names and uses come from the Curtin Perth Campus Map v26 (19 January 2026). Building outlines on the maps are from OpenStreetMap, &copy; OpenStreetMap contributors, available under the <a href="https://www.openstreetmap.org/copyright">Open Database Licence</a>. Artwork positions are approximate, read from Curtin's 2026 audio tour map.</p>
 <h3>Photographs</h3>
@@ -890,6 +983,8 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     shutil.copytree(SITE_SRC / "static", OUT / "assets")
+    global LIBRARY
+    LIBRARY = load_library()
 
     buildings = {b["number"]: b for b in json.loads((ROOT / "buildings.json").read_text())["buildings"]}
     art_list = json.loads((ROOT / "artworks.json").read_text())["artworks"]
