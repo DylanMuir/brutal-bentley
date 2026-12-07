@@ -21,7 +21,7 @@ A Cloudflare Worker that takes photos sent from the tour pages, sorts them into 
 
 **Public endpoints** (CORS limited to `SITE_URL`): `POST /upload`, `GET /photos?kind=building&subject=105`, `GET /photos.json` (everything approved, for exporting into the repo), `GET /img/<id>` (approved photos only).
 
-**Safeguards.** File type is checked from the bytes, not the name. Uploads are capped at 20 MB and 30 an hour per connection (IP addresses are stored only as salted hashes). Visitors must tick that they own the photo and agree to the photo terms (a free, irrevocable, sublicensable licence to Bentley Built for any use, plus CC BY-NC 4.0 for everyone else; wording in `site/build.py`, `UPLOAD_TERMS`). Each photo records the terms version it was sent under (`LICENCE` in `src/index.ts`, which must match `UPLOAD_LICENCE` in `site/build.py`). Admin writes need a custom header, so another site can't trigger them through your Access cookie.
+**Safeguards.** File type is checked from the bytes, not the name. Uploads are capped at 20 MB and 30 an hour per connection (IP addresses are stored only as salted hashes). Visitors must tick that they own the photo and agree to the photo terms (a free, irrevocable, sublicensable licence to Brutal Bentley for any use, plus CC BY-NC 4.0 for everyone else; wording in `site/build.py`, `UPLOAD_TERMS`). Each photo records the terms version it was sent under (`LICENCE` in `src/index.ts`, which must match `UPLOAD_LICENCE` in `site/build.py`). Admin writes need a custom header, so another site can't trigger them through your Access cookie.
 
 ## Before you start
 
@@ -57,7 +57,13 @@ cp .dev.vars.example .dev.vars
 npm run db:init:local
 ```
 
-This creates the `photos` table in the local database. Running it again is harmless. To start again from empty, delete `backend/.wrangler/` and run it once more.
+Then fill it with the curated photos, so the local database holds the whole photo library:
+
+```bash
+cd .. && python3 scripts/photos_seed.py --push --local && cd backend
+```
+
+The first command creates the `photos` table in the local database; the second adds any columns an older local table is missing (so it also upgrades a database from before 7 December 2026) and loads the curated photos. Running either again is harmless. To start again from empty, delete `backend/.wrangler/` and run both once more.
 
 ### 3. Start the Worker
 
@@ -86,7 +92,7 @@ From the command line instead:
 
 ```bash
 curl -F "photo=@/path/to/photo.jpg" -F kind=building -F subject=105 -F credit=Test \
-  -F licence=bentley-built-contributor-2 http://localhost:8787/upload
+  -F licence=brutal-bentley-contributor-2 http://localhost:8787/upload
 ```
 
 ### 6. Review it
@@ -155,7 +161,13 @@ In `wrangler.toml`, set `SITE_URL` to the published site's address, with the tra
 npm run db:init
 ```
 
-This is the same as the local step, against the real database. Run it once. For a database created before 4 December 2026, see "Upgrading" below.
+This is the same as the local step, against the real database. Run it once. For a database created before 7 December 2026, see "Upgrading" below.
+
+Then load the curated photos into it, so the live database holds the whole photo library:
+
+```bash
+cd .. && python3 scripts/photos_seed.py --push --remote
+```
 
 ### 6. Secrets
 
@@ -172,13 +184,13 @@ Each command asks you to paste the value, which is stored encrypted on Cloudflar
 npm run deploy
 ```
 
-It prints the Worker's address, such as `https://bentley-built-photos.<your-subdomain>.workers.dev`. The first time, Wrangler may ask you to choose a `workers.dev` subdomain. Check it: `<address>/photos?kind=building&subject=105` should return `{"photos":[]}`. `/admin` returns "Not authorised" until the next step.
+It prints the Worker's address, such as `https://brutal-bentley-photos.<your-subdomain>.workers.dev`. The first time, Wrangler may ask you to choose a `workers.dev` subdomain. Check it: `<address>/photos?kind=building&subject=105` should return `{"photos":[]}`. `/admin` returns "Not authorised" until the next step.
 
 ### 8. Lock the admin page with Cloudflare Access
 
 1. In the dashboard, open **Zero Trust**. The first time, choose a team name (this becomes `https://<team>.cloudflareaccess.com`) and the **Free** plan.
 2. Go to **Access > Applications > Add an application > Self-hosted**.
-3. Application name: `Bentley Built admin`. Domain: the Worker's hostname (`bentley-built-photos.<your-subdomain>.workers.dev`), path `admin`. Add a second public hostname entry with path `admin/*` so the admin's API calls are covered too.
+3. Application name: `Brutal Bentley admin`. Domain: the Worker's hostname (`brutal-bentley-photos.<your-subdomain>.workers.dev`), path `admin`. Add a second public hostname entry with path `admin/*` so the admin's API calls are covered too.
 4. Add a policy: action **Allow**, include **Emails**, your email address. Save.
 5. Open the application's **Overview** (or Basic information) and copy its **Application Audience (AUD) Tag**.
 6. In `wrangler.toml`, set `ACCESS_AUD` to that tag and `ACCESS_TEAM_DOMAIN` to `https://<team>.cloudflareaccess.com`, then deploy again:
@@ -200,15 +212,27 @@ In `site/config.json`, set `upload_endpoint` to the Worker's address, with no tr
 - `npx wrangler d1 execute bentley-photos --remote --command "SELECT bucket, COUNT(*) FROM photos GROUP BY bucket"` queries the live database directly.
 - After editing anything in `src/`, run `npm run check` (type check), then `npm run deploy`.
 
+## The photo library
+
+The `photos` table is the site's single photo library (see "Photo library" in the top-level README). Rows with `origin = 'curated'` are the Commons and Flickr photos imported by `scripts/photos_seed.py`; they are always approved, hotlinked from `image_url`, and hidden from the admin page. Visitor rows join the published library when approved. `GET /library.json` returns every approved photo with its public columns (no IP hashes, device locations or Claude notes); `site/build.py` reads it. Back up and restore with `scripts/photos_backup.py` and `scripts/photos_restore.py`.
+
 ## How approved photos appear on the pages
 
-The tour pages ask the Worker for their approved photos (`GET /photos`) and place them in the browser, so a photo appears as soon as it is included, without rebuilding the site. Only high-quality photos (4 or 5) are used:
+The site build writes each page's approved visitor photos into the page. Between builds, the tour pages also ask the Worker for their approved photos (`GET /photos`) and add any that are new, so a photo appears as soon as it is included. Only high-quality photos (4 or 5) are used:
 
 - The hero is picked at random, on each visit, from the exterior photos with the top rating on that page (all the 5s, or all the 4s if there are no 5s). The photo it replaces moves to the gallery.
 - The others fill text sections that have no photo, alternating interior and exterior views where both exist.
 - Every high-quality photo also appears in the page's **Gallery**.
 
 The code is `site/static/photos.js`.
+
+## Upgrading a database created before 7 December 2026
+
+Turns the table into the photo library (origin, title, caption, source and licence columns). `scripts/photos_restore.py` and `photos_seed.py --push` also add missing columns by themselves.
+
+```bash
+npx wrangler d1 execute bentley-photos --remote --file=migrations/0003_photo_library.sql
+```
 
 ## Upgrading a database created before 4 December 2026
 

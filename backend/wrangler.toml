@@ -1,6 +1,6 @@
-# Photo submissions backend for the Bentley Built site.
+# Photo submissions backend for the Brutal Bentley site.
 # Nothing here is deployed until someone runs `npm run deploy` with a Cloudflare login.
-name = "bentley-built-photos"
+name = "brutal-bentley-photos"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]

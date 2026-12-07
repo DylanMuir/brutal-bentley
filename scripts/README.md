@@ -24,3 +24,7 @@ python3 -m pip install -r requirements.txt
 Steps 1 and 2 need network access or downloaded inputs. Rerunning step 1 picks up any OSM edits made since 1 Dec 2026, and the API's node limit means it downloads the area in tiles. The committed `tourmap_affine.json` was fitted to the 2026 tour map PDF (URL in `artworks_data.py`).
 
 `buildings.json` / `buildings.csv` (the building list itself) have no build script in this repo.
+
+## Photo library
+
+After step 6 or 8, run `python scripts/photos_seed.py` to bring the curated photos into the photo library snapshot `photos/library.json` (add `--push --remote` to update the live library). `photos_backup.py` and `photos_restore.py` back the library up to a folder and restore it; `photolib.py` holds their shared code. Details in "Photo library" in the top-level README.

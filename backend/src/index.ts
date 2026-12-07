@@ -1,11 +1,14 @@
 /**
- * Bentley Built photo backend (Cloudflare Worker).
+ * Brutal Bentley photo backend (Cloudflare Worker).
  *
  * Public:
  *   POST /upload                       multipart form from the tour pages
- *   GET  /photos?kind=&subject=        approved photos for one page
- *   GET  /photos.json                  every approved photo (for export into the repo)
- *   GET  /img/:id                      display JPEG of an approved photo
+ *   GET  /library.json                 the published photo library: every approved photo, curated
+ *                                      and visitor, with its credit, licence and source (site/build.py)
+ *   GET  /photos?kind=&subject=        approved visitor photos for one page (photos.js, between builds)
+ *   GET  /photos.json                  every approved visitor photo
+ *   GET  /img/:id                      display JPEG of an approved visitor photo; a curated photo redirects
+ *                                      to where it is hosted
  * Private (behind Cloudflare Access, verified again here):
  *   GET  /admin                        the review page
  *   GET  /admin/api/photos?bucket=     list a bucket
@@ -15,6 +18,10 @@
  *   POST /admin/api/photos/:id/set     {view, quality}: correct Claude's classification
  *   GET  /admin/api/photos/:id/debug   the Claude check's exact request, for scripts/claude-debug.mjs
  *   GET  /admin/img/:id[?original=1]   any photo
+ *
+ * The photos table is the site's single photo library (see schema.sql). Visitor photos join it
+ * when approved here; curated photos are imported by scripts/photos_seed.py. The review page and
+ * its counts show visitor photos only.
  */
 import exifr from "exifr/dist/lite.esm.mjs";
 import adminHtml from "./admin.html";
@@ -41,7 +48,7 @@ export type Bucket = "queue" | "geolocate_fail" | "claude_pass" | "claude_fail" 
 const BUCKETS: Bucket[] = ["queue", "geolocate_fail", "claude_pass", "claude_fail", "approved", "rejected"];
 
 /** Version of the contributor licence shown on the upload form (site/build.py, UPLOAD_TERMS). */
-const LICENCE = "bentley-built-contributor-2"; // + CC BY-NC 4.0 for the public
+const LICENCE = "brutal-bentley-contributor-2"; // + CC BY-NC 4.0 for the public
 
 export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
@@ -57,6 +64,7 @@ export default {
       if (p === "/upload" && req.method === "POST") return cors(env, await upload(req, env));
       if (p === "/photos" && req.method === "GET") return cors(env, await approvedFor(env, url));
       if (p === "/photos.json" && req.method === "GET") return cors(env, await approvedAll(env));
+      if (p === "/library.json" && req.method === "GET") return cors(env, await library(env, url));
       const img = p.match(/^\/img\/([\w-]+)$/);
       if (img && req.method === "GET") return await publicImage(env, img[1]);
       return text("Not found", 404);
@@ -157,7 +165,7 @@ async function approvedFor(env: Env, url: URL): Promise<Response> {
   const subject = url.searchParams.get("subject") || "";
   const rows = await env.DB.prepare(
     `SELECT id, credit, taken_at, width, height, view, quality FROM photos
-     WHERE kind = ? AND subject = ? AND bucket = 'approved'
+     WHERE kind = ? AND subject = ? AND bucket = 'approved' AND origin = 'visitor'
      ORDER BY COALESCE(quality, 0) DESC, decided_at DESC LIMIT 60`,
   ).bind(kind, subject).all();
   return json({ photos: rows.results.map(publicRow(url)) }, { "Cache-Control": "public, max-age=60" });
@@ -165,9 +173,31 @@ async function approvedFor(env: Env, url: URL): Promise<Response> {
 
 async function approvedAll(env: Env): Promise<Response> {
   const rows = await env.DB.prepare(
-    "SELECT id, kind, subject, credit, taken_at, width, height, view, quality, licence, decided_at FROM photos WHERE bucket = 'approved' ORDER BY kind, subject, decided_at",
+    "SELECT id, kind, subject, credit, taken_at, width, height, view, quality, licence, decided_at FROM photos WHERE bucket = 'approved' AND origin = 'visitor' ORDER BY kind, subject, decided_at",
   ).all();
   return json({ high_quality_from: HIGH_QUALITY, public_licence: "CC BY-NC 4.0", photos: rows.results }, { "Cache-Control": "public, max-age=300" });
+}
+
+/** Columns anyone may see. Uploader IP hashes, device locations and Claude's notes stay private. */
+export const PUBLIC_COLUMNS = [
+  "id", "origin", "kind", "subject", "title", "alt", "caption", "credit", "licence", "licence_url",
+  "image_url", "source_url", "match", "position", "taken_at", "exif_lat", "exif_lon", "width", "height",
+  "view", "quality", "created_at", "decided_at",
+];
+
+async function library(env: Env, url: URL): Promise<Response> {
+  const rows = await env.DB.prepare(
+    `SELECT ${PUBLIC_COLUMNS.join(", ")} FROM photos WHERE bucket = 'approved'
+     ORDER BY kind, subject, origin, COALESCE(position, 999999), decided_at`,
+  ).all<Record<string, unknown>>();
+  const photos = rows.results.map((r) => ({
+    ...r,
+    url: r.origin === "curated" ? r.image_url : `${url.origin}/img/${r.id}`,
+    // Visitors agree to the contributor terms (licence holds their version) and license the public under CC BY-NC 4.0.
+    ...(r.origin === "visitor" ? { terms: r.licence, licence: "CC BY-NC 4.0", licence_url: "https://creativecommons.org/licenses/by-nc/4.0/" } : {}),
+  }));
+  return json({ format: "brutal-bentley-photo-library", version: 1, exported_at: new Date().toISOString(),
+    high_quality_from: HIGH_QUALITY, photos }, { "Cache-Control": "public, max-age=60" });
 }
 
 // high: quality 4 or 5. The pages use only these, and only high-quality exteriors as the hero.
@@ -176,8 +206,10 @@ const publicRow = (url: URL) => (r: Record<string, unknown>) => ({
 });
 
 async function publicImage(env: Env, id: string): Promise<Response> {
-  const row = await env.DB.prepare("SELECT bucket FROM photos WHERE id = ?").bind(id).first<{ bucket: string }>();
+  const row = await env.DB.prepare("SELECT bucket, origin, image_url FROM photos WHERE id = ?").bind(id)
+    .first<{ bucket: string; origin: string; image_url: string | null }>();
   if (!row || row.bucket !== "approved") return text("Not found", 404);
+  if (row.origin === "curated") return row.image_url ? Response.redirect(row.image_url, 302) : text("Not found", 404);
   const obj = await env.PHOTOS.get(`display/${id}.jpg`);
   if (!obj) return text("Not found", 404);
   return new Response(obj.body, {
@@ -196,13 +228,13 @@ async function admin(req: Request, env: Env, url: URL, p: string, ctx: Execution
   // The site's subjects.json, fetched here so the admin page does not depend on the site's CORS headers.
   if (p === "/admin/api/subjects") return json(await loadSubjects(env));
   if (p === "/admin/api/counts") {
-    const rows = await env.DB.prepare("SELECT bucket, COUNT(*) AS n FROM photos GROUP BY bucket").all<{ bucket: string; n: number }>();
+    const rows = await env.DB.prepare("SELECT bucket, COUNT(*) AS n FROM photos WHERE origin = 'visitor' GROUP BY bucket").all<{ bucket: string; n: number }>();
     return json(Object.fromEntries(rows.results.map((r) => [r.bucket, r.n])));
   }
   if (p === "/admin/api/photos") {
     const bucket = url.searchParams.get("bucket") as Bucket;
     if (!BUCKETS.includes(bucket)) return text("Unknown bucket", 400);
-    const rows = await env.DB.prepare("SELECT * FROM photos WHERE bucket = ? ORDER BY created_at DESC LIMIT 200").bind(bucket).all();
+    const rows = await env.DB.prepare("SELECT * FROM photos WHERE bucket = ? AND origin = 'visitor' ORDER BY created_at DESC LIMIT 200").bind(bucket).all();
     return json({ photos: rows.results.map(({ ip_hash, ...r }) => r) });
   }
   const img = p.match(/^\/admin\/img\/([\w-]+)$/);
@@ -228,7 +260,8 @@ async function admin(req: Request, env: Env, url: URL, p: string, ctx: Execution
     if (req.headers.get("X-Requested-With") !== "bentley-admin") return text("Bad request", 400);
     const [, id, action] = act;
     const row = await env.DB.prepare("SELECT * FROM photos WHERE id = ?").bind(id).first<Record<string, any>>();
-    if (!row) return text("Not found", 404);
+    // Curated photos are managed from the page content (scripts/photos_seed.py), not here.
+    if (!row || row.origin === "curated") return text("Not found", 404);
     const now = new Date().toISOString();
     if (action === "approve" || action === "reject" || action === "requeue") {
       const bucket: Bucket = action === "approve" ? "approved" : action === "reject" ? "rejected" : "queue";

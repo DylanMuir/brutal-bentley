@@ -115,7 +115,7 @@ export async function buildCheckRequest(env: Env, row: Record<string, any>): Pro
   }
   if (refs.length < MAX_REFERENCES) {
     const approved = await env.DB.prepare(
-      "SELECT id FROM photos WHERE kind = ? AND subject = ? AND bucket = 'approved' AND id != ? ORDER BY decided_at DESC LIMIT ?",
+      "SELECT id FROM photos WHERE kind = ? AND subject = ? AND bucket = 'approved' AND origin = 'visitor' AND id != ? ORDER BY decided_at DESC LIMIT ?",
     ).bind(row.kind, row.subject, row.id, MAX_REFERENCES - refs.length).all<{ id: string }>();
     for (const a of approved.results) {
       const obj = await env.PHOTOS.get(`display/${a.id}.jpg`);
@@ -200,7 +200,7 @@ export async function debugBundle(env: Env, row: Record<string, any>) {
   let img = 0;
   const lines = content.map((b) => b.type === "text" ? b.text : b.type === "image" ? `[Image: ${req.imageNames[img++]}]` : "");
   const prompt = [
-    `# Bentley Built photo check, debug copy`,
+    `# Brutal Bentley photo check, debug copy`,
     ``,
     `Photo ${row.id}, ${req.label}. Same inputs as the cloud check (model ${req.model}, effort medium), built ${base.built_at}.`,
     `Attach the ${req.imageNames.length} images in the order listed below, or read them from the folder they are in.`,
@@ -267,7 +267,7 @@ export async function classifyPhoto(env: Env, row: Record<string, any>): Promise
 
 async function fetchImage(url: string): Promise<{ type: ImgType; data: string } | null> {
   try {
-    const res = await fetch(url, { headers: { "User-Agent": "BentleyBuiltPhotoCheck/1.0" }, cf: { cacheTtl: 86400 } });
+    const res = await fetch(url, { headers: { "User-Agent": "BrutalBentleyPhotoCheck/1.0" }, cf: { cacheTtl: 86400 } });
     if (!res.ok) return null;
     const type = (res.headers.get("Content-Type") || "").split(";")[0].trim() as ImgType;
     if (!OK_TYPES.includes(type)) return null;
