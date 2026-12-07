@@ -64,27 +64,155 @@
     });
   }
 
+  var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1); // iPadOS reports as a Mac
+  // Phones and tablets open their camera for capture="environment". Desktop browsers
+  // (Safari, Chrome, Firefox, Edge on macOS and Windows) ignore it and show a file
+  // dialog, so there we run the camera in the page with getUserMedia instead.
+  var nativeCapture = isIOS || /Android/.test(navigator.userAgent);
+  var liveCamera = !nativeCapture && window.isSecureContext &&
+    !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+
+  function useFile(f, source, devicePromise) {
+    file = f;
+    exifPos = null; devicePos = null;
+    statusEl.textContent = "";
+    preview.hidden = false;
+    fields.hidden = false;
+    var img = preview.querySelector("img");
+    img.src = URL.createObjectURL(file);
+    geoEl.className = "upload-geo";
+    geoEl.textContent = "Checking where the photo was taken...";
+    readExif(file).then(function (p) {
+      exifPos = p;
+      if (p) return;
+      // In-page camera shots never carry EXIF, and phone browsers often strip location
+      // from camera shots, so for those use where the device is now.
+      if (source === "live") return devicePromise.then(function (d) { devicePos = d; });
+      if (source === "camera") return askDevice().then(function (d) { devicePos = d; });
+    }).then(function () {
+      judge();
+      if (!exifPos && !devicePos && source === "library" && isIOS) {
+        geoEl.textContent += " On iPhone and iPad, tap Options at the top of the photo picker and turn on Location to include it.";
+      }
+    });
+    form.querySelector("button[type=submit]").disabled = !endpoint;
+    preview.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  var camInput = sec.querySelector("input[capture]");
   sec.querySelectorAll("[data-pick]").forEach(function (input) {
+    var label = input.closest("label");
+    // The labels act as buttons, so make them work from the keyboard too.
+    label.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); label.click(); }
+    });
     input.addEventListener("change", function () {
       if (!input.files || !input.files[0]) return;
-      file = input.files[0];
-      exifPos = null; devicePos = null;
-      statusEl.textContent = "";
-      preview.hidden = false;
-      fields.hidden = false;
-      var img = preview.querySelector("img");
-      img.src = URL.createObjectURL(file);
-      geoEl.className = "upload-geo";
-      geoEl.textContent = "Checking where the photo was taken...";
-      var fromCamera = input.hasAttribute("capture");
-      readExif(file).then(function (p) {
-        exifPos = p;
-        // Phone browsers often strip location from camera shots, so ask the device instead.
-        if (!p && fromCamera) return askDevice().then(function (d) { devicePos = d; });
-      }).then(judge);
-      form.querySelector("button[type=submit]").disabled = !endpoint;
+      useFile(input.files[0], input === camInput ? "camera" : "library");
+      input.value = "";
     });
   });
+
+  // ---- in-page camera for desktop browsers
+  var cam = null, stream = null, devices = [], devIdx = 0, camDevice = null;
+
+  function stopStream() {
+    if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+    stream = null;
+  }
+
+  function buildCam() {
+    var d = document.createElement("dialog");
+    d.className = "cam";
+    d.setAttribute("aria-label", "Camera");
+    d.innerHTML = '<div class="cam-frame"><video playsinline muted autoplay></video></div>' +
+      '<p class="cam-msg" aria-live="polite"></p>' +
+      '<div class="cam-bar">' +
+      '<button type="button" class="btn btn-ghost" data-cam="cancel">Cancel</button>' +
+      '<button type="button" class="btn btn-ghost" data-cam="switch" hidden>Switch camera</button>' +
+      '<button type="button" class="btn btn-ghost" data-cam="file" hidden>Choose a file instead</button>' +
+      '<button type="button" class="btn cam-shutter" data-cam="shoot" disabled>Take photo</button></div>';
+    document.body.appendChild(d);
+    d.addEventListener("close", stopStream);
+    d.querySelector("[data-cam=cancel]").addEventListener("click", function () { d.close(); });
+    d.querySelector("[data-cam=file]").addEventListener("click", function () { d.close(); camInput.click(); });
+    d.querySelector("[data-cam=switch]").addEventListener("click", function () {
+      devIdx = (devIdx + 1) % devices.length;
+      startStream(devices[devIdx].deviceId);
+    });
+    d.querySelector("[data-cam=shoot]").addEventListener("click", shoot);
+    return d;
+  }
+
+  function camMsg(text, offerFile) {
+    cam.querySelector(".cam-msg").textContent = text;
+    cam.querySelector("[data-cam=file]").hidden = !offerFile;
+  }
+
+  function startStream(deviceId) {
+    stopStream();
+    var shutter = cam.querySelector("[data-cam=shoot]");
+    shutter.disabled = true;
+    camMsg("Starting the camera...");
+    var video = { width: { ideal: 4096 }, height: { ideal: 3072 } };
+    if (deviceId) video.deviceId = { exact: deviceId };
+    else video.facingMode = { ideal: "environment" };
+    return navigator.mediaDevices.getUserMedia({ video: video, audio: false }).then(function (s) {
+      if (!cam.open) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+      stream = s;
+      var v = cam.querySelector("video");
+      v.srcObject = s;
+      return v.play().catch(function () {}).then(function () {
+        shutter.disabled = false;
+        camMsg("");
+        shutter.focus();
+        // Device labels are only readable once the camera is allowed.
+        return navigator.mediaDevices.enumerateDevices().then(function (all) {
+          devices = all.filter(function (x) { return x.kind === "videoinput"; });
+          var cur = s.getVideoTracks()[0].getSettings().deviceId;
+          devIdx = Math.max(0, devices.findIndex(function (x) { return x.deviceId === cur; }));
+          cam.querySelector("[data-cam=switch]").hidden = devices.length < 2;
+        });
+      });
+    }).catch(function (err) {
+      var blocked = err && (err.name === "NotAllowedError" || err.name === "SecurityError");
+      camMsg(blocked
+        ? "Camera access is blocked for this site. Allow the camera in your browser's site settings (and, on a Mac, in System Settings > Privacy & Security > Camera), or choose a file instead."
+        : "No camera could be started on this device. You can choose a file instead.", true);
+    });
+  }
+
+  function openCamera() {
+    if (!cam) cam = buildCam();
+    cam.showModal();
+    // Ask for location now, while the visitor is lining up the shot: the photo itself will have none.
+    camDevice = askDevice();
+    startStream(null);
+  }
+
+  function shoot() {
+    var v = cam.querySelector("video");
+    if (!v.videoWidth) return;
+    var c = document.createElement("canvas");
+    c.width = v.videoWidth; c.height = v.videoHeight;
+    c.getContext("2d").drawImage(v, 0, 0);
+    c.toBlob(function (blob) {
+      if (!blob) { camMsg("Sorry, the photo could not be taken. Please try again."); return; }
+      var name = "camera-" + new Date().toISOString().replace(/[:.]/g, "-") + ".jpg";
+      var f = new File([blob], name, { type: "image/jpeg", lastModified: Date.now() });
+      cam.close();
+      useFile(f, "live", camDevice);
+    }, "image/jpeg", 0.92);
+  }
+
+  if (liveCamera && camInput) {
+    camInput.closest("label").addEventListener("click", function (e) {
+      if (e.target === camInput) return; // "Choose a file instead" clicks the input itself
+      e.preventDefault();
+      openCamera();
+    });
+  }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();

@@ -2,7 +2,7 @@
    numbers draw cleanly, cut to basic Latin and renamed as the OFL requires. */
 @font-face { font-family: "Bentley Sign"; src: url("bentley-sign-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Bentley Sign"; src: url("bentley-sign-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-/* Bentley Built: modern architectural style.
+/* Brutal Bentley: modern architectural style.
    Big black Helvetica headings that run off the page, lots of white space,
    photographs as tinted monochrome bands. */
 
@@ -223,6 +223,17 @@ li.src-secondary .src-n, .footnote li.src-secondary::marker { color: var(--secon
 .upload-fields .check { display: flex; gap: .6rem; align-items: flex-start; }
 .upload-fields .check input { margin-top: .35rem; }
 .upload-status { font-weight: 700; }
+/* in-page camera (desktop browsers, which ignore capture=) */
+.cam { border: 0; padding: 0; margin: auto; width: min(100vw, 64rem); max-width: 100vw; max-height: 100vh; background: var(--ink); color: var(--paper); }
+.cam::backdrop { background: rgba(17,17,17,.85); }
+.cam-frame { background: #000; display: flex; justify-content: center; }
+.cam-frame video { display: block; width: 100%; max-height: 72vh; object-fit: contain; }
+.cam-msg { margin: 0; padding: 1rem 1.25rem 0; font-weight: 700; }
+.cam-msg:empty, .cam [hidden] { display: none; }
+.cam-bar { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: flex-end; padding: 1rem 1.25rem 1.25rem; }
+.cam-bar .btn-ghost { color: var(--paper); border-color: var(--paper); }
+.cam-bar .cam-shutter { background: var(--accent); border-color: var(--accent); }
+.cam-bar .cam-shutter:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 
 /* ---------- home */
 .home-hero { padding-top: 4vh; }
