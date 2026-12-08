@@ -155,6 +155,16 @@ def outer_rings(geom):
 
 # --------------------------------------------------------------- templates
 
+def admin_link() -> str:
+    """A small pi in the footer's bottom right corner, linking to the photo backend's admin page
+    (closed by Cloudflare Access on the live backend). Left out while there is no backend."""
+    endpoint = CONFIG.get("upload_endpoint")
+    if not endpoint:
+        return ""
+    return (f'<a class="pi-admin" href="{esc(endpoint.rstrip("/"))}/admin" rel="nofollow" '
+            'title="Photo admin" aria-label="Photo admin">&pi;</a>')
+
+
 def page(title: str, body: str, depth: int, *, desc: str = "", extra_head: str = "",
          scripts: list[str] | None = None, body_class: str = "", style: str = "") -> str:
     up = "../" * depth
@@ -175,7 +185,8 @@ def page(title: str, body: str, depth: int, *, desc: str = "", extra_head: str =
         '<p>An architectural guide to the buildings and public art of Curtin University\'s Bentley campus. '
         'An independent project, not published by Curtin University. '
         'Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). '
-        f'Photographs are credited where they appear. <a href="{up}about/index.html">Sources and credits</a>.</p></footer>'
+        f'Photographs are credited where they appear. <a href="{up}about/index.html">Sources and credits</a>.</p>'
+        f'{admin_link()}</footer>'
     )
     js = "".join(f'<script src="{up}assets/{s}?v={ASSET_V}"></script>' for s in (scripts or []) + ["tour.js"])
     cfg = json.dumps({"root": up, "uploadEndpoint": CONFIG.get("upload_endpoint"), "v": DATA_V})
