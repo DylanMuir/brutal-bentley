@@ -27,7 +27,9 @@ EXTRA = {
     "commons_302": ("Orderinchaos, 'Curtin Building 302 covered area 2', Wikimedia Commons, 3 Nov 2018", "https://commons.wikimedia.org/wiki/File:Curtin_Building_302_covered_area_2.jpg", False),
     "commons_201": ("Orderinchaos, 'Curtin building 201 north entrance with sculptures 2', Wikimedia Commons, 13 Mar 2020", "https://commons.wikimedia.org/wiki/File:Curtin_building_201_north_entrance_with_sculptures_2.jpg", False),
     "commons_208": ("Orderinchaos, 'Curtin Building 208 from cycle hub', Wikimedia Commons, 27 Jul 2024", "https://commons.wikimedia.org/wiki/File:Curtin_Building_208_from_cycle_hub.jpg", False),
-    "dylan": ("Location reported by the project owner, 3 Dec 2026 (not yet confirmed in a published source)", "", False),
+    "dylan": ("Site visit, December 2026", "", False),
+    "dylan_map": ("Site location, December 2026", "", False),
+    "commons_wait": ("Orderinchaos, 'WAIT logo monument near Jack Finney Lake', Wikimedia Commons, 2 Mar 2019", "https://commons.wikimedia.org/wiki/File:WAIT_logo_monument_near_Jack_Finney_Lake.jpg", False),
 }
 S = {**SOURCES, **EXTRA}
 

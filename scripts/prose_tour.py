@@ -60,7 +60,7 @@ T["102"] = ("**Finding it.** Curtin Connect sits beside the Koi Pond, just west 
             "Geyer Design described the building as a \"striking brutalist space\", and this relief is the clearest expression of that character {geyer-connect}{photos}. "
             "Below it the ground floor is recessed behind a row of slender columns, forming a shaded portico reached by a broad flight of steps with steel handrails {photos}.\n\n"
             "**Details.** On the east side, facing the pond, a yellow fascia marks the Curtin Connect entrance, set into the grey concrete wall beside a red-brick wing {photos}. "
-            "Beside the Koi Pond on this side the art tour map records a WAIT logo displayed as an object, a reminder of the Institute that built the campus {artworks-json}. "
+            "Beside the Koi Pond on this side a small WAIT logo is displayed as an object, a reminder of the Institute that built the campus {artworks-json}. "
             "North-west of the building, by the promenade, is the Edible Garden, where visitors may pick fruit and herbs {artworks-json}.\n\n"
             "**Inside.** Curtin Connect is the University's student services counter, and its interior was planned as an open arrival space with meeting points and consultation rooms {geyer-connect}{properties-connect}. "
             "It is a public-facing space {bg}.")

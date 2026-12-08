@@ -1091,17 +1091,58 @@ Artist sources: [Chris Nixon, About page](https://www.chrisnixon.net/about); [Fr
 
 ---
 
-## WAIT logo
+## WAIT logo, Koi Pond
 
-*sculpture · Beside the Koi Pond, on the east side of Building 102 (Curtin Connect)*
+*sculpture · On the wall of Building 102 (Curtin Connect), beside the Koi Pond*
 
 ### About the work
 
-Logo of the Western Australian Institute of Technology (WAIT), Curtin's predecessor, displayed as an object beside the Koi Pond.
+A small three-dimensional version of the logo of the Western Australian Institute of Technology (WAIT), Curtin's predecessor, mounted on the side of Curtin Connect beside the Koi Pond.
 
-A large three-dimensional sculpture of the WAIT symbol stands near Jack Finney Lake at the Kent Street entrance. David Walker designed the symbol in 1967 to express the new institute's cross-disciplinary, technological character. An Archives photo shows the sculpture on campus around 1979. In 1986-87 WAIT Council asked that the new Curtin shield keep the tetrahedral WAIT form, so both halves of today's logo derive from it.
+A small three-dimensional WAIT symbol is mounted on the side of Curtin Connect (Building 102) beside the Koi Pond. David Walker designed the tetrahedral symbol in 1967; it survives in both halves of the Curtin shield. The large sculpture of the symbol stands near Jack Finney Lake.
 
-Sources: [Curtin 50 Years, History Makers: David Walker (2017)](https://www.curtin.edu.au/archives/50years/history-makers/david-walker/); [Curtin University Archives, 'The origin of the Curtin University logo', 6 Oct 2023](https://www.curtin.edu.au/archives/the-origin-of-the-curtin-university-logo/)
+Sources: [Curtin University Archives, 'The origin of the Curtin University logo', 6 Oct 2023](https://www.curtin.edu.au/archives/the-origin-of-the-curtin-university-logo/)
+
+**Openly licensed photos**
+
+- None found on Wikimedia Commons, Flickr or Openverse. Curtin's own PUBLIC 2016 photos are not openly licensed.
+
+### About the artist
+
+**David Walker (designer of the WAIT logo)**
+
+David Walker designed the WAIT logo in 1967 as the foundation coordinator of graphic design at WAIT's School of Art and Design. He later became a noted contemporary jeweller and maker of objects.
+
+- Born: Not stated
+- Based: Perth
+- Training: Previously a lecturer in design at Perth Technical College.
+- Curtin connection: Designer of the WAIT symbol, which survives in Curtin's shield logo.
+
+Career to date:
+
+- **Before 1967**: Lecturer in design at Perth Technical College. ([P](https://www.curtin.edu.au/archives/50years/history-makers/david-walker/))
+- **1967**: Joined WAIT as foundation coordinator of graphic design and designed the WAIT symbol. ([P](https://www.curtin.edu.au/archives/50years/history-makers/david-walker/), [P](https://www.curtin.edu.au/archives/the-origin-of-the-curtin-university-logo/))
+- **1968**: Explained the symbol's meaning in the WAIT Gazette (July 1968). ([P](https://www.curtin.edu.au/archives/the-origin-of-the-curtin-university-logo/))
+- **Later**: Head of the graphic design unit at the Australian National University, then returned to WAIT to head the craft areas, building renowned jewellery and three-dimensional design courses. ([P](https://www.curtin.edu.au/archives/50years/history-makers/david-walker/))
+- **1997-1998**: Retired from Curtin (1997); made a Curtin Fellow (1998). ([P](https://www.curtin.edu.au/archives/50years/history-makers/david-walker/))
+
+Gap: Who fabricated the three-dimensional logo sculpture, and when, is not stated. An Archives photo shows it on campus around 1979.
+
+Artist sources: [Curtin 50 Years, History Makers: David Walker (2017)](https://www.curtin.edu.au/archives/50years/history-makers/david-walker/); [Curtin University Archives, 'The origin of the Curtin University logo', 6 Oct 2023](https://www.curtin.edu.au/archives/the-origin-of-the-curtin-university-logo/)
+
+---
+
+## WAIT logo sculpture
+
+*sculpture · Parkland east of Jack Finney Lake and west of Beazley Avenue*
+
+### About the work
+
+Large yellow tubular sculpture of the WAIT symbol, David Walker's 1967 tetrahedral design, in the parkland beside Jack Finney Lake.
+
+A large yellow tubular sculpture of the WAIT symbol stands in the parkland east of Jack Finney Lake; an Archives photo shows it on campus around 1979. David Walker designed the tetrahedral symbol in 1967 to express the new institute's cross-disciplinary, technological character ('no rampant swans entwined with kangaroo paws'). In November 1986 WAIT Council replaced a proposed star-shaped shield with one referencing the tetrahedron, and the 1987 style manual derived both halves of the Curtin shield from the WAIT symbol.
+
+Sources: [Curtin 50 Years, History Makers: David Walker (2017)](https://www.curtin.edu.au/archives/50years/history-makers/david-walker/); [Curtin University Archives, 'The origin of the Curtin University logo', 6 Oct 2023](https://www.curtin.edu.au/archives/the-origin-of-the-curtin-university-logo/); [Curtin News, 'Curtin gifted sculpture for 50th year of innovation', 3 Mar 2017](https://www.curtin.edu.au/news/media-release/curtin-gifted-sculpture-50th-year-anniversary/)
 
 **Openly licensed photos**
 
@@ -1122,6 +1163,7 @@ Career to date:
 
 - **Before 1967**: Lecturer in design at Perth Technical College. ([P](https://www.curtin.edu.au/archives/50years/history-makers/david-walker/))
 - **1967**: Joined WAIT as foundation coordinator of graphic design and designed the WAIT symbol. ([P](https://www.curtin.edu.au/archives/50years/history-makers/david-walker/), [P](https://www.curtin.edu.au/archives/the-origin-of-the-curtin-university-logo/))
+- **1968**: Explained the symbol's meaning in the WAIT Gazette (July 1968). ([P](https://www.curtin.edu.au/archives/the-origin-of-the-curtin-university-logo/))
 - **Later**: Head of the graphic design unit at the Australian National University, then returned to WAIT to head the craft areas, building renowned jewellery and three-dimensional design courses. ([P](https://www.curtin.edu.au/archives/50years/history-makers/david-walker/))
 - **1997-1998**: Retired from Curtin (1997); made a Curtin Fellow (1998). ([P](https://www.curtin.edu.au/archives/50years/history-makers/david-walker/))
 

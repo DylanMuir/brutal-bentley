@@ -1,7 +1,7 @@
 {
  "format": "brutal-bentley-photo-library",
  "version": 1,
- "exported_at": "2026-12-07T09:13:37Z",
+ "exported_at": "2026-12-07T09:49:28Z",
  "source": "snapshot",
  "photos": [
   {
@@ -226,10 +226,10 @@
    "url": "https://live.staticflickr.com/4126/34889905594_faac2e1c49_b.jpg"
   },
   {
-   "id": "c-9727efdfc15f",
+   "id": "c-1bb5335749ca",
    "origin": "curated",
    "kind": "artwork",
-   "subject": "wait-logo",
+   "subject": "wait-logo-sculpture",
    "title": "WAIT logo monument near Jack Finney Lake.jpg",
    "credit": "Orderinchaos, 2019-03-02",
    "licence": "CC BY-SA 4.0",

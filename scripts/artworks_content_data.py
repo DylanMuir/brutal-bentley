@@ -105,7 +105,7 @@ PHOTOS = {
     "shade-garden": [
         dict(title="Curtin Shade Garden near Building 310.jpg", page=P + "Curtin_Shade_Garden_near_Building_310.jpg", image="https://upload.wikimedia.org/wikipedia/commons/b/be/Curtin_Shade_Garden_near_Building_310.jpg", author="Orderinchaos", date="2018-11-15", licence="CC BY-SA 4.0", licence_url="https://creativecommons.org/licenses/by-sa/4.0", match="confirmed", note="Commons caption names the Shade Garden."),
     ],
-    "wait-logo": [
+    "wait-logo-sculpture": [
         dict(title="WAIT logo monument near Jack Finney Lake.jpg", page=P + "WAIT_logo_monument_near_Jack_Finney_Lake.jpg", image="https://upload.wikimedia.org/wikipedia/commons/4/4a/WAIT_logo_monument_near_Jack_Finney_Lake.jpg", author="Orderinchaos", date="2019-03-02", licence="CC BY-SA 4.0", licence_url="https://creativecommons.org/licenses/by-sa/4.0", match="confirmed", note="Yellow tubular tetrahedral sculpture of the WAIT logo."),
     ],
     "edible-garden": [
@@ -546,6 +546,7 @@ ARTISTS = {
         timeline=[
             ("Before 1967", "Lecturer in design at Perth Technical College.", ["arch_walker"]),
             ("1967", "Joined WAIT as foundation coordinator of graphic design and designed the WAIT symbol.", ["arch_walker", "arch_logo"]),
+            ("1968", "Explained the symbol's meaning in the WAIT Gazette (July 1968).", ["arch_logo"]),
             ("Later", "Head of the graphic design unit at the Australian National University, then returned to WAIT to head the craft areas, building renowned jewellery and three-dimensional design courses.", ["arch_walker"]),
             ("1997-1998", "Retired from Curtin (1997); made a Curtin Fellow (1998).", ["arch_walker"]),
         ],
@@ -627,10 +628,15 @@ ARTWORKS = {
         "into a built-up space. A November 2018 photo appears to show it still there."), sources=["cn2016"]),
     "qbic-sailor-story": dict(artists=["qbic"], about="Mural between Buildings 102 and 105 for PUBLIC Campus 2016.", sources=["formmap"]),
     "wait-logo": dict(artists=["walker"], about=(
-        "A large three-dimensional sculpture of the WAIT symbol stands near Jack Finney Lake at the Kent Street entrance. David Walker "
-        "designed the symbol in 1967 to express the new institute's cross-disciplinary, technological character. An Archives photo "
-        "shows the sculpture on campus around 1979. In 1986-87 WAIT Council asked that the new Curtin shield keep the tetrahedral "
-        "WAIT form, so both halves of today's logo derive from it."), sources=["arch_walker", "arch_logo"]),
+        "A small three-dimensional WAIT symbol is mounted on the side of Curtin Connect (Building 102) beside the Koi Pond. "
+        "David Walker designed the tetrahedral symbol in 1967; it survives in both halves of the Curtin shield. The large "
+        "sculpture of the symbol stands near Jack Finney Lake."), sources=["arch_logo"]),
+    "wait-logo-sculpture": dict(artists=["walker"], about=(
+        "A large yellow tubular sculpture of the WAIT symbol stands in the parkland east of Jack Finney Lake; an Archives photo "
+        "shows it on campus around 1979. David Walker designed the tetrahedral symbol in 1967 to express the new institute's "
+        "cross-disciplinary, technological character ('no rampant swans entwined with kangaroo paws'). In November 1986 WAIT "
+        "Council replaced a proposed star-shaped shield with one referencing the tetrahedron, and the 1987 style manual derived "
+        "both halves of the Curtin shield from the WAIT symbol."), sources=["arch_walker", "arch_logo", "cn_murmur"]),
     "japanese-garden": dict(artists=[], about=(
         "A tranquil Japanese-style garden at Building 401 with water, koi, jasmine and clipped plants. Installed in 1972 according to "
         "the Hidden Treasures map."), sources=["oasis2022", "oasis2023", "hidden2026"]),

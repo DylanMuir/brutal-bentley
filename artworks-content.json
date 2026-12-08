@@ -1374,14 +1374,39 @@
     },
     {
       "id": "wait-logo",
-      "title": "WAIT logo",
+      "title": "WAIT logo, Koi Pond",
       "artist": null,
       "type": "sculpture",
       "year": null,
       "status": "current",
-      "location": "Beside the Koi Pond, on the east side of Building 102 (Curtin Connect)",
+      "location": "On the wall of Building 102 (Curtin Connect), beside the Koi Pond",
       "nearest_building": "102",
-      "about_the_work": "A large three-dimensional sculpture of the WAIT symbol stands near Jack Finney Lake at the Kent Street entrance. David Walker designed the symbol in 1967 to express the new institute's cross-disciplinary, technological character. An Archives photo shows the sculpture on campus around 1979. In 1986-87 WAIT Council asked that the new Curtin shield keep the tetrahedral WAIT form, so both halves of today's logo derive from it.",
+      "about_the_work": "A small three-dimensional WAIT symbol is mounted on the side of Curtin Connect (Building 102) beside the Koi Pond. David Walker designed the tetrahedral symbol in 1967; it survives in both halves of the Curtin shield. The large sculpture of the symbol stands near Jack Finney Lake.",
+      "about_sources": [
+        {
+          "key": "arch_logo",
+          "title": "Curtin University Archives, 'The origin of the Curtin University logo', 6 Oct 2023",
+          "url": "https://www.curtin.edu.au/archives/the-origin-of-the-curtin-university-logo/",
+          "primary": true
+        }
+      ],
+      "artist_ids": [
+        "walker"
+      ],
+      "open_photos": [],
+      "photo_copyright_note": null,
+      "curtin_photos_not_open": []
+    },
+    {
+      "id": "wait-logo-sculpture",
+      "title": "WAIT logo sculpture",
+      "artist": null,
+      "type": "sculpture",
+      "year": null,
+      "status": "current",
+      "location": "Parkland east of Jack Finney Lake and west of Beazley Avenue",
+      "nearest_building": "100",
+      "about_the_work": "A large yellow tubular sculpture of the WAIT symbol stands in the parkland east of Jack Finney Lake; an Archives photo shows it on campus around 1979. David Walker designed the tetrahedral symbol in 1967 to express the new institute's cross-disciplinary, technological character ('no rampant swans entwined with kangaroo paws'). In November 1986 WAIT Council replaced a proposed star-shaped shield with one referencing the tetrahedron, and the 1987 style manual derived both halves of the Curtin shield from the WAIT symbol.",
       "about_sources": [
         {
           "key": "arch_walker",
@@ -1393,6 +1418,12 @@
           "key": "arch_logo",
           "title": "Curtin University Archives, 'The origin of the Curtin University logo', 6 Oct 2023",
           "url": "https://www.curtin.edu.au/archives/the-origin-of-the-curtin-university-logo/",
+          "primary": true
+        },
+        {
+          "key": "cn_murmur",
+          "title": "Curtin News, 'Curtin gifted sculpture for 50th year of innovation', 3 Mar 2017",
+          "url": "https://www.curtin.edu.au/news/media-release/curtin-gifted-sculpture-50th-year-anniversary/",
           "primary": true
         }
       ],
@@ -3992,6 +4023,18 @@
               "url": "https://www.curtin.edu.au/archives/50years/history-makers/david-walker/",
               "primary": true
             },
+            {
+              "key": "arch_logo",
+              "title": "Curtin University Archives, 'The origin of the Curtin University logo', 6 Oct 2023",
+              "url": "https://www.curtin.edu.au/archives/the-origin-of-the-curtin-university-logo/",
+              "primary": true
+            }
+          ]
+        },
+        {
+          "year": "1968",
+          "event": "Explained the symbol's meaning in the WAIT Gazette (July 1968).",
+          "sources": [
             {
               "key": "arch_logo",
               "title": "Curtin University Archives, 'The origin of the Curtin University logo', 6 Oct 2023",

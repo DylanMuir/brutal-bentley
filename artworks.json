@@ -1784,7 +1784,7 @@
    "tour_number_2026": null,
    "tour_number_2021": null,
    "type": "sculpture",
-   "title": "WAIT logo",
+   "title": "WAIT logo, Koi Pond",
    "artist": null,
    "artist_origin": null,
    "year": null,
@@ -1792,16 +1792,16 @@
    "program": null,
    "collection": null,
    "nearest_building": "102",
-   "location": "Beside the Koi Pond, on the east side of Building 102 (Curtin Connect)",
+   "location": "On the wall of Building 102 (Curtin Connect), beside the Koi Pond",
    "lat": -32.004966,
    "lon": 115.893827,
-   "description": "Logo of the Western Australian Institute of Technology (WAIT), Curtin's predecessor, displayed as an object beside the Koi Pond.",
+   "description": "A small three-dimensional version of the logo of the Western Australian Institute of Technology (WAIT), Curtin's predecessor, mounted on the side of Curtin Connect beside the Koi Pond.",
    "narrator": null,
    "audio_url": null,
    "images": [],
    "sources": [
     {
-     "title": "Reported by Dylan (project owner), 2026-12-03",
+     "title": "Site visit by the project owner, Dec 2026",
      "url": "",
      "primary": false
     },
@@ -1811,10 +1811,53 @@
      "primary": false
     }
    ],
-   "notes": "Location from the project owner; not on Curtin's tour maps and not found yet in any primary source. Year, designer and material unknown.",
+   "notes": "Location from a site visit. Year, maker and material unknown. Not on Curtin's tour maps.",
    "osm_nearest_building": "102",
    "osm_nearest_distance_m": 3,
    "coordinate_method": "Approximate: centre of the OSM Koi Pond (way 612459008), which lies against the east side of Building 102. Treat as within roughly 10-20 m."
+  },
+  {
+   "id": "wait-logo-sculpture",
+   "status": "current",
+   "tour_number_2026": null,
+   "tour_number_2021": null,
+   "type": "sculpture",
+   "title": "WAIT logo sculpture",
+   "artist": null,
+   "artist_origin": null,
+   "year": null,
+   "medium": null,
+   "program": null,
+   "collection": null,
+   "nearest_building": "100",
+   "location": "Parkland east of Jack Finney Lake and west of Beazley Avenue",
+   "lat": -32.005443,
+   "lon": 115.890481,
+   "description": "Large yellow tubular sculpture of the WAIT symbol, David Walker's 1967 tetrahedral design, in the parkland beside Jack Finney Lake.",
+   "narrator": null,
+   "audio_url": null,
+   "images": [],
+   "sources": [
+    {
+     "title": "Position marked by the project owner on Apple Maps, 8 Dec 2026",
+     "url": "",
+     "primary": false
+    },
+    {
+     "title": "Curtin University Archives, 'The origin of the Curtin University logo', 6 Oct 2023",
+     "url": "https://www.curtin.edu.au/archives/the-origin-of-the-curtin-university-logo/",
+     "primary": true
+    },
+    {
+     "title": "Orderinchaos, 'WAIT logo monument near Jack Finney Lake', Wikimedia Commons, 2 Mar 2019",
+     "url": "https://commons.wikimedia.org/wiki/File:WAIT_logo_monument_near_Jack_Finney_Lake.jpg",
+     "primary": false
+    }
+   ],
+   "notes": "Position georeferenced from the owner's Apple Maps screenshot against OSM footprints and the Beazley Avenue roundabout. On campus since at least c.1979 (Archives photo). Maker and installation date unknown. Not on Curtin's tour maps.",
+   "osm_nearest_building": "100",
+   "osm_nearest_distance_m": 148,
+   "coordinate_method": "Approximate: point marked on an Apple Maps screenshot, georeferenced by affine fit to 7 OSM building footprints and the Beazley Avenue/Kent Street roundabout (residuals about 5-25 m). Treat as within roughly 20-30 m."
   }
  ]
 }

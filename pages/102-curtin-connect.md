@@ -30,7 +30,7 @@ Curtin Connect brought together the University's many enquiry counters and conta
 
 **The facade.** Approach from the west, across the brick forecourt near Building 104, to see the building's most striking feature head-on. The whole upper storey is a long concrete box that overhangs the ground floor, and its face is cast in deep, irregular vertical relief, a pattern of ragged ribs and voids that catches raking light [5]. Geyer Design described the building as a "striking brutalist space", and this relief is the clearest expression of that character [2, 5]. Below it the ground floor is recessed behind a row of slender columns, forming a shaded portico reached by a broad flight of steps with steel handrails [5].
 
-**Details.** On the east side, facing the pond, a yellow fascia marks the Curtin Connect entrance, set into the grey concrete wall beside a red-brick wing [5]. Beside the Koi Pond on this side the art tour map records a WAIT logo displayed as an object, a reminder of the Institute that built the campus [6]. North-west of the building, by the promenade, is the Edible Garden, where visitors may pick fruit and herbs [6].
+**Details.** On the east side, facing the pond, a yellow fascia marks the Curtin Connect entrance, set into the grey concrete wall beside a red-brick wing [5]. Beside the Koi Pond on this side a small WAIT logo is displayed as an object, a reminder of the Institute that built the campus [6]. North-west of the building, by the promenade, is the Edible Garden, where visitors may pick fruit and herbs [6].
 
 **Inside.** Curtin Connect is the University's student services counter, and its interior was planned as an open arrival space with meeting points and consultation rooms [2, 3]. It is a public-facing space.
 

@@ -802,10 +802,12 @@ def write_artwork(p, bpages):
                      f'<a href="{esc(a["audio_url"])}">play on SoundCloud</a>.</p></section>')
 
     lat, lon = a.get("lat"), a.get("lon")
+    where_note = ("Location approximate, read from Curtin's 2026 tour map."
+                  if "tour map" in (a.get("coordinate_method") or "") else "Location approximate.")
     if lat is not None:
         parts.append(f'<section class="where" id="where"><h2 class="bleed-h">Where</h2><div class="where-inner">'
                      f'<div class="minimap" data-art="{esc(p["id"])}" data-lat="{lat}" data-lon="{lon}"></div>'
-                     f'<p class="prose">Location approximate, read from Curtin\'s 2026 tour map.</p></div></section>')
+                     f'<p class="prose">{where_note}</p></div></section>')
 
     if a.get("type") == "mural":
         # A photo of a mural copies the muralist's work, which a visitor cannot license to us

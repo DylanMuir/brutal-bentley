@@ -33,4 +33,5 @@ Long-form draft pages, one per artwork, in the order of Curtin's 2026 audio tour
 | - | [From Her to Eternity](millo-from-her-to-eternity.md) | MILLO | mural |
 | - | [Outside In](nixon-outside-in.md) | Chris Nixon | mural |
 | - | [Spiritual Garden](spiritual-garden.md) | Garden | garden |
-| - | [WAIT logo](wait-logo.md) | David Walker (logo design) | sculpture |
+| - | [WAIT logo, Koi Pond](wait-logo.md) | David Walker (logo design) | sculpture |
+| - | [WAIT logo sculpture](wait-logo-sculpture.md) | David Walker (logo design) | sculpture |
