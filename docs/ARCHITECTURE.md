@@ -9,6 +9,7 @@ Brutal Bentley is a static website. Python scripts turn research data on the Ben
 ## Diagram
 
 ```mermaid
+%%{init: {"themeVariables": {"fontSize": "22px"}, "flowchart": {"nodeSpacing": 40, "rankSpacing": 60}}}%%
 flowchart LR
   subgraph sources["Sources (research, offline)"]
     S1["Curtin campus map PDF,<br>Curtin Properties, Archives, inHerit"]
