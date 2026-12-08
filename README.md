@@ -75,6 +75,8 @@ The full data pipeline (OSM footprints, tour map georeferencing, artworks datase
 
 **With the photo backend locally:** start the Worker (`cd backend && npm install && npm run db:init:local && npx wrangler dev`), then build with `UPLOAD_ENDPOINT=http://localhost:8787 python3 site/build.py` and serve as above. `backend/README.md` covers local testing, deployment to Cloudflare, Access, secrets and switching uploads on.
 
+**On your phone:** `scripts/dev_phone.sh` does all of the above in one go and prints a link to open on your phone. It puts the site and the backend behind two free Cloudflare quick tunnels (`https://<random>.trycloudflare.com`, needs `brew install cloudflared` but no Cloudflare account), because phones allow the in-page camera and location only on HTTPS pages. It loads the curated photos into the local database, starts the Worker with `SITE_URL` set to the site's tunnel, builds into `_site_dev/` and serves it. The phone needn't be on the same Wi-Fi. Review uploads on the computer at http://localhost:8787/admin. Ctrl-C stops everything; the links change on every run.
+
 **Deploy.** `.github/workflows/pages.yml` builds and publishes to GitHub Pages on every push to `main` (Settings > Pages > Source: GitHub Actions). All links are relative.
 
 ## Photo library
