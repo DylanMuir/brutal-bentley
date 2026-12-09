@@ -13,8 +13,8 @@ rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
 SITE_URL = "https://REPLACE-ME.github.io/REPLACE-ME/"
 # Cloudflare Access: your team domain and the Application Audience (AUD) tag of
 # the Access application that protects /admin. Admin is closed until both are set.
-ACCESS_TEAM_DOMAIN = ""
-ACCESS_AUD = ""
+ACCESS_TEAM_DOMAIN = "https://jolly-firefly-cbab.cloudflareaccess.com"
+ACCESS_AUD = "352abe13a8bda63170ad4088544aa47b50d2859dfacaaa4e34425d96d290785a"
 CLAUDE_MODEL = "claude-opus-5-5"
 MAX_UPLOAD_MB = "20"
 UPLOADS_PER_HOUR = "30"
