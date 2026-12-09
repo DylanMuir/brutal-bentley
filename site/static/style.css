@@ -177,22 +177,14 @@ figure.inline.flip figcaption { padding: 0 var(--gutter) 0 0; }
 .c-further { background: var(--paper); color: var(--grey); box-shadow: inset 0 0 0 1px var(--grey); }
 .c-bg { background: repeating-linear-gradient(45deg, #f2d9a2 0 3px, #f7e8c7 3px 6px); color: #6b4a07; font-style: italic; }
 .c:hover { color: var(--paper); background: var(--accent); }
-a.footnote-ref { text-decoration: none; }
-sup[id^="fnref"] { font-size: .68em; }
-sup[id^="fnref"] a { display: inline-block; min-width: 1.45em; padding: 0 .3em; border-radius: 1em; text-align: center; font-weight: 700; background: var(--ink); color: var(--paper); margin-left: .1em; }
-sup[id^="fnref"] a[data-k="secondary"] { background: var(--paper); color: var(--secondary); box-shadow: inset 0 0 0 1.5px var(--secondary); }
 
 .sources-sec { margin-bottom: 4rem; }
 .src-group { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; margin: 2.5rem 0 1rem; }
 .src-secondary.src-group { color: var(--secondary); }
-.sources, .footnote ol { list-style: none; padding: 0; margin: 0; max-width: 52rem; font-size: .9rem; }
-.sources li, .footnote li { padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+.sources { list-style: none; padding: 0; margin: 0; max-width: 52rem; font-size: .9rem; }
+.sources li { padding: .55rem 0; border-bottom: 1px solid var(--rule); }
 .src-n { display: inline-block; min-width: 2rem; font-weight: 700; }
-li.src-secondary .src-n, .footnote li.src-secondary::marker { color: var(--secondary); }
-.footnote ol { list-style: decimal; padding-left: 2rem; }
-.footnote hr { display: none; }
-.footnote li.src-secondary { color: #4a3a33; }
-.footnote-backref { text-decoration: none; }
+li.src-secondary .src-n { color: var(--secondary); }
 .src-note { max-width: 52rem; font-size: .85rem; color: var(--grey); margin-top: 2rem; }
 .legend { font-size: .8rem; color: var(--grey); margin-top: 2rem; display: flex; gap: .4rem 1.2rem; flex-wrap: wrap; align-items: center; }
 .legend .c { margin-right: .3rem; }
@@ -304,9 +296,9 @@ li.src-secondary .src-n, .footnote li.src-secondary::marker { color: var(--secon
 .jump a:hover { background: var(--ink); color: var(--paper); }
 
 /* ---------- touch and small-screen basics */
-:target, [id^="src-"], [id^="fn:"] { scroll-margin-top: 5rem; }
+:target, [id^="src-"] { scroll-margin-top: 5rem; }
 a, button, label { -webkit-tap-highlight-color: rgba(194, 67, 31, .15); }
-.sources li, .footnote li, .src-note, figcaption, .prose { overflow-wrap: anywhere; }
+.sources li, .src-note, figcaption, .prose { overflow-wrap: anywhere; }
 .prose { overflow-wrap: break-word; }
 .tabbar {
   display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1100;
