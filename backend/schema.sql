@@ -50,7 +50,8 @@ CREATE TABLE IF NOT EXISTS photos (
   licence_url     TEXT,                   -- curated: the licence deed
   match           TEXT,                   -- curated artworks: confirmed | probable | possible
   note            TEXT,                   -- curated: research note, never shown
-  position        INTEGER                 -- curated: order on the page, 0 = hero
+  position        INTEGER,                -- curated: order on the page, 0 = hero
+  stored_bytes    INTEGER                 -- visitor: R2 bytes for original + display copy (free-tier cap)
 );
 CREATE INDEX IF NOT EXISTS photos_bucket ON photos (bucket, created_at);
 CREATE INDEX IF NOT EXISTS photos_subject ON photos (kind, subject, bucket);

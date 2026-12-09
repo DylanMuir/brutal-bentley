@@ -13,6 +13,7 @@
  *   GET  /admin                        the review page
  *   GET  /admin/api/photos?bucket=     list a bucket
  *   GET  /admin/api/counts             photos per bucket
+ *   GET  /admin/api/usage              R2 storage and this month's uploads against the free-tier caps
  *   GET  /admin/api/subjects           the site's buildings and artworks
  *   POST /admin/api/photos/:id/approve | reject | requeue | check | classify
  *   POST /admin/api/photos/:id/set     {view, quality}: correct Claude's classification
@@ -39,6 +40,8 @@ export interface Env {
   CLAUDE_MODEL: string;
   MAX_UPLOAD_MB: string;
   UPLOADS_PER_HOUR: string;
+  STORAGE_CAP_GB: string;
+  UPLOADS_PER_MONTH: string;
   ANTHROPIC_API_KEY?: string;
   IP_SALT?: string;
   DEV_ADMIN?: string; // "1" only in local `wrangler dev`, never in production
@@ -96,6 +99,12 @@ async function upload(req: Request, env: Env): Promise<Response> {
   const maxBytes = parseFloat(env.MAX_UPLOAD_MB || "20") * 1024 * 1024;
   if (file.size > maxBytes) return text("That file is too large", 413);
 
+  // Free-tier guard, checked before any paid work. The display copy is usually far smaller than
+  // the original; it is checked exactly again below, before anything is written to R2.
+  const use = await usage(env);
+  if (use.month_uploads >= use.month_cap) return text(FULL_MONTH, 429);
+  if (use.stored_bytes + file.size * 1.25 > use.cap_bytes) return text(FULL_STORAGE, 507);
+
   const subject = await getSubject(env, kind, subjectId);
   if (!subject) return text("Unknown building or artwork", 400);
   if (subject.uploads === false) return text("This page does not take photos", 403);
@@ -125,11 +134,20 @@ async function upload(req: Request, env: Env): Promise<Response> {
 
   // Display copy: 1600px JPEG, re-encoded, which also drops the GPS tags from the public file.
   const id = crypto.randomUUID();
-  const display = await env.IMAGES.input(new Blob([buf]).stream())
-    .transform({ width: 1600, height: 1600, fit: "scale-down" })
-    .output({ format: "image/jpeg", quality: 85 });
-  const displayBytes = await display.response().arrayBuffer();
+  // On the Images Free plan, new transformations fail once the month's allowance is used.
+  let displayBytes: ArrayBuffer;
+  try {
+    const display = await env.IMAGES.input(new Blob([buf]).stream())
+      .transform({ width: 1600, height: 1600, fit: "scale-down" })
+      .output({ format: "image/jpeg", quality: 85 });
+    displayBytes = await display.response().arrayBuffer();
+  } catch (err) {
+    console.error("Images transform failed", err);
+    return text("Sorry, we couldn't process that photo just now. Please try again later.", 503);
+  }
   const info = await env.IMAGES.info(new Blob([displayBytes]).stream()).catch(() => null);
+  const storedBytes = buf.byteLength + displayBytes.byteLength;
+  if (use.stored_bytes + storedBytes > use.cap_bytes) return text(FULL_STORAGE, 507);
 
   await env.PHOTOS.put(`originals/${id}`, buf, { httpMetadata: { contentType: type } });
   await env.PHOTOS.put(`display/${id}.jpg`, displayBytes, { httpMetadata: { contentType: "image/jpeg" } });
@@ -137,16 +155,45 @@ async function upload(req: Request, env: Env): Promise<Response> {
   const credit = String(form.get("credit") || "").trim().slice(0, 80);
   await env.DB.prepare(
     `INSERT INTO photos (id, kind, subject, bucket, created_at, content_type, bytes, width, height, credit, licence,
-       taken_at, exif_lat, exif_lon, device_lat, device_lon, device_acc, loc_source, distance_m, radius_m, ip_hash)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       taken_at, exif_lat, exif_lon, device_lat, device_lon, device_acc, loc_source, distance_m, radius_m, ip_hash, stored_bytes)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   ).bind(
     id, kind, subjectId, bucket, new Date().toISOString(), type, buf.byteLength,
     info && "width" in info ? info.width : null, info && "height" in info ? info.height : null,
     credit || null, LICENCE, takenAt, exifLat, exifLon, devLat, devLon, devAcc, locSource,
-    distance, subject.radius_m, ipHash,
+    distance, subject.radius_m, ipHash, storedBytes,
   ).run();
 
   return json({ ok: true, id, received: true });
+}
+
+// ------------------------------------------------------------------ free-tier guard
+//
+// R2 bills past its free allowance (10 GB-month of storage, 1 million Class A writes a month);
+// Workers and D1 free plans stop instead of billing. Each upload writes two R2 objects (two Class A
+// operations) and makes one Cloudflare Images transformation (5,000 free a month). Sizes come from
+// D1, so nothing lists the bucket. Every visitor photo's files stay in R2 whatever its bucket, so
+// all visitor rows count; curated photos are hotlinked and have no R2 files.
+
+const FULL_STORAGE = "Sorry, the photo library is full for now, so we can't take new photos. Thank you for offering one.";
+const FULL_MONTH = "Sorry, we've had as many photos as we can take this month. Please try again next month.";
+
+async function usage(env: Env) {
+  const monthStart = new Date();
+  monthStart.setUTCDate(1); monthStart.setUTCHours(0, 0, 0, 0);
+  const r = await env.DB.prepare(
+    `SELECT COALESCE(SUM(COALESCE(stored_bytes, bytes, 0)), 0) AS stored, COALESCE(SUM(created_at >= ?), 0) AS month
+     FROM photos WHERE origin = 'visitor'`,
+  ).bind(monthStart.toISOString()).first<{ stored: number; month: number }>();
+  const gb = parseFloat(env.STORAGE_CAP_GB || "9");
+  const perMonth = parseInt(env.UPLOADS_PER_MONTH || "4000", 10);
+  return {
+    stored_bytes: r?.stored || 0,
+    cap_bytes: (Number.isFinite(gb) ? gb : 9) * 1e9, // decimal GB, the smaller reading of "GB", so the cap errs low
+    month_uploads: r?.month || 0,
+    month_cap: Number.isFinite(perMonth) ? perMonth : 4000,
+    month_start: monthStart.toISOString(),
+  };
 }
 
 function sniff(b: Uint8Array): string | null {
@@ -231,6 +278,7 @@ async function admin(req: Request, env: Env, url: URL, p: string, ctx: Execution
     const rows = await env.DB.prepare("SELECT bucket, COUNT(*) AS n FROM photos WHERE origin = 'visitor' GROUP BY bucket").all<{ bucket: string; n: number }>();
     return json(Object.fromEntries(rows.results.map((r) => [r.bucket, r.n])));
   }
+  if (p === "/admin/api/usage") return json(await usage(env), { "Cache-Control": "no-store" });
   if (p === "/admin/api/photos") {
     const bucket = url.searchParams.get("bucket") as Bucket;
     if (!BUCKETS.includes(bucket)) return text("Unknown bucket", 400);

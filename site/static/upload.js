@@ -231,14 +231,24 @@
     btn.disabled = true;
     statusEl.textContent = "Sending...";
     fetch(endpoint.replace(/\/$/, "") + "/upload", { method: "POST", body: fd })
-      .then(function (r) { return r.ok ? r.json() : r.text().then(function (t) { throw new Error(t || r.status); }); })
+      .then(function (r) {
+        if (r.ok) return r.json();
+        return r.text().then(function (t) {
+          var e = new Error(t || r.status);
+          e.status = r.status;
+          // 429 (too many, or this month's allowance used), 507 (library full), 503 (busy): the
+          // server's own sentence says what to do, so show it as it is.
+          e.final = (r.status === 429 || r.status === 507 || r.status === 503) && !!t;
+          throw e;
+        });
+      })
       .then(function () {
         statusEl.textContent = "Thank you. Your photo is in the review queue and will appear here once it has been checked.";
         fields.hidden = true;
       })
       .catch(function (err) {
-        statusEl.textContent = "Sorry, that did not send (" + err.message + "). Please try again.";
-        btn.disabled = false;
+        statusEl.textContent = err.final ? err.message : "Sorry, that did not send (" + err.message + "). Please try again.";
+        btn.disabled = err.status === 507;
       });
   });
 })();

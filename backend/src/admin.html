@@ -11,6 +11,8 @@
   * { box-sizing: border-box; }
   body { margin:0; background:var(--paper); color:var(--ink); font:400 15px/1.45 var(--sans); }
   header { padding: 1.5rem 2rem 0; }
+  .usage { margin: 0 0 .75rem; font-size: .85rem; color: #666; }
+  .usage.warn { color: #b00; }
   h1 { font-weight:900; letter-spacing:-.05em; font-size:clamp(3rem,9vw,8rem); line-height:.85; margin:0 0 1.5rem -.06em; white-space:nowrap; }
   nav.tabs { display:flex; flex-wrap:wrap; gap:0; border-bottom:2px solid var(--ink); }
   nav.tabs button { font:700 14px var(--sans); background:none; border:0; padding:.8rem 1.1rem; cursor:pointer; border-bottom:4px solid transparent; margin-bottom:-2px; }
@@ -64,6 +66,7 @@
 <body>
 <header>
   <h1>Photo review</h1>
+  <p class="usage" id="usage"></p>
   <nav class="tabs" id="tabs"></nav>
 </header>
 <p class="help" id="help"></p>
@@ -109,10 +112,22 @@ async function counts() {
   $("#help").textContent = TABS.find((t) => t[0] === current)[2];
 }
 
+// R2 storage and this month's uploads against the free-tier caps (STORAGE_CAP_GB, UPLOADS_PER_MONTH).
+async function usage() {
+  try {
+    const u = await api("/admin/api/usage");
+    const gb = (b) => (b / 1e9).toFixed(2);
+    const near = u.stored_bytes > 0.9 * u.cap_bytes || u.month_uploads > 0.9 * u.month_cap;
+    $("#usage").textContent = `Storage ${gb(u.stored_bytes)} of ${gb(u.cap_bytes)} GB · uploads this month ${u.month_uploads} of ${u.month_cap}` +
+      (near ? " · near the free-tier cap: uploads stop when either is reached" : "");
+    $("#usage").classList.toggle("warn", near);
+  } catch { $("#usage").textContent = ""; }
+}
+
 async function load() {
   picked.clear();
   $("#grid").classList.add("busy");
-  const [{ photos: list }] = await Promise.all([api("/admin/api/photos?bucket=" + current), counts()]);
+  const [{ photos: list }] = await Promise.all([api("/admin/api/photos?bucket=" + current), counts(), usage()]);
   photos = list;
   render();
   $("#grid").classList.remove("busy");

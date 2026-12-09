@@ -160,7 +160,7 @@ A Cloudflare Worker in TypeScript, deployed with Wrangler. Nothing runs until it
 | `src/subjects.ts` | fetch | Reads `assets/subjects.json` from the live site (cached 10 minutes) |
 | `src/admin.html` | Bundled HTML | Review page |
 
-**Review flow.** Upload, then the Worker checks type, size, rate limit (30 an hour per salted IP hash) and terms, reads EXIF GPS (or the browser's location) and files the photo in **queue** or **geolocate fail**. In `/admin` a photo can be included directly, rejected, or sent to Claude, which moves it to **claude pass** or **claude fail**. Approved photos show at once via `photos.js` and are baked into pages on the next build. Only quality 4 or 5 is shown; exteriors can be the hero. Mural pages take no uploads.
+**Review flow.** Upload, then the Worker checks type, size, rate limit (30 an hour per salted IP hash), the free-tier caps (`STORAGE_CAP_GB`, default 9 GB of R2 files, and `UPLOADS_PER_MONTH`, default 4,000, both counted in D1; see `backend/README.md`) and terms, reads EXIF GPS (or the browser's location) and files the photo in **queue** or **geolocate fail**. In `/admin` a photo can be included directly, rejected, or sent to Claude, which moves it to **claude pass** or **claude fail**. Approved photos show at once via `photos.js` and are baked into pages on the next build. Only quality 4 or 5 is shown; exteriors can be the hero. Mural pages take no uploads.
 
 ### 7. Hosting and deployment
 

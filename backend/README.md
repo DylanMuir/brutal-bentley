@@ -21,7 +21,7 @@ A Cloudflare Worker that takes photos sent from the tour pages, sorts them into 
 
 **Public endpoints** (CORS limited to `SITE_URL`): `POST /upload`, `GET /photos?kind=building&subject=105`, `GET /photos.json` (everything approved, for exporting into the repo), `GET /img/<id>` (approved photos only).
 
-**Safeguards.** File type is checked from the bytes, not the name. Uploads are capped at 20 MB and 30 an hour per connection (IP addresses are stored only as salted hashes). Visitors must tick that they own the photo and agree to the photo terms (a free, irrevocable, sublicensable licence to Brutal Bentley for any use, plus CC BY-NC 4.0 for everyone else; wording in `site/build.py`, `UPLOAD_TERMS`). Each photo records the terms version it was sent under (`LICENCE` in `src/index.ts`, which must match `UPLOAD_LICENCE` in `site/build.py`). Admin writes need a custom header, so another site can't trigger them through your Access cookie.
+**Safeguards.** File type is checked from the bytes, not the name. Uploads are capped at 20 MB and 30 an hour per connection (IP addresses are stored only as salted hashes), and stop altogether before the account could leave Cloudflare's free tier (see **Staying on the free tier**). Visitors must tick that they own the photo and agree to the photo terms (a free, irrevocable, sublicensable licence to Brutal Bentley for any use, plus CC BY-NC 4.0 for everyone else; wording in `site/build.py`, `UPLOAD_TERMS`). Each photo records the terms version it was sent under (`LICENCE` in `src/index.ts`, which must match `UPLOAD_LICENCE` in `site/build.py`). Admin writes need a custom header, so another site can't trigger them through your Access cookie.
 
 ## Before you start
 
@@ -225,6 +225,29 @@ The site build writes each page's approved visitor photos into the page. Between
 - Every high-quality photo also appears in the page's **Gallery**.
 
 The code is `site/static/photos.js`.
+
+## Staying on the free tier
+
+Workers, D1 and Images on the Free plan stop working when a limit is reached rather than charging. R2 does charge past its free allowance: 10 GB-month of storage, 1 million Class A operations (writes) and 10 million Class B operations (reads) a month ([R2 pricing](https://developers.cloudflare.com/r2/pricing/)). Storage is the average of each day's peak, so staying under 10 GB at all times keeps it free. The Worker guards this itself, with two settings in `wrangler.toml`:
+
+| Setting | Default | What happens |
+|---|---|---|
+| `STORAGE_CAP_GB` | `9` | Once visitor photos' files (original plus display copy) would pass this, uploads are refused with "the photo library is full for now" (HTTP 507) |
+| `UPLOADS_PER_MONTH` | `4000` | After this many uploads in a calendar month (UTC), uploads are refused until the 1st (HTTP 429) |
+
+Sizes are kept in the database (`stored_bytes`), so the check never lists the bucket. Every visitor photo counts, rejected ones too, because their files stay in R2. Each upload is two R2 writes and one Images transformation, so 4,000 a month stays inside both the 1 million Class A writes and the Images Free plan's 5,000 transformations ([Images pricing](https://developers.cloudflare.com/images/pricing/)). If Images does run out, the upload is refused with "please try again later" instead of an error. R2 reads need no guard: the Workers Free plan stops at 100,000 requests a day, about 3 million a month, well under 10 million. The admin page shows storage and this month's uploads at the top, in red above 90%.
+
+To free space, delete rejected photos' files in the dashboard (R2, `bentley-photos`, `originals/<id>` and `display/<id>.jpg`) and their rows (`DELETE FROM photos WHERE id = '...'`). Deleting from R2 is free.
+
+**Backstop: a budget alert.** In the dashboard, open **Manage Account**, **Billing**, **Billable Usage**, then **Create budget alert**, and set a threshold of $1 with your email ([budget alerts](https://developers.cloudflare.com/billing/manage/budget-alerts/)). It emails you once usage-based spend in the billing period passes the threshold; it does not stop anything. Budget alerts are for pay-as-you-go accounts, which an account becomes once a payment card is added for R2.
+
+## Upgrading a database created before 9 December 2026
+
+Adds `stored_bytes`, used by the storage cap. Older rows count their original's size only.
+
+```bash
+npx wrangler d1 execute bentley-photos --remote --file=migrations/0004_stored_bytes.sql
+```
 
 ## Upgrading a database created before 7 December 2026
 
