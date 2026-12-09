@@ -4,7 +4,7 @@ How Brutal Bentley is put together: where the content comes from, how the static
 
 ## In one paragraph
 
-Brutal Bentley is a static website. Its content is kept in this repo as Markdown (one folder per building, one file per artwork, shared context essays) and CSV tables (buildings, artworks, sources, curated photos), plus OpenStreetMap outlines. `site/build.py` assembles every page from those sources into plain HTML, CSS and JavaScript in `_site/`, which GitHub Actions publishes to GitHub Pages. The only server-side part is an optional Cloudflare Worker (`backend/`) that takes visitor photos, runs review (location check, Claude check, manual approval) and holds the photo library that the build reads.
+Brutal Bentley is a static website. Its content is kept in this repo as Markdown (one folder per building, one file per artwork, shared context essays) and CSV tables (buildings, artworks, sources, curated photos), plus OpenStreetMap outlines. `site/build.py` assembles every page from those sources into plain HTML, CSS and JavaScript in `_site/`, which Cloudflare Pages builds and publishes from the private GitHub repo. The only server-side part is an optional Cloudflare Worker (`backend/`) that takes visitor photos, runs review (location check, Claude check, manual approval) and holds the photo library that the build reads.
 
 ## Diagram
 
@@ -54,12 +54,19 @@ flowchart LR
   AP --> BU
   L -. "fallback" .-> BU
 
-  subgraph gh["GitHub"]
-    GA["Actions: pages.yml<br>on push, manual, daily 3 am Perth"]
-    GP["GitHub Pages<br>_site/"]
+  subgraph gh["GitHub (private repo)"]
+    GR["push to main"]
+    GA["Actions: rebuild.yml<br>daily 3 am Perth, manual"]
   end
 
-  BU --> GA --> GP
+  subgraph cfp["Cloudflare Pages"]
+    PB["build: python site/build.py _site"]
+    GP["brutal-bentley.pages.dev<br>_site/"]
+  end
+
+  GR --> PB
+  GA -- "deploy hook" --> PB
+  BU --> PB --> GP
 
   subgraph cf["Cloudflare (backend/)"]
     W["Worker<br>src/index.ts"]
@@ -127,7 +134,7 @@ A single Python script (needs only the `markdown` package). It:
 5. Writes `assets/map-data.json` (markers and outlines) and `assets/subjects.json` (each subject's position, accepted photo radius, description and reference photos, which the Worker reads).
 6. Scores each page (specific prose words, photos, named architect) so the home page can pick "Selected buildings" and "Selected artworks" from the richest pages.
 
-`site/config.json` holds the site name and `upload_endpoint` (null until the Worker is deployed; `UPLOAD_ENDPOINT` env overrides it for a local build). All links are relative, so the site works under a GitHub Pages project path.
+`site/config.json` holds the site name and `upload_endpoint` (null until the Worker is deployed; `UPLOAD_ENDPOINT` env overrides it for a local build). All links are relative, so the site works at any address or path.
 
 ### 5. Front end
 
@@ -166,11 +173,11 @@ A Cloudflare Worker in TypeScript, deployed with Wrangler. Nothing runs until it
 
 | What | Where | How |
 |---|---|---|
-| Static site | GitHub Pages | `.github/workflows/pages.yml`: checkout, Python 3.12, `pip install markdown`, `python site/build.py _site`, upload and deploy |
-| Triggers | GitHub Actions | Push to `main`, manual run, and daily at 19:00 UTC (3 am Perth) so newly approved photos are built in without a push |
+| Static site | Cloudflare Pages (Git integration, private repo) | Build command `pip install "markdown>=3.5" && python site/build.py _site`, output `_site`, env `PYTHON_VERSION=3.12`, `SKIP_DEPENDENCY_INSTALL=1`. Setup in "Deploying to Cloudflare Pages" in the top-level README |
+| Triggers | Cloudflare Pages, GitHub Actions | Pages builds every push (`main` to production, other branches to previews). `.github/workflows/rebuild.yml` POSTs the Pages deploy hook (secret `CF_PAGES_DEPLOY_HOOK`) daily at 19:00 UTC (3 am Perth) so newly approved photos are built in without a push |
 | Photo backend | Cloudflare | `npm run deploy` (Wrangler); secrets `ANTHROPIC_API_KEY`, `IP_SALT` |
 
-The research scripts are run by hand and their outputs committed; CI runs only `site/build.py`.
+The research scripts are run by hand and their outputs committed; the Pages build runs only `site/build.py`. Free plan: 500 builds a month, 20,000 files, 25 MiB a file.
 
 ## Technologies
 
@@ -179,7 +186,7 @@ The research scripts are run by hand and their outputs committed; CI runs only `
 | Content and data | Markdown, CSV, GeoJSON, JSON (photo library) |
 | Build and data scripts | Python 3 (`markdown`; `numpy`, `shapely` for OSM footprints) |
 | Front end | HTML, CSS, vanilla JavaScript, Leaflet, exifr, OpenStreetMap tiles, Quicksand (OFL) |
-| Hosting | GitHub Pages, GitHub Actions |
+| Hosting | Cloudflare Pages (built from GitHub), GitHub Actions (daily rebuild trigger) |
 | Backend | Cloudflare Workers (TypeScript), D1, R2, Images, Access; Wrangler; Node.js 22.12+ |
 | AI | Anthropic API (Claude Opus 5.5) for photo checks |
 | Open data and media | OpenStreetMap (ODbL), Wikimedia Commons and Flickr (Creative Commons) |

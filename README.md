@@ -69,7 +69,47 @@ python3 -m http.server -d _site 8000
 
 **On your phone:** `scripts/dev_phone.sh` does all of the above in one go and prints a link to open on your phone. It puts the site and the backend behind two free Cloudflare quick tunnels (`https://<random>.trycloudflare.com`, needs `brew install cloudflared` but no Cloudflare account), because phones allow the in-page camera and location only on HTTPS pages. It loads the curated photos into the local database, starts the Worker with `SITE_URL` set to the site's tunnel, builds into `_site_dev/` and serves it. The phone needn't be on the same Wi-Fi. Review uploads on the computer at http://localhost:8787/admin. Ctrl-C stops everything; the links change on every run.
 
-**Deploy.** `.github/workflows/pages.yml` builds and publishes to GitHub Pages on every push to `main` (Settings > Pages > Source: GitHub Actions). All links are relative.
+**Deploy.** The site is hosted on Cloudflare Pages, built by Cloudflare from the private GitHub repo on every push to `main`. All links are relative. Setup is in [Deploying to Cloudflare Pages](#deploying-to-cloudflare-pages) below.
+
+### Deploying to Cloudflare Pages
+
+The repo stays private: Pages' Git integration supports private and public repositories ([Cloudflare: Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/)). Cloudflare clones the repo, runs the build and publishes `_site/` to `https://<project>.pages.dev/`. Every other branch gets a preview address.
+
+**One-time setup** (Cloudflare dashboard):
+
+1. Push the repo to GitHub as a private repository ([DylanMuir/brutal-bentley](https://github.com/DylanMuir/brutal-bentley)).
+2. **Workers & Pages > Create > Pages > Connect to Git.** Install the Cloudflare Workers & Pages GitHub App when asked, with access to "Only select repositories" and this repo ([Cloudflare: GitHub integration](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/)).
+3. Project name: `brutal-bentley` (this sets `brutal-bentley.pages.dev`). Production branch: `main`. Framework preset: None.
+4. Build settings:
+
+   | Setting | Value |
+   |---|---|
+   | Build command | `pip install "markdown>=3.5" && python site/build.py _site` |
+   | Build output directory | `_site` |
+   | Root directory | (blank, the repo root) |
+
+5. Environment variables (Production and Preview):
+
+   | Variable | Value | Why |
+   |---|---|---|
+   | `PYTHON_VERSION` | `3.12` | Pins Python; the v3 build image defaults to 3.13 ([Cloudflare: build image](https://developers.cloudflare.com/pages/configuration/build-image/)) |
+   | `SKIP_DEPENDENCY_INSTALL` | `1` | Skips Cloudflare's automatic dependency install, so the build does not pull `numpy` and `shapely` from `requirements.txt` (only `scripts/osm_footprints.py` needs them); the build command installs `markdown` itself |
+   | `PHOTO_LIBRARY` | (optional) | Leave unset: the build reads `<upload_endpoint>/library.json` from the live Worker, falling back to `photos/library.json` |
+
+   `UPLOAD_ENDPOINT` is not needed; the build takes the Worker address from `site/config.json`.
+6. Save and deploy. Then in the photo backend's `wrangler.toml`, set `SITE_URL = "https://brutal-bentley.pages.dev/"` (or the custom domain) and run `npm run deploy` in `backend/`, so the Worker accepts uploads from the site and reads `assets/subjects.json` from it. Uploads only work from that one address, not from preview deployments.
+
+**Daily rebuild.** Pages has no schedule of its own. In the Pages project, **Settings > Build > Deploy hooks > Add deploy hook** (name `daily`, branch `main`) gives a URL that starts a build when POSTed to ([Cloudflare: deploy hooks](https://developers.cloudflare.com/pages/configuration/deploy-hooks/)). It needs no other authentication, so treat it as a secret. Save it in GitHub as the repository secret `CF_PAGES_DEPLOY_HOOK`; `.github/workflows/rebuild.yml` POSTs to it every day at 3 am Perth time, and on demand from the Actions tab. To rebuild by hand: `curl -X POST "<hook URL>"`.
+
+**Custom domain.** **Custom domains > Set up a custom domain** in the Pages project. A subdomain (such as `bentley.example.com`) needs only a CNAME to `brutal-bentley.pages.dev` at any DNS host; add the domain in Pages first, or it fails with a 522. An apex domain (`example.com`) must be a Cloudflare zone ([Cloudflare: custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/)). Update `SITE_URL` in the Worker afterwards.
+
+**Free plan limits** ([Cloudflare: Pages limits](https://developers.cloudflare.com/pages/platform/limits/)): 500 builds a month, one at a time, 20 minutes each; 20,000 files per site; 25 MiB per file. Daily rebuilds plus pushes use well under 100 builds a month. Hosting and bandwidth for static files are free.
+
+**Notes.**
+- A Pages project built from Git cannot later be switched to Direct Upload (deploying a folder with `wrangler pages deploy`), and the reverse is also true ([Cloudflare: Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/), [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/)). If builds ever need to run in GitHub Actions instead, make a new Direct Upload project and deploy with `cloudflare/wrangler-action` ([Cloudflare: Direct Upload with CI](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/)).
+- Cloudflare now recommends Workers Static Assets for new static sites (stated on the Direct Upload page). Pages remains supported, and keeps Git builds, previews and deploy hooks in one place, which suits this site.
+- Removing the GitHub App's access stops new builds; the last deployment stays online.
+- Rebuilding right after each photo approval would need the Worker to POST the deploy hook (a secret such as `DEPLOY_HOOK_URL`); not built, since `photos.js` already shows approved photos between builds.
 
 ## Content sources
 
@@ -101,7 +141,7 @@ Every photo the site shows is in one photo library: the `photos` table of the ph
 - **Curated photos** (Wikimedia Commons and Flickr) are listed in `photos/curated.csv`: kind, subject (building number or artwork id), position on the page (0 is the hero), title, alt text, caption, credit, licence and licence link, image link, source page, match (artworks: confirmed, probable or possible) and a research note. `scripts/photos_seed.py` imports them as `curated` rows with stable ids. They stay hotlinked from their source.
 - **Visitor photos** arrive through "Add a photo". They are in the library from the start, in a review bucket, and are published when approved in `/admin` (bucket `approved`).
 - **The site build** (`site/build.py`) reads the published library from `<upload_endpoint>/library.json` on the live backend. If no backend is set up or it cannot be reached, it uses `photos/library.json`, a snapshot of the library kept in the repo. `PHOTO_LIBRARY=<url, .json file or backup folder>` overrides both. The build never reads `photos/curated.csv` directly.
-- **Daily rebuild.** `.github/workflows/pages.yml` also builds and publishes every day at 3 am Perth time, so newly approved photos are built in without a push. GitHub may run it late at busy times, and pauses schedules on repos with no activity for 60 days (re-enable on the Actions tab).
+- **Daily rebuild.** `.github/workflows/rebuild.yml` asks Cloudflare Pages to rebuild every day at 3 am Perth time, so newly approved photos are built in without a push (see [Deploying to Cloudflare Pages](#deploying-to-cloudflare-pages)). GitHub may run it late at busy times, and pauses schedules on repos with no activity for 60 days (re-enable on the Actions tab).
 
 | Task | Command |
 |---|---|
