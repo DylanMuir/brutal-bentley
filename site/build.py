@@ -67,7 +67,7 @@ INKS = {
     "residences": "#2c6a42", "techpark": "#11676b", "services": "#2b2b2b", "sport": "#b0591a",
     "art": "#b0204e", "garden": "#3b7a2a",
 }
-TOUR_TOTAL = 0  # set in main(): buildings plus artworks still on the tour
+TOUR_TOTAL = 0  # set in main(): every building and artwork
 
 ESSAY_KEYS = {
     "The WAIT campus and the Brutalist tradition": "wait",
@@ -1010,7 +1010,7 @@ def write_artwork(p, bpages):
         hero_bg = f'<div class="hero-img{duo}"><img src="{esc(hero["img"])}" alt="{esc(p["title"])}" fetchpriority="high"><span class="scrim"></span></div>'
     stop = a.get("tour_number_2026")
     kicker = " &middot; ".join(esc(x) for x in [
-        f"Tour stop {stop}" if stop else ("Former tour stop" if a.get("status") == "removed_from_tour" else ""),
+        f"Tour stop {stop}" if stop else "",
         (a.get("type") or "").capitalize(),
     ] if x)
     parts.append(f"""
@@ -1035,8 +1035,7 @@ def write_artwork(p, bpages):
     parts.append(jump_nav(([("Listen", "#listen")] if a.get("audio_url") else []) +
                           ([("Map", "#where")] if a.get("lat") is not None else []) +
                           ([] if a.get("type") == "mural" else [("Add a photo", "#add-photo")])))
-    if a.get("status") != "removed_from_tour":
-        parts.append(collect_block("a", p["id"], a.get("num"), p["title"], (a.get("type") or "artwork").capitalize(), INKS[tint]))
+    parts.append(collect_block("a", p["id"], a.get("num"), p["title"], (a.get("type") or "artwork").capitalize(), INKS[tint]))
 
     facts = [("Artist", a.get("artist")), ("Year", a.get("year")), ("Medium", a.get("medium")),
              ("Location", a.get("location")), ("Programme", a.get("program"))]
@@ -1182,11 +1181,10 @@ def write_lists(bpages, apages, buildings):
         ph = next((x for x in p["photos"] if x["match"] in ("confirmed", "probable")), None)
         thumb = ph["img"] if ph else visitor_card_img(p["visitors"])
         num = a.get("num") or ""
-        status = " (no longer on the tour)" if a.get("status") == "removed_from_tour" else ""
         rows.append(
             f'<li style="{tint_style(tint)}"><a href="{esc(p["id"])}/index.html"><span class="n">{esc(num)}</span>'
             f'<span class="t">{esc(p["title"])}</span><span class="m">{esc(a.get("artist") or "")}</span>'
-            f'<span class="m2">{esc((a.get("type") or "").capitalize())}{esc(", " + str(a["year"]) if a.get("year") else "")}{esc(status)}</span>'
+            f'<span class="m2">{esc((a.get("type") or "").capitalize())}{esc(", " + str(a["year"]) if a.get("year") else "")}</span>'
             + (f'<span class="thumb duo"><img src="{esc(thumb)}" alt="" loading="lazy"></span>' if thumb else "")
             + "</a></li>")
     rows.append("</ol>")
@@ -1206,8 +1204,7 @@ def write_tour(bpages, apages):
                       "sub": (p["a"].get("type") or "artwork").capitalize(),
                       "ink": INKS["garden" if p["a"].get("type") == "garden" else "art"],
                       "href": f"../artworks/{p['id']}/index.html"}
-                     for p in sorted(apages, key=lambda p: (p["a"].get("num") or 999, p["title"]))
-                     if p["a"].get("status") != "removed_from_tour"],
+                     for p in sorted(apages, key=lambda p: (p["a"].get("num") or 999, p["title"]))],
     }
     body = f"""
 <section class="list-head"><h1 class="bleed giant">Tour</h1>
@@ -1268,7 +1265,7 @@ def main():
     buildings = load_buildings()
     art_list = load_artworks()
     # Every artwork and garden gets a site number: the 2026 audio tour stops keep theirs (1-25),
-    # the rest follow on, works still on campus first, then murals that have left the tour.
+    # the rest follow on, with the 2016 murals Curtin's 2026 tour leaves out numbered last (29-31).
     nxt = max((a.get("tour_number_2026") or 0) for a in art_list)
     for a in sorted(art_list, key=lambda a: a.get("status") == "removed_from_tour"):
         if a.get("tour_number_2026"):
@@ -1286,7 +1283,7 @@ def main():
     global TOUR_TOTAL
     TOUR_TOTAL = (len(building_folders())
                   + sum(1 for f in ARTWORK_PAGES.glob("*.md")
-                        if f.name != "README.md" and art_data.get(f.stem, {}).get("status") != "removed_from_tour"))
+                        if f.name != "README.md" and f.stem in art_data))
 
     features, locs = load_footprints()
     bpages = build_buildings(buildings, by_bldg, locs, art_slugs, sources, essays)
@@ -1301,7 +1298,7 @@ def main():
         "footprints": features,
         "artworks": [{"id": p["id"], "title": p["title"], "artist": p["a"].get("artist"),
                       "type": p["a"].get("type"), "lat": p["a"].get("lat"), "lon": p["a"].get("lon"),
-                      "href": f"artworks/{p['id']}/index.html", "status": p["a"].get("status")}
+                      "href": f"artworks/{p['id']}/index.html"}
                      for p in apages if p["a"].get("lat") is not None],
     }
     (OUT / "assets" / "map-data.json").write_text(json.dumps(map_data, separators=(",", ":")))

@@ -85,7 +85,7 @@
       map.on("zoomend", toggleLabels);
       d.artworks.forEach(function (a) {
         var m = L.circleMarker([a.lat, a.lon], {
-          radius: TOUCH ? 9 : 7, color: "#fff", weight: 2, fillColor: a.status === "current" ? ACCENT : "#8a7a70", fillOpacity: 1
+          radius: TOUCH ? 9 : 7, color: "#fff", weight: 2, fillColor: ACCENT, fillOpacity: 1
         }).addTo(map);
         link(m, a.title, (a.type || "artwork") + (a.artist && a.type !== "garden" ? ", " + a.artist : ""), a.href);
       });

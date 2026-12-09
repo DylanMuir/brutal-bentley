@@ -1,7 +1,5 @@
 **Chris Nixon**, 2016. Ceiling mural. Building 302. Painted for PUBLIC Campus 2016.
 
-*Status: this mural appeared on Curtin's 2021 art tour map but not on the 2026 map.*[^tour2021][^tour2026]
-
 ## The work
 
 *Outside In* is a ceiling painting at Building 302, made during PUBLIC Campus 2016 as the sixth stop on FORM's festival map.[^formmap] Speaking to Curtin News while at work, Chris Nixon described the design as a geometric butterfly that would act as a "gateway to the sky", bringing an image of nature into a heavily built-up part of the campus.[^cn2016] It was the artist's first ceiling.[^cn2016]

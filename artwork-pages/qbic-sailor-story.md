@@ -1,10 +1,8 @@
 **Rustam QBic**, 2016. Mural. Between Buildings 102 and 105. Painted for PUBLIC Campus 2016.
 
-*Status: this mural appeared on Curtin's 2021 art tour map but not on the 2026 map. *[^tour2021][^tour2026]
-
 ## The work
 
-*Sailor Story* was painted between Buildings 102 and 105, near the heart of the campus around the Robertson Library, and was the fourth stop on FORM's PUBLIC Campus 2016 map.[^formmap] It remained on Curtin's audio tour map in 2021 but is absent from the 2026 edition, which suggests that the wall may have been altered, painted over or removed during later building works.[^tour2021][^tour2026] Curtin's audio description of the work, recorded for the 2017 tour, remains available and is now the most accessible record of the mural.[^soundcloud]
+*Sailor Story* was painted between Buildings 102 and 105, near the heart of the campus around the Robertson Library, and was the fourth stop on FORM's PUBLIC Campus 2016 map.[^formmap] It was a stop on Curtin's 2021 art tour,[^tour2021] and Curtin's audio description of the work, recorded for the 2017 tour, remains available.[^soundcloud]
 
 Its title connects it to the storybook character of the artist's work, in which surreal narrative scenes are drawn from family, nature and books, and to recurring maritime and environmental themes that the artist would develop the following year in a mural about ocean plastic in New Zealand.[^seawalls_qbic] A "sailor story" is a tale told by someone who has travelled far, often embroidered in the telling. For an artist who had come from Tatarstan to paint in Perth, on the far side of the world, the title reads as a fitting self-description of the festival visitor.
 

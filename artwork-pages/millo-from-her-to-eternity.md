@@ -1,14 +1,12 @@
 **MILLO (Francesco Camillo Giorgino)**, 2016. Mural in black and white line work with coloured figures. Outside the T. L. Robertson Library (Building 105), south-west side. Painted for PUBLIC Campus 2016.
 
-*Status: this mural appeared on Curtin's 2021 art tour map but not on the 2026 map.*[^tour2021][^tour2026]
-
 ## The work
 
 MILLO painted *From Her to Eternity* outside the Robertson Library during PUBLIC Campus 2016, and Curtin News photographed the artist at work there in the festival's opening days.[^cn2016] It was the fifth stop on FORM's festival map, and the artist's own résumé lists it among the year's projects as a "mural painted for Public 2016 in Curtin University, Perth, Australia".[^formmap][^millo_cv] Curtin's caption describes two figures sitting over a cityscape.[^cn2016]
 
 That image is characteristic of MILLO's work, in which oversized, childlike figures sit, play or rest among cities drawn in fine black line, with touches of colour reserved for the figures or for a few chosen details.[^millo_bio] The reversal of scale is the essential move. Buildings that dominate everyday experience become toys or furniture, and the human figure regains a sense of command and intimacy within the city. Outside a library, an image of two figures above a city gains a further resonance: the library is a place where readers look down on the world from a vantage of knowledge and imagination. The title, which plays on a familiar phrase, frames the scene as a love story extended across time, and gives the pair of figures an emotional charge that the precise linework holds in tension.
 
-The mural was on Curtin's 2021 tour map but not on the 2026 map, so it may have been lost in later works around the library.[^tour2021][^tour2026] Curtin's audio description of the work remains available.[^soundcloud]
+The mural was a stop on Curtin's 2021 art tour,[^tour2021] and Curtin's audio description of the work remains available.[^soundcloud]
 
 ## The artist
 
