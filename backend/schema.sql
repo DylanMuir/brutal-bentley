@@ -51,7 +51,8 @@ CREATE TABLE IF NOT EXISTS photos (
   match           TEXT,                   -- curated artworks: confirmed | probable | possible
   note            TEXT,                   -- curated: research note, never shown
   position        INTEGER,                -- curated: order on the page, 0 = hero
-  stored_bytes    INTEGER                 -- visitor: R2 bytes for original + display copy (free-tier cap)
+  stored_bytes    INTEGER,                -- visitor: R2 bytes for original + display copy (free-tier cap)
+  purged_at       TEXT                    -- visitor: files deleted from R2 (admin Delete or the retention cron)
 );
 CREATE INDEX IF NOT EXISTS photos_bucket ON photos (bucket, created_at);
 CREATE INDEX IF NOT EXISTS photos_subject ON photos (kind, subject, bucket);

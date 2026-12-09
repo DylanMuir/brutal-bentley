@@ -81,7 +81,11 @@ def main() -> None:
     w = Wrangler(remote=args.remote)
     dest = args.dest.expanduser().resolve()
     dest.mkdir(parents=True, exist_ok=True)
-    where_sql = " WHERE bucket = 'approved'" if args.approved_only else ""
+    # Photos deleted in the admin or by the retention cron (purged_at set) have no files left; skip them.
+    conds = ["bucket = 'approved'"] if args.approved_only else []
+    if "purged_at" in w.table_columns():
+        conds.append("purged_at IS NULL")
+    where_sql = (" WHERE " + " AND ".join(conds)) if conds else ""
     rows = w.query(f"SELECT * FROM photos{where_sql}")
     rows.sort(key=sort_key)
     print(f"{len(rows)} photos in the {'live' if args.remote else 'local'} library")

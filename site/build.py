@@ -29,6 +29,7 @@ import math
 import re
 import shutil
 import sys
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -103,6 +104,14 @@ def md_inline(text: str) -> str:
 
 def esc(s) -> str:
     return html.escape(str(s if s is not None else ""), quote=True)
+
+
+def json_script(ident: str, data) -> str:
+    """Data for the page's scripts, as an inert JSON block (no inline JavaScript, so the CSP can forbid it).
+    <, > and & are escaped so no value can close the <script> element."""
+    text = json.dumps(data, separators=(",", ":"), ensure_ascii=False)
+    text = text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    return f'<script type="application/json" id="{ident}">{text}</script>'
 
 
 def slugify(s: str) -> str:
@@ -197,7 +206,8 @@ def page(title: str, body: str, depth: int, *, desc: str = "", extra_head: str =
         f'{admin_link()}</footer>'
     )
     js = "".join(f'<script src="{up}assets/{s}?v={ASSET_V}"></script>' for s in (scripts or []) + ["tour.js"])
-    cfg = json.dumps({"root": up, "uploadEndpoint": CONFIG.get("upload_endpoint"), "v": DATA_V})
+    cfg = json_script("site-config", {"root": up, "uploadEndpoint": CONFIG.get("upload_endpoint"),
+                                      "turnstileSitekey": CONFIG.get("turnstile_sitekey"), "v": DATA_V})
     return f"""<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -208,7 +218,8 @@ def page(title: str, body: str, depth: int, *, desc: str = "", extra_head: str =
 <meta name="description" content="{esc(desc)}">
 <link rel="stylesheet" href="{up}assets/style.css?v={ASSET_V}">
 {extra_head}
-<script>window.SITE = {cfg};</script>
+{cfg}
+<script src="{up}assets/site.js?v={ASSET_V}"></script>
 </head>
 <body class="{body_class}" style="{style}">
 {nav}
@@ -228,7 +239,50 @@ LEAFLET_HEAD = (
     '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" '
     'integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>'
 )
-EXIFR_HEAD = '<script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js"></script>'
+
+
+# ------------------------------------------------------------ security headers
+
+def write_headers():
+    """_headers for Cloudflare Pages (developers.cloudflare.com/pages/configuration/headers/): a Content
+    Security Policy and the usual hardening headers on every page. The pages run no inline JavaScript
+    (page data sits in <script type="application/json"> blocks), so scripts come only from this site,
+    Leaflet's pinned copy on unpkg and Cloudflare Turnstile. Inline styles stay allowed: the pages use
+    style attributes for their colour tints, and Leaflet positions the map with them."""
+    endpoint = CONFIG.get("upload_endpoint")
+    api = ""
+    if endpoint:
+        u = urllib.parse.urlsplit(endpoint)
+        api = f" {u.scheme}://{u.netloc}"
+    csp = "; ".join([
+        "default-src 'self'",
+        "script-src 'self' https://unpkg.com https://challenges.cloudflare.com",
+        "style-src 'self' 'unsafe-inline' https://unpkg.com",
+        f"img-src 'self' data: blob: https:{api}",
+        "font-src 'self'",
+        f"connect-src 'self'{api}",
+        "media-src 'self' blob:",
+        "frame-src https://challenges.cloudflare.com",
+        "worker-src 'self' blob:",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "frame-ancestors 'none'",
+    ] + (["upgrade-insecure-requests"] if not (endpoint or "").startswith("http://") else []))
+    rules = [
+        "/*",
+        f"  Content-Security-Policy: {csp}",
+        "  X-Content-Type-Options: nosniff",
+        "  X-Frame-Options: DENY",
+        "  Referrer-Policy: strict-origin-when-cross-origin",
+        "  Permissions-Policy: camera=(self), geolocation=(self), microphone=(), payment=(), usb=()",
+        "  Cross-Origin-Opener-Policy: same-origin",
+        # Keep preview deployments (<hash>.<project>.pages.dev) out of search results; Cloudflare's example.
+        # The production <project>.pages.dev address stays indexable while it is the site's only address.
+        "https://:version.:project.pages.dev/*",
+        "  X-Robots-Tag: noindex",
+    ]
+    (OUT / "_headers").write_text("\n".join(rules) + "\n")
 
 
 # ------------------------------------------------------------ photo library
@@ -307,8 +361,10 @@ def visitor_json(visitors) -> str:
     """The page's approved visitor photos as of this build, for photos.js to place."""
     keep = ("id", "url", "credit", "taken_at", "width", "height", "view", "quality")
     rows = [{**{k: v.get(k) for k in keep}, "high": True} for v in visitors]
-    data = json.dumps(rows, separators=(",", ":")).replace("</", "<\\/")
-    return f'<script type="application/json" id="library-photos">{data}</script>'
+    for r in rows:  # only the year a visitor's photo was taken is published
+        if isinstance(r.get("taken_at"), str):
+            r["taken_at"] = r["taken_at"][:4]
+    return json_script("library-photos", rows)
 
 
 def visitor_card_img(visitors) -> str:
@@ -392,6 +448,7 @@ def upload_block(kind: str, ident: str, name: str, lat, lon, radius) -> str:
         <label>Your name for the photo credit <input type="text" name="credit" maxlength="80" autocomplete="name"></label>
         <details class="terms"><summary>Photo terms</summary>{UPLOAD_TERMS}</details>
         <label class="check"><input type="checkbox" name="licence" value="{UPLOAD_LICENCE}" required> I took this photo or own its copyright, and I agree to the photo terms above, including a free, irrevocable licence for Brutal Bentley to publish, re-use and pass on, and CC BY-NC 4.0 for everyone else.</label>
+        <div class="upload-turnstile"></div>
         <button type="submit" class="btn">Send for review</button>
       </div>
       <p class="upload-status" aria-live="polite"></p>
@@ -878,8 +935,8 @@ def write_building(p, arts, art_slugs, all_pages):
     parts.append(visitor_json(p["visitors"]))
     html_out = page(
         f"{p['title']} | {SITE_NAME}", "\n".join(x for x in parts if x), depth,
-        desc=first_sentence(p["lead"]), extra_head=LEAFLET_HEAD + EXIFR_HEAD,
-        scripts=["map.js", "upload.js", "photos.js"], body_class="tour building", style=tint_style(p["tint"]),
+        desc=first_sentence(p["lead"]), extra_head=LEAFLET_HEAD,
+        scripts=["map.js", "exifr-lite.umd.js", "upload.js", "photos.js"], body_class="tour building", style=tint_style(p["tint"]),
     )
     d = OUT / "buildings" / p["slug"]
     d.mkdir(parents=True, exist_ok=True)
@@ -1029,8 +1086,8 @@ def write_artwork(p, bpages):
 
     parts.append(visitor_json(p["visitors"]))
     html_out = page(f"{p['title']} | {SITE_NAME}", "\n".join(parts), 2,
-                    desc=first_sentence(p["pre"]), extra_head=LEAFLET_HEAD + EXIFR_HEAD,
-                    scripts=["map.js", "upload.js", "photos.js"], body_class="tour artwork", style=tint_style(tint))
+                    desc=first_sentence(p["pre"]), extra_head=LEAFLET_HEAD,
+                    scripts=["map.js", "exifr-lite.umd.js", "upload.js", "photos.js"], body_class="tour artwork", style=tint_style(tint))
     d = OUT / "artworks" / p["id"]
     d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(html_out)
@@ -1081,7 +1138,7 @@ def write_home(bpages, apages, map_counts):
   <div class="cards" data-pool="artworks" data-count="4"></div>
   <p class="more"><a href="artworks/index.html">All {len(apages)} artworks and gardens</a></p>
 </section>
-<script>window.POOL = {json.dumps(pool)};</script>
+{json_script("home-pool", pool)}
 """
     (OUT / "index.html").write_text(page(SITE_NAME, body, 0, desc="An architectural guide to Curtin University's Bentley campus.",
                                          extra_head=LEAFLET_HEAD, scripts=["map.js", "home.js"], body_class="home"))
@@ -1162,7 +1219,7 @@ def write_tour(bpages, apages):
 <section><h2 class="bleed-h">Artworks</h2><p class="got-count" data-got="artworks"></p><ol class="stamps" data-grid="artworks"></ol></section>
 </div>
 <div class="tour-end" hidden><p>Your stamps are kept in a cookie in this browser and nowhere else.</p><button type="button" class="btn btn-ghost">End tour and clear stamps</button></div>
-<script>window.TOUR_ITEMS = {json.dumps(items, separators=(",", ":"))};</script>
+{json_script("tour-items", items)}
 """
     (OUT / "tour").mkdir(exist_ok=True)
     (OUT / "tour" / "index.html").write_text(page(f"Tour | {SITE_NAME}", body, 1, body_class="list tourpage",
@@ -1201,6 +1258,7 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     shutil.copytree(SITE_SRC / "static", OUT / "assets")
+    write_headers()
     global LIBRARY
     LIBRARY = load_library()
 

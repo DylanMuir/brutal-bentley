@@ -91,7 +91,8 @@
     return "Visitor photograph of " + name + (p.view === "interior" ? ", inside" : "");
   }
   function caption(p) {
-    var when = p.taken_at ? ", " + new Date(p.taken_at).getFullYear() : "";
+    // The service publishes only the year a visitor's photo was taken.
+    var when = p.taken_at ? ", " + String(p.taken_at).slice(0, 4) : "";
     return (p.credit ? "Photo: " + esc(p.credit) + when + ", sent in by a visitor" : "Photo sent in by a visitor" + when) +
       ', <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> (<a href="' + ROOT + 'about/index.html#photo-terms">photo terms</a>).';
   }

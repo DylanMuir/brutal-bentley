@@ -91,7 +91,7 @@ flowchart LR
   V --> GP
   V -- "POST /upload,<br>GET /photos, /img" --> W
   V -- "map tiles" --> OSM["tile.openstreetmap.org"]
-  V -- "Leaflet, exifr" --> CDN["unpkg, jsDelivr"]
+  V -- "Leaflet" --> CDN["unpkg"]
 ```
 
 ## Layers
@@ -146,11 +146,12 @@ No framework or bundler: hand-written HTML, one stylesheet and small plain JavaS
 | `map.js` | Leaflet maps (home, `/map/` with "Near me", the small map on each page) on OpenStreetMap tiles |
 | `home.js` | Random "Selected" picks on each visit |
 | `photos.js` | Places approved visitor photos (hero, inline, gallery) from the built-in list, plus any approved since the build via `GET /photos` |
-| `upload.js` | "Add a photo": camera or library, EXIF GPS via exifr, distance check, terms, `POST /upload` |
+| `upload.js` | "Add a photo": camera or library, EXIF GPS via exifr (served from the site, `exifr-lite.umd.js`, MIT), distance check, terms, Turnstile, `POST /upload` |
+| `site.js` | Reads the page's settings from its `site-config` JSON block into `window.SITE` (no inline scripts, for the CSP) |
 | `tour.js` | Stamp tour. State is one cookie, `bb_tour`, with no backend and no location check |
 | `bentley-sign-*.woff2` | Quicksand subset, renamed "Bentley Sign" (OFL), for building numbers |
 
-Third-party at run time: Leaflet 1.9.4 (unpkg, with SRI hashes), exifr 7.1.3 (jsDelivr), map tiles from tile.openstreetmap.org, and hotlinked images from Commons and Flickr.
+Third-party at run time: Leaflet 1.9.4 (unpkg, with SRI hashes), Cloudflare Turnstile on the upload form when configured, map tiles from tile.openstreetmap.org, and hotlinked images from Commons and Flickr.
 
 ### 6. Photo backend (`backend/`, optional)
 
@@ -167,13 +168,13 @@ A Cloudflare Worker in TypeScript, deployed with Wrangler. Nothing runs until it
 | `src/subjects.ts` | fetch | Reads `assets/subjects.json` from the live site (cached 10 minutes) |
 | `src/admin.html` | Bundled HTML | Review page |
 
-**Review flow.** Upload, then the Worker checks type, size, rate limit (30 an hour per salted IP hash), the free-tier caps (`STORAGE_CAP_GB`, default 9 GB of R2 files, and `UPLOADS_PER_MONTH`, default 4,000, both counted in D1; see `backend/README.md`) and terms, reads EXIF GPS (or the browser's location) and files the photo in **queue** or **geolocate fail**. In `/admin` a photo can be included directly, rejected, or sent to Claude, which moves it to **claude pass** or **claude fail**. Approved photos show at once via `photos.js` and are baked into pages on the next build. Only quality 4 or 5 is shown; exteriors can be the hero. Mural pages take no uploads.
+**Review flow.** Upload, then the Worker checks type, size, rate limit (30 an hour per keyed IP hash, IPv6 per /64; 300 a day in all), the free-tier caps (`STORAGE_CAP_GB`, default 9 GB of R2 files, and `UPLOADS_PER_MONTH`, default 4,000, both counted in D1; see `backend/README.md`) and terms, reads EXIF GPS (or the browser's location) and files the photo in **queue** or **geolocate fail**. In `/admin` a photo can be included directly, rejected, or sent to Claude, which moves it to **claude pass** or **claude fail**. Approved photos show at once via `photos.js` and are baked into pages on the next build. Only quality 4 or 5 is shown; exteriors can be the hero. Mural pages take no uploads.
 
 ### 7. Hosting and deployment
 
 | What | Where | How |
 |---|---|---|
-| Static site | Cloudflare Pages (Git integration, private repo) | Build command `pip install "markdown>=3.5" && python site/build.py _site`, output `_site`, env `PYTHON_VERSION=3.12`, `SKIP_DEPENDENCY_INSTALL=1`. Setup in "Deploying to Cloudflare Pages" in the top-level README |
+| Static site | Cloudflare Pages (Git integration, private repo) | Build command `pip install "markdown==3.11.4" && python site/build.py _site`, output `_site`, env `PYTHON_VERSION=3.12`, `SKIP_DEPENDENCY_INSTALL=1`. Setup in "Deploying to Cloudflare Pages" in the top-level README |
 | Triggers | Cloudflare Pages, GitHub Actions | Pages builds every push (`main` to production, other branches to previews). `.github/workflows/rebuild.yml` POSTs the Pages deploy hook (secret `CF_PAGES_DEPLOY_HOOK`) daily at 19:00 UTC (3 am Perth) so newly approved photos are built in without a push |
 | Photo backend | Cloudflare | `npm run deploy` (Wrangler); secrets `ANTHROPIC_API_KEY`, `IP_SALT` |
 

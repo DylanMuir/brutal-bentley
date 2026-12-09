@@ -13,6 +13,21 @@
   var endpoint = window.SITE && window.SITE.uploadEndpoint;
   var lat = parseFloat(sec.dataset.lat), lon = parseFloat(sec.dataset.lon), radius = parseFloat(sec.dataset.radius);
   var file = null, exifPos = null, devicePos = null;
+  // Cloudflare Turnstile, when the site has a widget (site/config.json turnstile_sitekey): a check that a
+  // person is sending, shown with the form and required by the photo service.
+  var sitekey = window.SITE && window.SITE.turnstileSitekey;
+  var tsBox = sec.querySelector(".upload-turnstile"), tsWidget = null, tsLoading = false;
+  function loadTurnstile() {
+    if (!sitekey || !tsBox || tsWidget !== null || tsLoading) return;
+    tsLoading = true;
+    window.bbTurnstileReady = function () {
+      tsWidget = window.turnstile.render(tsBox, { sitekey: sitekey, action: "upload" });
+    };
+    var s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=bbTurnstileReady";
+    s.async = true;
+    document.head.appendChild(s);
+  }
 
   if (!endpoint) {
     statusEl.textContent = "Photo submissions are not open yet. You can still check a photo's location here.";
@@ -79,6 +94,7 @@
     statusEl.textContent = "";
     preview.hidden = false;
     fields.hidden = false;
+    loadTurnstile();
     var img = preview.querySelector("img");
     img.src = URL.createObjectURL(file);
     geoEl.className = "upload-geo";
@@ -219,14 +235,19 @@
     if (!file) return;
     if (!endpoint) { statusEl.textContent = "Photo submissions are not open yet."; return; }
     if (!form.licence.checked) { statusEl.textContent = "Please confirm you own the photo and agree to the photo terms."; return; }
+    var token = "";
+    if (sitekey) {
+      token = tsWidget !== null && window.turnstile ? window.turnstile.getResponse(tsWidget) : "";
+      if (!token) { statusEl.textContent = "Please complete the check below the terms, then send again."; return; }
+    }
     var fd = new FormData();
     fd.append("photo", file, file.name || "photo.jpg");
     fd.append("kind", sec.dataset.kind);
     fd.append("subject", sec.dataset.id);
     fd.append("credit", form.credit.value.trim());
     fd.append("licence", form.licence.value);
-    if (exifPos) { fd.append("client_exif_lat", exifPos.lat); fd.append("client_exif_lon", exifPos.lon); }
     if (devicePos) { fd.append("device_lat", devicePos.lat); fd.append("device_lon", devicePos.lon); fd.append("device_acc", devicePos.acc); }
+    if (token) fd.append("cf-turnstile-response", token);
     var btn = form.querySelector("button[type=submit]");
     btn.disabled = true;
     statusEl.textContent = "Sending...";
@@ -249,6 +270,8 @@
       .catch(function (err) {
         statusEl.textContent = err.final ? err.message : "Sorry, that did not send (" + err.message + "). Please try again.";
         btn.disabled = err.status === 507;
+        // A token works once: get a fresh one for the next try.
+        if (tsWidget !== null && window.turnstile) window.turnstile.reset(tsWidget);
       });
   });
 })();

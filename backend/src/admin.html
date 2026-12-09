@@ -77,6 +77,7 @@
   <button class="act ghost" data-bulk="check" disabled>Check selected with Claude</button>
   <button class="act ghost" data-bulk="requeue" disabled>Back to queue</button>
   <button class="act warn" data-bulk="reject" disabled>Reject selected</button>
+  <button class="act warn" data-bulk="delete" disabled>Delete selected</button>
 </div>
 <main id="grid"></main>
 <dialog id="debug"></dialog>
@@ -89,9 +90,9 @@ const TABS = [
   ["claude_pass", "Claude pass", "Claude thinks these show the right building or artwork. Include the ones you are happy with."],
   ["claude_fail", "Claude fail", "Claude thinks these show something else, could not tell, or found a problem. Its reason is on each card."],
   ["approved", "Included", "Photos now shown on the site. Move one back to the queue to take it down."],
-  ["rejected", "Rejected", "Not shown anywhere. Move back to the queue if you change your mind."],
+  ["rejected", "Rejected", "Not shown anywhere. Move back to the queue if you change your mind. Files of rejected photos are deleted automatically a week after rejection (REJECTED_RETENTION_DAYS); Delete removes them now."],
 ];
-let current = "queue", subjects = null, photos = [], picked = new Set();
+let current = "queue", subjects = null, photos = [], picked = new Set(), confirmed = false;
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -168,6 +169,7 @@ function card(p) {
     current !== "queue" ? b("requeue", current === "approved" ? "Take down" : "Back to queue", "ghost") : "",
     current !== "rejected" ? b("reject", "Reject", "warn") : "",
     current !== "approved" && current !== "rejected" ? b("debug", "Debug Claude", "ghost") : "",
+    b("delete", "Delete", "warn"),
   ].join("");
   return `<article class="card${picked.has(p.id) ? " picked" : ""}" data-card="${p.id}">
     <div class="ph" data-zoom="${p.id}"><img src="/admin/img/${p.id}" alt="" loading="lazy"><input type="checkbox" class="pick" data-pick="${p.id}" ${picked.has(p.id) ? "checked" : ""} aria-label="Select"></div>
@@ -197,6 +199,9 @@ function render() {
 
 async function act(id, action) {
   const el = document.querySelector(`[data-card="${id}"]`);
+  if (action === "delete" && !confirmed) {
+    if (!confirm("Delete this photo's files for good? This cannot be undone.")) return;
+  }
   el && el.classList.add("busy");
   try {
     const out = await api(`/admin/api/photos/${id}/${action}`, { method: "POST" });
@@ -214,14 +219,17 @@ document.addEventListener("click", async (e) => {
   if (t.dataset.tab) { current = t.dataset.tab; load(); return; }
   if (t.dataset.act === "debug") { debug(t.dataset.id); return; }
   if (t.dataset.copy != null) { copy(t, t.dataset.copy || debugPrompt); return; }
-  if (t.dataset.act) { await act(t.dataset.id, t.dataset.act); render(); counts(); return; }
+  if (t.dataset.act) { await act(t.dataset.id, t.dataset.act); render(); counts(); usage(); return; }
   if (t.dataset.pick) { t.checked ? picked.add(t.dataset.pick) : picked.delete(t.dataset.pick); render(); return; }
   if (t.id === "all") { photos.forEach((p) => picked.add(p.id)); render(); return; }
   if (t.dataset.bulk) {
     const ids = [...picked];
+    if (t.dataset.bulk === "delete" && !confirm(`Delete ${ids.length} photo${ids.length === 1 ? "" : "s"} for good? This cannot be undone.`)) return;
+    confirmed = t.dataset.bulk === "delete";
     // One at a time: Claude checks take a while, and this keeps the page responsive.
     for (const id of ids) { await act(id, t.dataset.bulk); render(); }
-    counts();
+    confirmed = false;
+    counts(); usage();
     return;
   }
   const z = t.closest("[data-zoom]");

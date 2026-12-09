@@ -8,15 +8,27 @@ compatibility_flags = ["nodejs_compat"]
 # admin.html is bundled into the Worker as a string.
 rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
 
+# The site calls the Worker at its workers.dev address (site/config.json), so keep that on. Preview URLs
+# would give every uploaded version its own public address with the live database, bucket and API key,
+# so they are off (by default they follow workers_dev:
+# developers.cloudflare.com/changelog/post/2025-10-23-preview-url-default-behavior/).
+workers_dev = true
+preview_urls = false
+
+# Daily at 18:30 UTC (2:30 am Perth): delete the files of rejected and long-unreviewed photos (purge()).
+[triggers]
+crons = ["30 18 * * *"]
+
 [vars]
 # Where the static site lives (for CORS and for assets/subjects.json).
-SITE_URL = "https://REPLACE-ME.github.io/REPLACE-ME/"
+SITE_URL = "https://brutal-bentley.pages.dev/"
 # Cloudflare Access: your team domain and the Application Audience (AUD) tag of
 # the Access application that protects /admin. Admin is closed until both are set.
 ACCESS_TEAM_DOMAIN = "https://jolly-firefly-cbab.cloudflareaccess.com"
 ACCESS_AUD = "352abe13a8bda63170ad4088544aa47b50d2859dfacaaa4e34425d96d290785a"
 CLAUDE_MODEL = "claude-opus-5-5"
-MAX_UPLOAD_MB = "20"
+# Phone photos are 2 to 6 MB (HEIC smaller); 12 MB leaves room for large originals.
+MAX_UPLOAD_MB = "12"
 UPLOADS_PER_HOUR = "30"
 # Free-tier guards (R2 bills past its free allowance; see README "Staying on the free tier").
 # Uploads stop once visitor photos in R2 would pass this many GB (free: 10 GB-month).
@@ -24,10 +36,19 @@ STORAGE_CAP_GB = "9"
 # Uploads stop for the rest of the calendar month (UTC) after this many. Each upload is two R2
 # writes (free: 1M a month) and one Images transformation (free: 5,000 a month).
 UPLOADS_PER_MONTH = "4000"
+# And at most this many a day (UTC), so one burst cannot use up the month.
+UPLOADS_PER_DAY = "300"
+# Retention (days; "0" turns a rule off). Files of rejected photos are deleted this long after rejection,
+# and photos still unreviewed this long after upload are deleted. Approved photos are never deleted.
+REJECTED_RETENTION_DAYS = "7"
+UNREVIEWED_RETENTION_DAYS = "30"
 
 # Secrets (set with `npx wrangler secret put NAME`, never committed):
 #   ANTHROPIC_API_KEY  for the Claude photo check
-#   IP_SALT            any long random string; uploader IPs are stored only as salted hashes
+#   IP_SALT            any long random string; uploader IPs are stored only as keyed hashes.
+#                      Required: uploads are refused while it is unset.
+#   TURNSTILE_SECRET   optional; the secret key of a Cloudflare Turnstile widget. Once set, uploads need a
+#                      Turnstile token, so put the widget's site key in site/config.json (turnstile_sitekey) first.
 
 [[r2_buckets]]
 binding = "PHOTOS"

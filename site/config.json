@@ -1,4 +1,5 @@
 {
   "site_name": "Brutal Bentley",
-  "upload_endpoint": "https://brutal-bentley-photos.dylan-personal-b09.workers.dev"
+  "upload_endpoint": "https://brutal-bentley-photos.dylan-personal-b09.workers.dev",
+  "turnstile_sitekey": null
 }

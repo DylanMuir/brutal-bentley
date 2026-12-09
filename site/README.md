@@ -17,17 +17,19 @@ To try photo uploads against a local photo backend, build with `UPLOAD_ENDPOINT=
 | Path | What it is |
 |---|---|
 | `build.py` | The generator: assembles each page from its sources (includes, essays, numbered citations), page templates, citation flags, the "richest pages" score |
-| `config.json` | Site name and the photo upload endpoint (`null` until the backend exists) |
+| `config.json` | Site name, the photo upload endpoint (`null` until the backend exists) and the Cloudflare Turnstile site key for the upload form (`turnstile_sitekey`, `null` for none; see `backend/README.md`, "Turnstile") |
 | `static/style.css` | All styling |
 | `static/map.js` | Campus map (home and `/map/`) and the small map on each tour page |
 | `static/home.js` | Picks the random "Selected buildings" and "Selected artworks" on each visit |
 | `static/photos.js` | Places approved visitor photos (built into the page, plus any approved since): hero, beside the text, and the Gallery |
 | `static/upload.js` | "Add a photo" on tour pages: reads EXIF GPS, checks distance, posts to the endpoint |
+| `static/site.js` | Loaded first on every page: reads the page's settings from its `site-config` JSON block into `window.SITE`. Pages have no inline JavaScript, so the Content-Security-Policy in `_headers` (written by `write_headers()` in `build.py`) can forbid it |
+| `static/exifr-lite.umd.js` | exifr 7.1.3 (MIT, `exifr-LICENSE.txt`), served from the site rather than a CDN; `upload.js` uses it to read a photo's GPS |
 | `static/tour.js` | Stamp tour: "Collect stamp" on tour pages, the start-a-tour dialog with its cookie notice, and the stamp card at `/tour/`. State is one cookie, `bb_tour` |
 
 ## Notes
 
-- **Deploy.** Cloudflare Pages builds and publishes on every push to `main` (build command `pip install "markdown>=3.5" && python site/build.py _site`, output `_site`); setup is in "Deploying to Cloudflare Pages" in the top-level README. All links are relative, so it works at any address or path.
+- **Deploy.** Cloudflare Pages builds and publishes on every push to `main` (build command `pip install "markdown==3.11.4" && python site/build.py _site`, output `_site`); setup is in "Deploying to Cloudflare Pages" in the top-level README. All links are relative, so it works at any address or path.
 - **Selected pages.** Each page gets a score: words of building-specific prose (shared context essays excluded), plus 120 per photo (up to 4) and 200 if the architect is named. The home page draws 4 at random from the top quarter of buildings with photos and the top half of artworks.
 - **Citations.** Numbered references are drawn as black (primary), outlined red (secondary) or grey (further reading). Artwork pages use the same scheme. `[^bg]` markers and other research notes are never shown; see "Editorial rules for public pages" in the top-level README.
 - **Images.** Photographs come from the photo library. Curated ones are hotlinked from Wikimedia Commons and Flickr; visitor photos are served by the backend. Images under a No Derivatives licence are never tinted; tinted ones say "Shown tinted" in the credit.

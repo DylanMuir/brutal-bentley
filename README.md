@@ -84,7 +84,7 @@ The repo stays private: Pages' Git integration supports private and public repos
 
    | Setting | Value |
    |---|---|
-   | Build command | `pip install "markdown>=3.5" && python site/build.py _site` |
+   | Build command | `pip install "markdown==3.11.4" && python site/build.py _site` |
    | Build output directory | `_site` |
    | Root directory | (blank, the repo root) |
 
@@ -98,6 +98,9 @@ The repo stays private: Pages' Git integration supports private and public repos
 
    `UPLOAD_ENDPOINT` is not needed; the build takes the Worker address from `site/config.json`.
 6. Save and deploy. Then in the photo backend's `wrangler.toml`, set `SITE_URL = "https://brutal-bentley.pages.dev/"` (or the custom domain) and run `npm run deploy` in `backend/`, so the Worker accepts uploads from the site and reads `assets/subjects.json` from it. Uploads only work from that one address, not from preview deployments.
+7. Make preview deployments private: **Settings > General > Enable access policy**. Without it every branch you push is public at `<hash>.brutal-bentley.pages.dev` ([Cloudflare: preview deployments](https://developers.cloudflare.com/pages/configuration/preview-deployments/)). The build's `_headers` also marks previews `noindex`.
+
+**Security headers.** The build writes `_site/_headers` (`write_headers()` in `site/build.py`), which Pages applies to every page: a Content-Security-Policy (scripts only from the site itself, Leaflet's pinned copy on unpkg and Cloudflare Turnstile; no inline JavaScript), `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy` ([Cloudflare: headers](https://developers.cloudflare.com/pages/configuration/headers/)). If you add a script, image host or API, add it there. Page data reaches the scripts as `<script type="application/json">` blocks read by `site/static/site.js`. The security review is `docs/SECURITY-REVIEW.md`.
 
 **Daily rebuild.** Pages has no schedule of its own. In the Pages project, **Settings > Build > Deploy hooks > Add deploy hook** (name `daily`, branch `main`) gives a URL that starts a build when POSTed to ([Cloudflare: deploy hooks](https://developers.cloudflare.com/pages/configuration/deploy-hooks/)). It needs no other authentication, so treat it as a secret. Save it in GitHub as the repository secret `CF_PAGES_DEPLOY_HOOK`; `.github/workflows/rebuild.yml` POSTs to it every day at 3 am Perth time, and on demand from the Actions tab. To rebuild by hand: `curl -X POST "<hook URL>"`.
 

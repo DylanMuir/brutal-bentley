@@ -1,6 +1,6 @@
 /* Home page: pick a fresh random selection from the richest pages on every visit. */
 (function () {
-  var pool = window.POOL;
+  var pool = window.SITE && window.SITE.data ? window.SITE.data("home-pool") : null;
   if (!pool) return;
   function shuffle(a) {
     a = a.slice();

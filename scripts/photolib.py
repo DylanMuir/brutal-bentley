@@ -34,10 +34,11 @@ LEGACY_FORMATS = {"bentley-built-photo-library"}  # backups written before the s
 VERSION = 1
 
 # Columns that go into the public snapshot and the site build (the same list as PUBLIC_COLUMNS in
-# backend/src/index.ts). Uploader IP hashes, device locations and Claude's notes stay out of it.
+# backend/src/index.ts). Uploader IP hashes, locations (device and photo GPS) and Claude's notes stay out
+# of it; for visitor photos public_row() also cuts taken_at to the year and drops created_at.
 PUBLIC_COLUMNS = [
     "id", "origin", "kind", "subject", "title", "alt", "caption", "credit", "licence", "licence_url",
-    "image_url", "source_url", "match", "position", "taken_at", "exif_lat", "exif_lon", "width", "height",
+    "image_url", "source_url", "match", "position", "taken_at", "width", "height",
     "view", "quality", "created_at", "decided_at",
 ]
 VISITOR_LICENCE = ("CC BY-NC 4.0", "https://creativecommons.org/licenses/by-nc/4.0/")
@@ -199,6 +200,9 @@ def public_row(r: dict, endpoint: str | None = None) -> dict:
     """The public view of a library row (what the site build and the snapshot hold)."""
     out = {c: r.get(c) for c in PUBLIC_COLUMNS if r.get(c) is not None}
     if r.get("origin") == "visitor":
+        out.pop("created_at", None)
+        if isinstance(out.get("taken_at"), str):
+            out["taken_at"] = out["taken_at"][:4]
         out["terms"] = r.get("licence")
         out["licence"], out["licence_url"] = VISITOR_LICENCE
         if endpoint:

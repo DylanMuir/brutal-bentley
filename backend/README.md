@@ -15,13 +15,15 @@ A Cloudflare Worker that takes photos sent from the tour pages, sorts them into 
 
 **Murals.** Mural pages have no upload form and the Worker refuses uploads for them (`uploads: false` in `subjects.json`): a photo of a mural reproduces the artist's work, which a visitor cannot license.
 
-**Buckets.** A new photo goes to **queue**, or to **geolocate fail** if its location is further from the building than the limit in the site's `assets/subjects.json` (the farthest corner of the building's outline plus 120 m, at least 150 m; 120 m for artworks). The location comes from the photo's own GPS. If the file has none, the browser's location is used (phones often strip GPS from camera shots taken in a browser), allowing for its stated accuracy. Photos with no location at all stay in the queue. From the admin page you can **Include** a photo (it appears on the site at once), **Reject** it, or **Check with Claude**, which moves it to **claude pass** or **claude fail** with Claude's reason. "Not sure" counts as fail, so you see it.
+**Buckets.** A new photo goes to **queue**, or to **geolocate fail** if its location is further from the building than the limit in the site's `assets/subjects.json` (the farthest corner of the building's outline plus 120 m, at least 150 m; 120 m for artworks). The location comes from the photo's own GPS. If the file has none, the browser's location is used (phones often strip GPS from camera shots taken in a browser), allowing for its stated accuracy. Photos with no location at all stay in the queue. From the admin page you can **Include** a photo (it appears on the site at once), **Reject** it, **Delete** it (its files are removed from R2 at once; this cannot be undone), or **Check with Claude**, which moves it to **claude pass** or **claude fail** with Claude's reason. "Not sure" counts as fail, so you see it.
+
+**Retention.** A daily cron (`[triggers]` in `wrangler.toml`, 2:30 am Perth) deletes the files of photos rejected more than `REJECTED_RETENTION_DAYS` ago (default 7) and of photos still unreviewed (queue, geolocate fail, claude pass, claude fail) more than `UNREVIEWED_RETENTION_DAYS` after upload (default 30). `"0"` turns a rule off. Approved photos are never deleted. A deleted photo keeps a database row with `purged_at` set and no files, so it still counts towards the hourly, daily and monthly upload limits; the cron drops those rows after 40 days.
 
 **The Claude check** sends Claude (Opus 5.5, medium effort) up to five reference photos (the page's Wikimedia Commons and Flickr photos, then earlier approved uploads), the page's description, and the submitted photo, and asks for pass, fail or unsure with a reason. It also flags identifiable people, sorts the photo as an **interior** or **exterior** view, and rates its **quality** from 1 to 5 (4 and 5 count as high quality). A photo you include without a check is sorted and rated in the background as soon as you include it (low effort, no reference photos). You can correct either value by hand on the admin page. Server-side refusal fallback is switched on (`fallbacks: "default"`), so if Opus 5.5 declines a request, Anthropic retries it on another model inside the same call. If every model declines, the photo goes to claude fail. Expect a few cents per check.
 
-**Public endpoints** (CORS limited to `SITE_URL`): `POST /upload`, `GET /photos?kind=building&subject=105`, `GET /photos.json` (everything approved, for exporting into the repo), `GET /img/<id>` (approved photos only).
+**Public endpoints** (CORS limited to `SITE_URL`): `POST /upload`, `GET /photos?kind=building&subject=105`, `GET /photos.json` (everything approved, for exporting into the repo), `GET /library.json`, `GET /img/<id>` (approved photos only). For visitor photos they publish the credit, the year the photo was taken and the rating, never its location or upload time. The JSON endpoints are cached for one to five minutes so repeated requests do not use up D1's free daily reads.
 
-**Safeguards.** File type is checked from the bytes, not the name. Uploads are capped at 20 MB and 30 an hour per connection (IP addresses are stored only as salted hashes), and stop altogether before the account could leave Cloudflare's free tier (see **Staying on the free tier**). Visitors must tick that they own the photo and agree to the photo terms (a free, irrevocable, sublicensable licence to Brutal Bentley for any use, plus CC BY-NC 4.0 for everyone else; wording in `site/build.py`, `UPLOAD_TERMS`). Each photo records the terms version it was sent under (`LICENCE` in `src/index.ts`, which must match `UPLOAD_LICENCE` in `site/build.py`). Admin writes need a custom header, so another site can't trigger them through your Access cookie.
+**Safeguards.** File type is checked from the bytes, not the name. Uploads are capped at 12 MB (`MAX_UPLOAD_MB`; an oversized request is refused from its `Content-Length` before it is read), 30 an hour per connection (`UPLOADS_PER_HOUR`; IPv6 counted per /64 network) and 300 a day in all (`UPLOADS_PER_DAY`), are accepted only from the site's own pages (a browser's `Origin` must match `SITE_URL`), can require a Cloudflare Turnstile check (see **Turnstile**), and stop altogether before the account could leave Cloudflare's free tier (see **Staying on the free tier**). IP addresses are stored only as HMAC-SHA-256 hashes keyed by `IP_SALT`, and uploads are refused while `IP_SALT` is unset. Every response carries `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` and a Content-Security-Policy (a strict one for the admin page). Text inside a photo is treated as part of the picture, never as instructions to Claude (`SYSTEM` in `src/claude.ts`). Visitors must tick that they own the photo and agree to the photo terms (a free, irrevocable, sublicensable licence to Brutal Bentley for any use, plus CC BY-NC 4.0 for everyone else; wording in `site/build.py`, `UPLOAD_TERMS`). Each photo records the terms version it was sent under (`LICENCE` in `src/index.ts`, which must match `UPLOAD_LICENCE` in `site/build.py`). Admin writes need a custom header, so another site can't trigger them through your Access cookie.
 
 ## Before you start
 
@@ -48,7 +50,7 @@ cp .dev.vars.example .dev.vars
 |---|---|---|
 | `SITE_URL` | `http://localhost:8000/` | The Worker accepts uploads only from this site, and reads the list of buildings and artworks from it (`assets/subjects.json`) |
 | `DEV_ADMIN` | `1` | Opens `/admin` without Cloudflare Access. It works only on `localhost`, never on the live Worker |
-| `IP_SALT` | any text | Uploader IP addresses are stored only as salted hashes |
+| `IP_SALT` | any text | Uploader IP addresses are stored only as keyed hashes. Uploads are refused without it |
 | `ANTHROPIC_API_KEY` | optional | Needed only for "Check with Claude" and the automatic interior/exterior and quality rating. Each check costs a few cents |
 
 ### 2. Create the local database (once)
@@ -176,7 +178,7 @@ npx wrangler secret put ANTHROPIC_API_KEY
 npx wrangler secret put IP_SALT
 ```
 
-Each command asks you to paste the value, which is stored encrypted on Cloudflare and never in this repo. For `IP_SALT`, paste any long random string, for example the output of `openssl rand -hex 32`.
+Each command asks you to paste the value, which is stored encrypted on Cloudflare and never in this repo. `IP_SALT` is required: uploads are refused until it is set. For `IP_SALT`, paste any long random string, for example the output of `openssl rand -hex 32`.
 
 ### 7. Deploy
 
@@ -226,6 +228,16 @@ The site build writes each page's approved visitor photos into the page. Between
 
 The code is `site/static/photos.js`.
 
+## Turnstile (bot check on uploads)
+
+Optional, and recommended once the site is public. Cloudflare Turnstile is free and asks most visitors nothing ([Turnstile](https://developers.cloudflare.com/turnstile/get-started/)).
+
+1. In the dashboard, **Turnstile > Add widget**: name `Brutal Bentley uploads`, hostname `brutal-bentley.pages.dev` (and any custom domain), mode **Managed**. Copy the **site key** and the **secret key**.
+2. Put the site key in `site/config.json` as `"turnstile_sitekey"` and push, so the upload form shows the widget.
+3. Once that build is live: `npx wrangler secret put TURNSTILE_SECRET` and paste the secret key. From then on the Worker refuses uploads without a valid token (HTTP 403), and checks that it was solved on the site's hostname.
+
+Do step 3 last: with the secret set and no site key, every upload is refused. To test locally, use Cloudflare's test keys (site key `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`, both always pass; [testing](https://developers.cloudflare.com/turnstile/troubleshooting/testing/)).
+
 ## Staying on the free tier
 
 Workers, D1 and Images on the Free plan stop working when a limit is reached rather than charging. R2 does charge past its free allowance: 10 GB-month of storage, 1 million Class A operations (writes) and 10 million Class B operations (reads) a month ([R2 pricing](https://developers.cloudflare.com/r2/pricing/)). Storage is the average of each day's peak, so staying under 10 GB at all times keeps it free. The Worker guards this itself, with two settings in `wrangler.toml`:
@@ -234,12 +246,21 @@ Workers, D1 and Images on the Free plan stop working when a limit is reached rat
 |---|---|---|
 | `STORAGE_CAP_GB` | `9` | Once visitor photos' files (original plus display copy) would pass this, uploads are refused with "the photo library is full for now" (HTTP 507) |
 | `UPLOADS_PER_MONTH` | `4000` | After this many uploads in a calendar month (UTC), uploads are refused until the 1st (HTTP 429) |
+| `UPLOADS_PER_DAY` | `300` | After this many uploads in a day (UTC), uploads are refused until midnight UTC (HTTP 429), so one burst cannot use the whole month |
 
-Sizes are kept in the database (`stored_bytes`), so the check never lists the bucket. Every visitor photo counts, rejected ones too, because their files stay in R2. Each upload is two R2 writes and one Images transformation, so 4,000 a month stays inside both the 1 million Class A writes and the Images Free plan's 5,000 transformations ([Images pricing](https://developers.cloudflare.com/images/pricing/)). If Images does run out, the upload is refused with "please try again later" instead of an error. R2 reads need no guard: the Workers Free plan stops at 100,000 requests a day, about 3 million a month, well under 10 million. The admin page shows storage and this month's uploads at the top, in red above 90%.
+Sizes are kept in the database (`stored_bytes`), so the check never lists the bucket. Every visitor photo whose files are still in R2 counts, rejected ones too until the retention cron or **Delete** removes them. Each upload is two R2 writes and one Images transformation, so 4,000 a month stays inside both the 1 million Class A writes and the Images Free plan's 5,000 transformations ([Images pricing](https://developers.cloudflare.com/images/pricing/)). If Images does run out, the upload is refused with "please try again later" instead of an error. R2 reads need no guard: the Workers Free plan stops at 100,000 requests a day, about 3 million a month, well under 10 million. The admin page shows storage and this month's uploads at the top, in red above 90%.
 
-To free space, delete rejected photos' files in the dashboard (R2, `bentley-photos`, `originals/<id>` and `display/<id>.jpg`) and their rows (`DELETE FROM photos WHERE id = '...'`). Deleting from R2 is free.
+To free space at once, use **Delete** (or **Delete selected**) on the admin page; otherwise rejected photos' files go a week after rejection. Deleting from R2 is free.
 
 **Backstop: a budget alert.** In the dashboard, open **Manage Account**, **Billing**, **Billable Usage**, then **Create budget alert**, and set a threshold of $1 with your email ([budget alerts](https://developers.cloudflare.com/billing/manage/budget-alerts/)). It emails you once usage-based spend in the billing period passes the threshold; it does not stop anything. Budget alerts are for pay-as-you-go accounts, which an account becomes once a payment card is added for R2.
+
+## Upgrading a database created before 10 December 2026
+
+Adds `purged_at`, used by Delete and the retention cron. Run it before deploying this version, or the admin lists fail.
+
+```bash
+npx wrangler d1 execute bentley-photos --remote --file=migrations/0005_purged_at.sql
+```
 
 ## Upgrading a database created before 9 December 2026
 

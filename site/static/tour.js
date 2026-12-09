@@ -216,7 +216,7 @@
   // ------------------------------------------------------------ the stamp card (tour page)
   function initCard() {
     var card = document.querySelector(".tour-card");
-    var data = window.TOUR_ITEMS;
+    var data = window.SITE && window.SITE.data ? window.SITE.data("tour-items") : null;
     if (!card || !data) return;
     var head = document.querySelector(".tour-status");
     var total = data.buildings.length + data.artworks.length;
