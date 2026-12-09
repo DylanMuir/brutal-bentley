@@ -1,0 +1,5 @@
+**Finding it.** The Cycle Hub sits at the north end of the Creative Quarter, beside Sir Charles Court Promenade, with Building 205 at its north-east corner and the Design and Art Precinct about 20 metres to the south {osm}.
+
+**What to look at.** The hub is a low pavilion enclosed by continuous curved walls of frameless glass, under a roof edged with a thick, rounded band of grey {photos}. At one end the roof edge sweeps down to meet the ground, so the roof becomes a slope you can walk up {photos}{aia-bikehub}. OpenStreetMap maps the top as the 217 Roof Garden, and its architects designed it as a terrace for outdoor lectures and screenings {osm}{aia-bikehub}. A single external concrete column sweeps from the ground to the roof {aia-bikehub}.
+
+**Viewpoints.** The curving white edge of the green roof is visible from much of the Creative Quarter, including from Buildings 202 and 208 {photos}. From the roof terrace you can look across the Creative Quarter to the murals on Building 208 {osm}{bg}.

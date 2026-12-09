@@ -1,0 +1,1 @@
+**Finding it.** Building 127 stands on Kyle Avenue, opposite the Guild Sports Pavilion (112) and about 15 metres east of George James House {osm}. OpenStreetMap maps it as two parts with a combined footprint of about 500 m2 {osm}.

@@ -1,0 +1,1 @@
+**Finding it.** The pavilion stands on the south side of South Oval, beside Kyle Avenue, in the western part of the campus near Kurrajong Village {osm}. OpenStreetMap labels it the Guild Sports Pavilion and gives it a footprint of about 55 by 20 metres, long side facing the oval {osm}.

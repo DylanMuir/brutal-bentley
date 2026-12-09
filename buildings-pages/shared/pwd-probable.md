@@ -1,0 +1,1 @@
+Its brick and concrete construction and its place in the campus core suggest that it belongs to the WAIT era, whose first buildings were designed by Vin Davies of the Public Works Department (PWD) {curtin-wait-history}{slwa-1965}. It was probably designed by or under the PWD {bg}.

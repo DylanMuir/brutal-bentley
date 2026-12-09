@@ -4,17 +4,18 @@ A static website, and the research data behind it, describing every building and
 
 How the site is built, hosted and fed with data, and the technologies used: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-Last updated 7 December 2026.
+Last updated 8 December 2026.
 
 ## Contents
 
 1. [The website](#the-website)
 2. [Building and running it](#building-and-running-it)
-3. [Photo library](#photo-library)
-4. [Repository layout](#repository-layout)
-5. [Data and content](#data-and-content)
-6. [Editorial rules for public pages](#editorial-rules-for-public-pages)
-7. [Research gaps and open questions](#research-gaps-and-open-questions)
+3. [Content sources](#content-sources)
+4. [Photo library](#photo-library)
+5. [Repository layout](#repository-layout)
+6. [Data and content](#data-and-content)
+7. [Editorial rules for public pages](#editorial-rules-for-public-pages)
+8. [Research gaps and open questions](#research-gaps-and-open-questions)
 
 ## The website
 
@@ -62,16 +63,7 @@ python3 site/build.py              # writes _site/ (or pass an output folder)
 python3 -m http.server -d _site 8000
 ```
 
-**After editing content**, regenerate the Markdown pages first, then build the site:
-
-```bash
-python3 scripts/pages_write.py          # building prose -> pages/*.md
-python3 scripts/artwork_pages_build.py  # photos, audio and notes below the marker in artwork-pages/*.md
-python3 scripts/photos_seed.py          # curated photos from the pages -> photo library snapshot
-python3 site/build.py
-```
-
-The full data pipeline (OSM footprints, tour map georeferencing, artworks dataset) is in `scripts/README.md`.
+**After editing content** (see [Content sources](#content-sources)), just build again. After editing `photos/curated.csv`, run `python3 scripts/photos_seed.py` first. Refreshing the OpenStreetMap footprints is covered in `scripts/README.md`.
 
 **With the photo backend locally:** start the Worker (`cd backend && npm install && npm run db:init:local && npx wrangler dev`), then build with `UPLOAD_ENDPOINT=http://localhost:8787 python3 site/build.py` and serve as above. `backend/README.md` covers local testing, deployment to Cloudflare, Access, secrets and switching uploads on.
 
@@ -79,18 +71,41 @@ The full data pipeline (OSM footprints, tour map georeferencing, artworks datase
 
 **Deploy.** `.github/workflows/pages.yml` builds and publishes to GitHub Pages on every push to `main` (Settings > Pages > Source: GitHub Actions). All links are relative.
 
+## Content sources
+
+All prose is Markdown and all tables are CSV. `site/build.py` assembles every page from these files at build time; nothing in between is generated or committed, so each fact lives in one place.
+
+| Path | What it holds |
+|---|---|
+| `buildings-pages/<number>-<slug>/description.md` | The building's prose: lead paragraph, then `## Architect`, `## Building` and `## Context` (each optional). The folder name is the page's web address |
+| `buildings-pages/<number>-<slug>/on-site.md` | "On site: what to look for" walking notes (optional) |
+| `buildings-pages/shared/<name>.md` | Passages used on several building pages (Vin Davies, Brand Deykin and Hay, the Design and Art Precinct, Kurrajong Village, Technology Park and others), pulled in with `{{include: <name>}}` |
+| `essays/<key>.md` | Context essays: `# Title`, then the text. Each building lists its essays in the `essays` column of `buildings.csv`; the first sets the page's colour |
+| `artwork-pages/<id>.md` | The artwork's prose: a lead line, then sections such as `## The work` and `## The artist`. The title comes from `artworks.csv` |
+| `buildings.csv` | One row per building: number, name, other names, use, zone, map grid, lift, year built and architect (research values), `date_display` and `architect_display` (short public values for "At a glance", used instead when set), essays, notable features, heritage, notes |
+| `artworks.csv` | One row per artwork or garden: id, status, tour numbers (2026 and 2021 maps), type, title, artist, year, medium, programme, location, coordinates and how they were found, audio link, notes |
+| `sources.csv` | Every source cited on the site: id, kind (`primary`, `secondary` or `further` reading), title, URL |
+| `research-sources.csv` | Sources and images found while compiling `buildings.csv` and `artworks.csv`, tagged primary or not (not shown on the site) |
+| `photos/curated.csv` | Curated photos (Commons, Flickr); see [Photo library](#photo-library) |
+
+**Citations.** Building prose cites with `{source-id}`, artwork prose with Markdown footnotes `[^source_id]`; both look the id up in `sources.csv`. Building citations are numbered by first use and listed by kind; artwork footnotes are listed in order of use. `{bg}` marks background knowledge or inference: kept for tracking, never shown.
+
+**Checks.** The build stops on an unknown source id, include, essay, building or artwork, and warns about em or en dashes and banned phrasing.
+
+**Adding a page.** A building: a row in `buildings.csv`, a folder `buildings-pages/<number>-<slug>/` with `description.md`, and any new sources in `sources.csv`. An artwork: a row in `artworks.csv` and `artwork-pages/<id>.md`.
+
 ## Photo library
 
 Every photo the site shows is in one photo library: the `photos` table of the photo backend's database (Cloudflare D1, schema in `backend/schema.sql`), with visitor photo files in its R2 bucket. Each row keeps the photo's credit, licence and licence link, source page, image link, EXIF date and location, and for visitor photos the review history.
 
-- **Curated photos** (Wikimedia Commons and Flickr) come from the page content: the figures in `pages/*.md` and the Photographs lists in `artwork-pages/*.md`. `scripts/photos_seed.py` imports them as `curated` rows with stable ids. They stay hotlinked from their source.
+- **Curated photos** (Wikimedia Commons and Flickr) are listed in `photos/curated.csv`: kind, subject (building number or artwork id), position on the page (0 is the hero), title, alt text, caption, credit, licence and licence link, image link, source page, match (artworks: confirmed, probable or possible) and a research note. `scripts/photos_seed.py` imports them as `curated` rows with stable ids. They stay hotlinked from their source.
 - **Visitor photos** arrive through "Add a photo". They are in the library from the start, in a review bucket, and are published when approved in `/admin` (bucket `approved`).
-- **The site build** (`site/build.py`) reads the published library from `<upload_endpoint>/library.json` on the live backend. If no backend is set up or it cannot be reached, it uses `photos/library.json`, a snapshot of the library kept in the repo. `PHOTO_LIBRARY=<url, .json file or backup folder>` overrides both. Photos are no longer read from the Markdown at build time.
+- **The site build** (`site/build.py`) reads the published library from `<upload_endpoint>/library.json` on the live backend. If no backend is set up or it cannot be reached, it uses `photos/library.json`, a snapshot of the library kept in the repo. `PHOTO_LIBRARY=<url, .json file or backup folder>` overrides both. The build never reads `photos/curated.csv` directly.
 - **Daily rebuild.** `.github/workflows/pages.yml` also builds and publishes every day at 3 am Perth time, so newly approved photos are built in without a push. GitHub may run it late at busy times, and pauses schedules on repos with no activity for 60 days (re-enable on the Actions tab).
 
 | Task | Command |
 |---|---|
-| Import curated photos after content changes | `python3 scripts/photos_seed.py` (snapshot only); add `--push --remote` for the live library or `--push --local` for the local one |
+| Import curated photos after editing `photos/curated.csv` | `python3 scripts/photos_seed.py` (snapshot only); add `--push --remote` for the live library or `--push --local` for the local one |
 | Back up | `python3 scripts/photos_backup.py <folder> --remote` |
 | Restore | `python3 scripts/photos_restore.py <folder> --remote` |
 | Refresh the repo snapshot | `python3 scripts/photos_backup.py <folder> --remote --snapshot` |
@@ -108,26 +123,23 @@ Use `--local` instead of `--remote` for the database `npm run dev` uses. The scr
 | `docs/ARCHITECTURE.md` | Architecture overview: data flow, build, hosting, backend, technologies, with a diagram |
 | `site/` | Static site generator (`build.py`), `config.json`, CSS, JS, fonts. See `site/README.md` |
 | `backend/` | Cloudflare Worker for photo uploads, review, the Claude check and the photo library. See `backend/README.md` |
+| `buildings-pages/`, `essays/`, `artwork-pages/` | Prose sources (Markdown). See [Content sources](#content-sources) |
+| `buildings.csv`, `artworks.csv`, `sources.csv`, `research-sources.csv` | Tabular data (CSV) |
+| `photos/curated.csv` | Curated photos, imported into the photo library by `scripts/photos_seed.py` |
 | `photos/library.json` | Snapshot of the published photo library, used by the build when the backend is not reachable |
-| `pages/` | One Markdown page per building, generated by `scripts/pages_write.py`. Do not edit directly |
-| `artwork-pages/` | One Markdown page per artwork. Prose above the marker line is hand-edited; the rest is generated |
-| `scripts/` | Data and content scripts. Building prose lives in `prose_a.py` (003-217), `prose_b.py` (300-433), `prose_c.py` (500-620), `prose_context.py` (shared period essays) and `prose_tour.py` (on-site notes) |
-| `buildings.json`, `.csv` | Building list: numbers, names, uses, dates, architects, sources |
-| `artworks.json`, `.csv` | Artworks and gardens: artist, year, medium, location, coordinates, audio link, sources |
-| `building-pages.json`, `.md` | Short building page content and the Commons photo set |
-| `artworks-content.json`, `.md` | Short artwork content with dated artist timelines |
+| `scripts/` | OSM footprints, photo library scripts, phone test script. See `scripts/README.md` |
 | `footprints-osm.geojson` | Building outlines from OpenStreetMap |
 | `sources/` | Notes on individual sources (e.g. Curtin's history timeline) |
 
 ## Data and content
 
-**Buildings (`buildings.json`).** 99 entries: 71 indexed Bentley campus buildings (4 in the Exchange precinct), 7 student residences, 6 unnamed map labels (117, 125A, 127, 153, 154, 155), B316 (under construction, due 2027) and 14 Curtin buildings in Technology Park. Numbers, names, uses and grid references are from the Curtin Perth Campus Map v26 (19 Jan 2026). Every source is tagged primary (Curtin, Curtin Archives, Curtin Properties, inHerit, plaques) or secondary (architects, builders, AIA, ArchitectureAU, Business News, Wikipedia). Sources searched: all Curtin Archives and 50 Years posts; every Curtin Properties project and news page; Curtin news; Curtin's history timeline (`sources/curtin-history-timeline.md`); inHerit (places 14873 whole campus, 27333 Perth Hockey Stadium, 03523, 02021 Technology Park; nothing on the State Register).
+**Buildings (`buildings.csv`).** 99 entries: 71 indexed Bentley campus buildings (4 in the Exchange precinct), 7 student residences, 6 unnamed map labels (117, 125A, 127, 153, 154, 155), B316 (under construction, due 2027) and 14 Curtin buildings in Technology Park. Numbers, names, uses and grid references are from the Curtin Perth Campus Map v26 (19 Jan 2026). Every research source (`research-sources.csv`) is tagged primary (Curtin, Curtin Archives, Curtin Properties, inHerit, plaques) or secondary (architects, builders, AIA, ArchitectureAU, Business News, Wikipedia). Sources searched: all Curtin Archives and 50 Years posts; every Curtin Properties project and news page; Curtin news; Curtin's history timeline (`sources/curtin-history-timeline.md`); inHerit (places 14873 whole campus, 27333 Perth Hockey Stadium, 03523, 02021 Technology Park; nothing on the State Register).
 
-**Building pages (`pages/`).** About 1,000 words each in an academic register, cited `[n]` to a list split into primary, secondary and further reading. Opening dates from plaques photographed on Commons: 004 (1997), 108 (2011), 201 (26 Mar 1971), 204 (Nov 1974), 205 (6 May 1977), 211 (4 Aug 1994), 304 (7 Dec 2016), 311 (26 Jul 1980), 312 (15 Jun 1990), 401 (17 Nov 1972), 408 (10 Jun 2005). The "On site" notes were compiled from Commons photographs, plaques and OpenStreetMap, not a site visit.
+**Building pages (`buildings-pages/`).** About 1,000 words each in an academic register, cited `[n]` to a list split into primary, secondary and further reading. Opening dates from plaques photographed on Commons: 004 (1997), 108 (2011), 201 (26 Mar 1971), 204 (Nov 1974), 205 (6 May 1977), 211 (4 Aug 1994), 304 (7 Dec 2016), 311 (26 Jul 1980), 312 (15 Jun 1990), 401 (17 Nov 1972), 408 (10 Jun 2005). The "On site" notes were compiled from Commons photographs, plaques and OpenStreetMap, not a site visit.
 
 **Photographs.** Building photos are from Wikimedia Commons (about 690 files under Category:Curtin University, nearly all by Orderinchaos, CC BY-SA 4.0 or CC BY 4.0). Artwork photos are from Commons and Flickr (some Flickr ones are non-commercial). All are hotlinked and credited, and held in the [photo library](#photo-library); CC BY-SA derivatives (the tinted versions count) must stay CC BY-SA, and No Derivatives images are never tinted. Commons, Flickr and Openverse are not reachable from Claude's cloud container; use the desktop app's built-in browser.
 
-**Artworks (`artworks.json`, `artwork-pages/`).** The 25 stops on Curtin's 2026 audio tour map, the Spiritual Garden, the two WAIT logos (a small one by the Koi Pond and the large sculpture by Jack Finney Lake) and 3 murals from the 2021 map that are gone from the 2026 one (`status: removed_from_tour`). 16 murals and (H)EARTH come from FORM's PUBLIC Campus 2016 festival. Coordinates come from the tour map georeferenced against OSM (median error about 15 m). Howard Taylor dates are from John Curtin Gallery pages. The goo.gl links printed on the tour maps are dead; audio links point to Curtin's SoundCloud playlist.
+**Artworks (`artworks.csv`, `artwork-pages/`).** The 25 stops on Curtin's 2026 audio tour map, the Spiritual Garden, the two WAIT logos (a small one by the Koi Pond and the large sculpture by Jack Finney Lake) and 3 murals from the 2021 map that are gone from the 2026 one (`status: removed_from_tour`). 16 murals and (H)EARTH come from FORM's PUBLIC Campus 2016 festival. Coordinates come from the tour map georeferenced against OSM (median error about 15 m). Howard Taylor dates are from John Curtin Gallery pages. The goo.gl links printed on the tour maps are dead; audio links point to Curtin's SoundCloud playlist.
 
 **Footprints (`footprints-osm.geojson`).** 333 OSM polygons (ODbL 1.0: credit "© OpenStreetMap contributors" with a link to openstreetmap.org/copyright; share modified data under ODbL). Matches 96 of the 99 buildings: 83 by OSM tags, 13 by georeferencing the campus map PDF (`list_match: campus-map-v26`, with `match_confidence`: high for 217, 601, 603, 605, 610, 611, 614, 616, 619, 620; medium for 602 and 125A; low for 604). MazeMap (campus 296) has better outlines, but its terms prohibit extraction without a written agreement.
 
@@ -137,9 +149,9 @@ Everything rendered on the website is client-facing. Research notes belong in th
 
 - No researcher-facing text on any page: no source conflicts, coverage gaps, "not confirmed" or "unverified" notes, suggestions to contact Curtin Archives or the John Curtin Gallery, or remarks about what was or was not found. Where a fact is unknown, leave it out (empty table rows and empty architect sections are dropped). Where sources conflict, use the best primary source and log the conflict below.
 - Ordinary hedges that a visitor can read ("probably designed by the PWD", "a visitor's guide describes...") are fine.
-- `{bg}` in the prose sources marks background knowledge or inference. It is kept in the `.py` files for tracking and is not rendered.
+- `{bg}` in the prose sources marks background knowledge or inference. It is kept in the Markdown for tracking and is not rendered.
 - Keep citations, footnotes and photo credits.
-- No em-dashes; no "is not X. It is Y" or "Not because" phrasing (`pages_write.py` fails on these). Say "Bentley campus", never "Main campus".
+- No em-dashes; no "is not X. It is Y" or "Not because" phrasing (the build warns about these). Say "Bentley campus", never "Main campus".
 
 ## Research gaps and open questions
 
@@ -182,7 +194,7 @@ Moved here from the public pages on 7 December 2026. The best single lead for bu
 
 - 311 opening date: plaque says 26 July 1980; the Commons caption says June.
 - 316 floor area: Curtin Properties about 20,000 m2; other sources more than 22,000 m2.
-- Curtin Stadium date and ARRC opening year: see each entry's notes in `buildings.json`.
+- Curtin Stadium date and ARRC opening year: see each entry's notes in `buildings.csv`.
 - Spiritual Garden location: 2026 tour map north of Building 310 near 404 (used); 2022 Curtin article between 307 and 308; 2023 article courtyard of 401. It may have moved, or the sources may describe different spaces.
 - Howard Taylor's honorary doctorate from Curtin: sources disagree on the year; also "WA Citizen of the Year" vs "State Living Treasure" at the end of the 1990s.
 - Kalamaras: a visitor's guide spells the name "Kalamaris" and calls him a Curtin graduate; Curtin uses "Kalamaras". The graduate claim is unconfirmed.
@@ -205,7 +217,7 @@ Moved here from the public pages on 7 December 2026. The best single lead for bu
 
 ### Background statements
 
-Statements tagged `{bg}` in `scripts/prose_*.py` (about 160) come from general knowledge or inference, mostly in the period essays and a few biographical details. Five "further reading" titles were cited but not consulted: Apperly, Irving and Reynolds (1989), Banham (1966), Frampton (1983), Venturi (1966), Jencks (1977).
+Statements tagged `{bg}` in `buildings-pages/` and `essays/` (170) come from general knowledge or inference, mostly in the period essays and a few biographical details. Five "further reading" titles were cited but not consulted: Apperly, Irving and Reynolds (1989), Banham (1966), Frampton (1983), Venturi (1966), Jencks (1977).
 
 ### Not searched
 

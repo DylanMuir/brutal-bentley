@@ -1,0 +1,1 @@
+The 2019-21 "Relife" of the Design and Art Precinct, covering Buildings 202, 203 and 212, was designed by the Perth practice Gresley Abas Architects and built by Slatter Group and EMCO {aia-dap}{properties-dap}.

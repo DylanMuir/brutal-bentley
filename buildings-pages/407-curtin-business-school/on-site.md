@@ -1,0 +1,3 @@
+**Finding it.** Building 407 is a long block, about 103 by 32 metres, running east to west on Sir Charles Court Promenade, with Building 408 at its north-west corner and the Sculpture Garden to the south-west {osm}. David Jones's Mardarburdar Alignment II is in that garden, about 8 metres south {artworks-json}{osm}.
+
+**What to look at.** It rises three and four storeys in red face brick under steep gabled roofs with deep eaves, held on exposed steel brackets {photos}. Lightweight steel walkways and balconies with white perforated metal balustrades and sunshades are hung on the brick facades, and white steel bridges link the building to its neighbours at upper level {photos}. The play between heavy brick and white-painted steel is the building's main theme {photos}{bg}.

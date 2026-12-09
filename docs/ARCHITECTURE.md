@@ -1,10 +1,10 @@
 # Architecture
 
-How Brutal Bentley is put together: where the content comes from, how the static site is built and hosted, and how the photo backend fits in. Written 7 December 2026 from the code in this repository.
+How Brutal Bentley is put together: where the content comes from, how the static site is built and hosted, and how the photo backend fits in. Written 7 December 2026 from the code in this repository; updated 8 December 2026 for the Markdown and CSV content sources.
 
 ## In one paragraph
 
-Brutal Bentley is a static website. Python scripts turn research data on the Bentley campus (building list, artworks, OpenStreetMap outlines, prose) into Markdown pages and JSON files committed to this repo. `site/build.py` turns those into plain HTML, CSS and JavaScript in `_site/`, which GitHub Actions publishes to GitHub Pages. The only server-side part is an optional Cloudflare Worker (`backend/`) that takes visitor photos, runs review (location check, Claude check, manual approval) and holds the photo library that the build reads.
+Brutal Bentley is a static website. Its content is kept in this repo as Markdown (one folder per building, one file per artwork, shared context essays) and CSV tables (buildings, artworks, sources, curated photos), plus OpenStreetMap outlines. `site/build.py` assembles every page from those sources into plain HTML, CSS and JavaScript in `_site/`, which GitHub Actions publishes to GitHub Pages. The only server-side part is an optional Cloudflare Worker (`backend/`) that takes visitor photos, runs review (location check, Claude check, manual approval) and holds the photo library that the build reads.
 
 ## Diagram
 
@@ -18,39 +18,37 @@ flowchart LR
     S4["Wikimedia Commons, Flickr"]
   end
 
-  subgraph repo["Git repo: data and content"]
-    B["buildings.json / .csv"]
-    A["artworks.json / .csv"]
+  subgraph repo["Git repo: content sources (edited by hand)"]
+    P["buildings-pages/number/<br>description.md, on-site.md<br>+ shared/"]
+    E["essays/*.md"]
+    AP["artwork-pages/*.md"]
+    B["buildings.csv<br>artworks.csv"]
+    SR["sources.csv"]
+    PC["photos/curated.csv"]
     F["footprints-osm.geojson"]
-    P["pages/*.md<br>(generated)"]
-    AP["artwork-pages/*.md<br>(prose by hand, rest generated)"]
     L["photos/library.json<br>(snapshot)"]
   end
 
   subgraph scripts["scripts/ (Python)"]
-    SC1["osm_footprints.py<br>tourmap_georef.py"]
-    SC2["artworks_*.py<br>artwork_pages_build.py"]
-    SC3["pages_build.py<br>pages_write.py + prose_*.py"]
+    SC1["osm_footprints.py"]
     SC4["photos_seed.py<br>photos_backup.py / restore.py"]
   end
 
   S1 --> B
+  S1 --> SR
+  S2 --> AP
+  S2 --> B
   S3 --> SC1 --> F
-  S2 --> SC2 --> A
-  SC2 --> AP
-  B --> SC3 --> P
-  S4 -. "credits, URLs" .-> P
-  S4 -. "credits, URLs" .-> AP
-  P --> SC4
-  AP --> SC4
-  SC4 --> L
+  S4 -. "credits, URLs" .-> PC
+  PC --> SC4 --> L
 
   subgraph build["site/build.py"]
-    BU["Markdown to HTML,<br>templates, map data,<br>subjects.json"]
+    BU["assemble pages, citations,<br>Markdown to HTML, templates,<br>map data, subjects.json"]
   end
 
   B --> BU
-  A --> BU
+  SR --> BU
+  E --> BU
   F --> BU
   P --> BU
   AP --> BU
@@ -91,28 +89,29 @@ flowchart LR
 
 ## Layers
 
-### 1. Research data
+### 1. Tabular data (CSV)
 
-| File | Made by | Contents |
-|---|---|---|
-| `buildings.json`, `.csv` | Compiled by hand (no build script) | 99 buildings: number, name, use, dates, architects, grid ref, sources tagged primary or secondary |
-| `footprints-osm.geojson` | `scripts/osm_footprints.py` (OSM API, shapely) | 333 building outlines, matched to 96 buildings |
-| `scripts/tourmap_affine.json` | `scripts/tourmap_georef.py` (numpy) | Transform from the audio tour map PDF to latitude and longitude |
-| `artworks.json`, `.csv` | `scripts/artworks_data.py`, `artworks_build.py` | 30 artworks and gardens with coordinates, audio links, sources |
-| `artworks-content.json`, `.md` | `scripts/artworks_content_build.py` | Short artwork content and artist timelines |
-| `building-pages.json`, `.md` | `scripts/pages_build.py` | Short building content and the Commons photo set |
+| File | Contents |
+|---|---|
+| `buildings.csv` | 99 buildings: number, name, use, zone, dates, architects, short "At a glance" values, which context essays to show, heritage, notes |
+| `artworks.csv` | 31 artworks and gardens: tour numbers, type, artist, year, medium, location, coordinates, audio link, notes |
+| `sources.csv` | Every source cited on the site, by id, with kind (primary, secondary, further reading), title and URL |
+| `research-sources.csv` | Sources and images found while compiling the two tables above (not shown on the site) |
+| `photos/curated.csv` | Openly licensed photos from Commons and Flickr, imported into the photo library |
+| `footprints-osm.geojson` | 333 OpenStreetMap outlines matched to 96 buildings, made by `scripts/osm_footprints.py` (OSM API, shapely) |
 
-### 2. Page content (Markdown)
+### 2. Prose (Markdown)
 
-- **Buildings:** `scripts/pages_write.py` assembles one page per building in `pages/` from `buildings.json`, `building-pages.json` and the prose modules (`prose_a.py`, `prose_b.py`, `prose_c.py` by number range, `prose_context.py` for shared period essays, `prose_tour.py` for "On site" notes). It refuses banned phrasing. `{bg}` tags in the prose are kept for tracking and never rendered.
-- **Artworks:** `artwork-pages/*.md` are hand-written above a marker line; `scripts/artwork_pages_build.py` regenerates photos, audio and notes below it.
-- Run order and inputs are in `scripts/README.md`.
+- **Buildings:** `buildings-pages/<number>-<slug>/description.md` (lead, Architect, Building, Context) and `on-site.md` (walking notes). Passages shared by several buildings are in `buildings-pages/shared/` and pulled in with `{{include: name}}`.
+- **Essays:** `essays/<key>.md`, the shared period and type essays; `buildings.csv` says which appear on each building.
+- **Artworks:** `artwork-pages/<id>.md`, footnoted with `[^source_id]`.
+- Citations are source ids (`{id}` in building prose) looked up in `sources.csv`. `{bg}` tags mark background knowledge and are never rendered. Formats are in "Content sources" in the top-level README.
 
 ### 3. Photo library
 
 One list of every photo the site shows: the `photos` table in Cloudflare D1 (`backend/schema.sql`).
 
-- **Curated** rows (Commons, Flickr) are imported from the page Markdown by `scripts/photos_seed.py`, with stable ids. Images stay hotlinked from their source.
+- **Curated** rows (Commons, Flickr) are imported from `photos/curated.csv` by `scripts/photos_seed.py`, with stable ids. Images stay hotlinked from their source.
 - **Visitor** rows arrive through the upload form, with files in R2, and are published when approved.
 - `GET /library.json` on the Worker returns approved rows with public columns only. `photos/library.json` in the repo is a snapshot of the same format, used when no backend is reachable.
 - `scripts/photos_backup.py` and `photos_restore.py` (shared code in `photolib.py`) copy the library to and from a folder through the `wrangler` CLI.
@@ -123,7 +122,7 @@ A single Python script (needs only the `markdown` package). It:
 
 1. Copies `site/static/` to `_site/assets/`, with a content hash on asset URLs for cache busting.
 2. Loads the photo library: `PHOTO_LIBRARY` env, else `<upload_endpoint>/library.json`, else `photos/library.json`.
-3. Parses each building and artwork Markdown page (sections, glance table, citations, figures) and renders it into a shared HTML template, with citation colours for primary, secondary and further reading, tinted photos, a small map, nearby art, a "Collect stamp" block and the "Add a photo" form.
+3. Assembles each building page from its folder, shared passages, essays and CSV row, numbering citations from `sources.csv`, and each artwork page from its Markdown file and CSV row; checks for unknown ids and banned phrasing; then renders it into a shared HTML template, with citation colours for primary, secondary and further reading, tinted photos, a small map, nearby art, a "Collect stamp" block and the "Add a photo" form.
 4. Writes the home page, `/map/`, building and artwork lists, `/tour/` and `/about/`.
 5. Writes `assets/map-data.json` (markers and outlines) and `assets/subjects.json` (each subject's position, accepted photo radius, description and reference photos, which the Worker reads).
 6. Scores each page (specific prose words, photos, named architect) so the home page can pick "Selected buildings" and "Selected artworks" from the richest pages.
@@ -177,8 +176,8 @@ The research scripts are run by hand and their outputs committed; CI runs only `
 
 | Area | Used |
 |---|---|
-| Content and data | Markdown, JSON, CSV, GeoJSON |
-| Build and data scripts | Python 3 (`markdown`; `numpy`, `shapely` for geodata), poppler `pdftotext` for the tour map |
+| Content and data | Markdown, CSV, GeoJSON, JSON (photo library) |
+| Build and data scripts | Python 3 (`markdown`; `numpy`, `shapely` for OSM footprints) |
 | Front end | HTML, CSS, vanilla JavaScript, Leaflet, exifr, OpenStreetMap tiles, Quicksand (OFL) |
 | Hosting | GitHub Pages, GitHub Actions |
 | Backend | Cloudflare Workers (TypeScript), D1, R2, Images, Access; Wrangler; Node.js 22.12+ |
@@ -188,5 +187,5 @@ The research scripts are run by hand and their outputs committed; CI runs only `
 ## Things to know
 
 - **Circular link between site and Worker.** The build reads the library from the Worker, and the Worker reads `subjects.json` from the built site. Each falls back sensibly (snapshot file; cached copy), so neither blocks the other.
-- **Generated files are committed.** Edit prose in `scripts/prose_*.py` or above the marker in `artwork-pages/*.md`, never in `pages/*.md`, then rerun the scripts and the build.
+- **No generated content is committed.** Every page is assembled at build time from the Markdown and CSV sources, so each fact is edited in one place.
 - **Editorial rules** for public pages are in the top-level README.

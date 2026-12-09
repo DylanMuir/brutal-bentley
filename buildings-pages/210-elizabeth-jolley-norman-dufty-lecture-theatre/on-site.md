@@ -1,0 +1,3 @@
+**Finding it.** Building 210 lies just south of Building 201 and west of Building 204, on Rob Riley Walk, with the Mallokup cafe's outdoor seating (mapped as the Vege Patch seating) on its south side {osm}. OpenStreetMap maps four parts, including the Elizabeth Jolley and Norman Dufty lecture theatres and Mallokup {osm}.
+
+**What to look at.** There are two entrances at different levels, a reflection of the slope: an upper entrance to the Elizabeth Jolley Lecture Theatre, and a lower entrance beside Mallokup, which was under renovation in December 2023 {photos}. A plaque honours Elizabeth Jolley {photos}. Liam Dee's mural Campus Current (2016) is between this building and Building 213 {artworks-json}.

@@ -1,6 +1,6 @@
 # Website
 
-`site/build.py` turns the content in this repo into a static website in `_site/`. It reads `pages/`, `artwork-pages/`, `buildings.json`, `artworks.json`, `footprints-osm.geojson` and the photo library (live from the backend, else `photos/library.json`; see "Photo library" in the top-level README) and never writes to them, so rebuild after the content scripts run.
+`site/build.py` turns the content in this repo into a static website in `_site/`. It reads the prose in `buildings-pages/`, `essays/` and `artwork-pages/`, the tables `buildings.csv`, `artworks.csv` and `sources.csv` (see "Content sources" in the top-level README), `footprints-osm.geojson` and the photo library (live from the backend, else `photos/library.json`; see "Photo library" in the top-level README) and never writes to them.
 
 ```bash
 python3 -m pip install -r requirements.txt
@@ -16,7 +16,7 @@ To try photo uploads against a local photo backend, build with `UPLOAD_ENDPOINT=
 
 | Path | What it is |
 |---|---|
-| `build.py` | The generator: page templates, markdown parsing, citation flags, the "richest pages" score |
+| `build.py` | The generator: assembles each page from its sources (includes, essays, numbered citations), page templates, citation flags, the "richest pages" score |
 | `config.json` | Site name and the photo upload endpoint (`null` until the backend exists) |
 | `static/style.css` | All styling |
 | `static/map.js` | Campus map (home and `/map/`) and the small map on each tour page |

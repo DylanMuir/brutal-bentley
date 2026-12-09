@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Import the curated photos (openly licensed photos found online) from the page content into the
-photo library.
+"""Import the curated photos (openly licensed photos found online) into the photo library.
 
-Curated photos are written into the page Markdown by the content scripts: on building pages the
-figure under the title and the "Further photographs" section of pages/*.md, on artwork pages the
-"Photographs" list of artwork-pages/*.md. This script turns them into library rows
-(origin 'curated', bucket 'approved'), keeping title, credit, licence, licence link, source page
-and image link, and gives each a stable id so a rerun updates rather than duplicates.
+Curated photos are listed in photos/curated.csv, one row per photo: kind (building or artwork),
+subject (building number or artwork id), position on the page (0 = hero), title, alt text,
+caption (the credit line shown on building pages), credit, licence, licence link, image link,
+source page, match (artworks: confirmed, probable or possible) and a research note (never shown).
+This script turns them into library rows (origin 'curated', bucket 'approved') and gives each a
+stable id from kind, subject and image link, so a rerun updates rather than duplicates.
 
     python3 scripts/photos_seed.py                  # update the snapshot photos/library.json
     python3 scripts/photos_seed.py --push --local   # ...and the local database (npm run dev)
@@ -18,6 +18,7 @@ Curated rows that are no longer in the page content are removed (from the snapsh
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import re
 import sys
@@ -27,19 +28,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from photolib import (LICENCE_URLS, ROOT, SNAPSHOT, Wrangler, die, now_iso, read_library, sort_key,  # noqa: E402
                       sql_value, upsert_sql, which_npx, write_library, public_row, schema_columns)
 
-IMG_CAPTION = re.compile(r"!\[(?P<alt>[^\]]*)\]\((?P<url>[^)]+)\)\s*\n\s*\n\*(?P<cap>.+?)\*\s*(?:\n|$)", re.S)
-BUILDING_CREDIT = re.compile(
-    r"^(?P<title>.*?)\.\s*Photo: (?P<by>.+?), (?P<lic>[^,]+), via \[(?P<site>[^\]]+)\]\((?P<page>[^)]+)\)\.?\s*$", re.S)
-PHOTO_LINE = re.compile(
-    r"^- \*\*(?P<name>.+?)\*\*\.\s*Photograph by (?P<by>.+?)\.\s*Licence: \[(?P<lic>[^\]]+)\]\((?P<licurl>[^)]+)\)\.\s*"
-    r"Source: \[photo page\]\((?P<page>[^)]+)\); \[image file\]\((?P<img>[^)]+)\)\.\s*Match: \*(?P<match>\w+)\*\.?\s*(?P<note>.*)$",
-    re.M,
-)
-
-
-def split_sections(text: str):
-    parts = re.split(r"^## (.+)$", text, flags=re.M)
-    return parts[0], {parts[i].strip(): parts[i + 1] for i in range(1, len(parts), 2)}
+CURATED = ROOT / "photos" / "curated.csv"
+COLUMNS = ["kind", "subject", "position", "title", "alt", "caption", "credit", "licence", "licence_url", "image_url",
+           "source_url", "match", "note"]
 
 
 def base_url(url: str) -> str:
@@ -50,50 +41,20 @@ def photo_id(kind: str, subject: str, url: str) -> str:
     return "c-" + hashlib.sha1(f"{kind}:{subject}:{base_url(url)}".encode()).hexdigest()[:12]
 
 
-def building_rows() -> list[dict]:
+def curated_rows() -> list[dict]:
+    """Read photos/curated.csv: one row per curated photo, ordered by position within each page (0 = hero)."""
     rows = []
-    for path in sorted((ROOT / "pages").glob("*.md")):
-        if path.name == "README.md":
-            continue
-        text = path.read_text()
-        num = path.stem.split("-", 1)[0]
-        h1 = re.search(r"^# (.+)$", text, re.M)
-        pre, sec = split_sections(text[h1.end():] if h1 else text)
-        figs = [m.groupdict() for m in IMG_CAPTION.finditer(pre)]
-        figs += [m.groupdict() for m in IMG_CAPTION.finditer(sec.get("Further photographs", ""))]
-        for pos, f in enumerate(figs):
-            cap = f["cap"].strip()
-            m = BUILDING_CREDIT.match(cap)
-            if not m:
-                print(f"warning: {path.name}: credit line not understood, kept as caption only: {cap[:80]}", file=sys.stderr)
-            g = m.groupdict() if m else {}
-            lic = g.get("lic")
-            rows.append({
-                "id": photo_id("building", num, f["url"]), "origin": "curated", "bucket": "approved",
-                "kind": "building", "subject": num, "position": pos,
-                "title": g.get("title"), "alt": f["alt"], "caption": cap, "credit": g.get("by"),
-                "licence": lic, "licence_url": LICENCE_URLS.get(lic or ""),
-                "image_url": base_url(f["url"]), "source_url": g.get("page"),
-            })
-    return rows
-
-
-def artwork_rows() -> list[dict]:
-    rows = []
-    for path in sorted((ROOT / "artwork-pages").glob("*.md")):
-        if path.name == "README.md":
-            continue
-        text = re.sub(r"<!--.*?-->", "", path.read_text(), flags=re.S)
-        _, sec = split_sections(text)
-        for pos, m in enumerate(PHOTO_LINE.finditer(sec.get("Photographs", ""))):
-            g = m.groupdict()
-            rows.append({
-                "id": photo_id("artwork", path.stem, g["img"]), "origin": "curated", "bucket": "approved",
-                "kind": "artwork", "subject": path.stem, "position": pos,
-                "title": g["name"], "alt": None, "caption": None, "credit": g["by"],
-                "licence": g["lic"], "licence_url": g["licurl"], "image_url": g["img"], "source_url": g["page"],
-                "match": g["match"], "note": g["note"].strip() or None,
-            })
+    with open(CURATED, newline="") as f:
+        for line, r in enumerate(csv.DictReader(f), start=2):
+            r = {k: (v if v != "" else None) for k, v in r.items()}
+            missing = [k for k in ("kind", "subject", "image_url") if not r.get(k)]
+            if missing or r["kind"] not in ("building", "artwork"):
+                die(f"photos/curated.csv line {line}: needs kind (building or artwork), subject and image_url")
+            r["position"] = int(r["position"]) if r.get("position") else 0
+            if r["kind"] == "building" and not r.get("licence_url"):
+                r["licence_url"] = LICENCE_URLS.get(r.get("licence") or "")
+            r.update({"id": photo_id(r["kind"], r["subject"], r["image_url"]), "origin": "curated", "bucket": "approved"})
+            rows.append(r)
     return rows
 
 
@@ -107,10 +68,10 @@ def main() -> None:
     args = ap.parse_args()
 
     stamp = now_iso()
-    curated = building_rows() + artwork_rows()
+    curated = curated_rows()
     ids = [r["id"] for r in curated]
     if not curated:
-        die("no curated photos found in pages/ or artwork-pages/; stopping rather than removing them all")
+        die("no curated photos found in photos/curated.csv; stopping rather than removing them all")
     if len(ids) != len(set(ids)):
         die("two curated photos got the same id")
     for r in curated:

@@ -1,0 +1,3 @@
+**Finding it.** The School of Population Health occupies a long, narrow block, about 106 by 38 metres and four levels, running north to south on the western side of the 400s group, on Jackson Avenue {osm}. The Guild precinct is about 8 metres to the south {osm}.
+
+**What to look at.** Seen from Building 408, it has red brick blocks with terracotta hipped roofs, a tall glazed bay lighting a stair hall, panels of metal louvres, and blind brick walls with shallow recessed arches {photos}. A steel lattice mast rises from the roof {photos}. A curving elevated walkway with stainless steel handrails and a light steel canopy links Building 408 to the upper level of 400, and walking it gives a good close view of the brickwork {photos}.

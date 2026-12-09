@@ -1,0 +1,7 @@
+**Finding it.** Building 401 forms the north-eastern edge of Atkinson Forum, one of the main outdoor rooms of the campus {osm}. The Japanese Garden is in the courtyard on its north side, and two sculptures stand on the forum side: Leon Kalamaras's Three Figures at the south-west corner and Edoardo Tresoldi's (H)EARTH, a transparent wire-mesh form built around a living tree, on the south side {artworks-json}{osm}.
+
+**What to look at.** From the forum, the building is a long, low concrete-framed range of two and three storeys with continuous bands of glazing {photos}. Over the windows, a row of slim, white-painted metal sunshades is set at an angle, and thin vertical rods drop from the roof edge {photos}. Beside the building, a terrace of grassed steps with brick risers forms an outdoor amphitheatre facing the forum, next to a broad flight of brick stairs between board-marked concrete walls {photos}.
+
+**The entrance.** The front entrance is reached by going down: a circular sunken court paved in brick, beneath a footbridge with a steel mesh balustrade, with stairs descending into it {photos}. The sequence of descending stair, sunken court and bridge overhead is a typical WAIT-era way of handling the sloping site {photos}{bg}.
+
+**Details.** The bronze plaque, on board-marked concrete, records the opening by the Minister for Education, T.D. Evans, on Friday 17 November 1972 {plaques}{photos}. The Japanese Garden is dated to 1972 by Curtin's Hidden Treasures map, the same year {artworks-json}.

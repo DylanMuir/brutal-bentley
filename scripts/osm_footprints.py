@@ -4,7 +4,7 @@ Usage: python scripts/osm_footprints.py [INPUT.osm] [OUTPUT.geojson]
 
 INPUT.osm is an OSM XML extract of the campus. If omitted, it is downloaded
 from the OSM API (bbox below). OUTPUT defaults to footprints-osm.geojson at the
-repo root. Reads buildings.json from the repo root.
+repo root. Reads buildings.csv from the repo root.
 """
 import json,re,collections,sys,os,urllib.request,urllib.error,http.client,time
 import xml.etree.ElementTree as ET
@@ -57,7 +57,8 @@ for rid,(mem,t) in rels.items():
     if 'building' in t and t.get('type')=='multipolygon':
         p=relpoly(mem)
         if not p.is_empty: items.append(('relation',rid,t,None,p))
-L=json.load(open(os.path.join(ROOT,'buildings.json')));L=L['buildings'] if isinstance(L,dict) else L
+import csv
+L=list(csv.DictReader(open(os.path.join(ROOT,'buildings.csv'),newline='')))
 listed={str(e['number']).upper():e['name'] for e in L}
 NUM=re.compile(r'^(?:B\.|Building\s+)?(S?\d{3}[A-Z]?\d?|S\d{2})\b',re.I)
 def num_from(s):

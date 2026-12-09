@@ -1,0 +1,5 @@
+**Finding it.** The stadium lies at the north-western corner of the campus, north of University Boulevard and UniLodge Twin Dolphin Hall {osm}. OpenStreetMap maps two pitches, Perth Hockey Stadium and Perth Hockey 2, laid out end to end over more than 200 metres {osm}.
+
+**What to look at.** The main pitch is a bright blue synthetic surface ringed by grass embankments that serve as informal terraces {photos}. On one side a grandstand of green seats sits under a light, low-pitched roof, with a floodlight gantry mounted on top, and further floodlight towers stand around the pitch {photos}. The administration building and grandstand are low, so the trees beyond remain the backdrop {photos}.
+
+**Viewpoints.** One of the best views is from above, from Twin Dolphin Hall across the road, which looks down on the whole blue pitch framed by pines {photos}. At ground level, the grass bank at the opposite side gives a frontal view of the grandstand, best in low morning light {photos}. The administration building has a terracotta tile roof and common brick walls {buildings-json}.

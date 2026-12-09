@@ -1,0 +1,5 @@
+**Finding it.** Building 153 sits in the tight space between the Business School buildings (402 and 407) and the School of Nursing (405), each about 10 metres away {osm}. OpenStreetMap labels it a substation with a roof garden, and maps the roof as the "153 Roof Green Space" {osm}.
+
+**What to look at.** This is a utility building treated as a small piece of landscape architecture. Its plan has softly rounded corners, and its walls are panels of perforated metal patterned with loose, swirling lines {photos}. At night the panels are lit from behind in green, so the pattern glows against the dark {photos}. The flat roof is a raised terrace, reached by steps and ringed by a stainless steel balustrade, and "153 Substation" is lettered on the fascia {photos}{osm}.
+
+**Viewpoints.** Stand on the herringbone brick plaza around it to see the substation against the white tower of Building 402 behind {photos}. The Sculpture Garden, with David Jones's Mardarburdar Alignment II, is about 40 metres to the west {artworks-json}{osm}.
