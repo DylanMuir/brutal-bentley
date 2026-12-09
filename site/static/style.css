@@ -246,6 +246,17 @@ li.src-secondary .src-n { color: var(--secondary); }
 .k-a { background: var(--accent); border-radius: 50%; }
 .selected { margin-bottom: 7rem; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 3rem 2rem; }
+/* Home "Selected" grids: 4 across; too narrow for 4 -> 3 across with the 4th hidden (never a lone 4th on a second row); 2-column width -> all 4 as 2x2. */
+.selected { container-type: inline-size; }
+.selected .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@container (max-width: 74rem) {
+  .selected .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .selected .cards > :nth-child(n+4) { display: none; }
+}
+@container (max-width: 55rem) {
+  .selected .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .selected .cards > :nth-child(n+4) { display: block; }
+}
 .card { text-decoration: none; display: block; }
 .card .img { aspect-ratio: 3 / 4; overflow: hidden; margin-bottom: 1rem; }
 .card .img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
