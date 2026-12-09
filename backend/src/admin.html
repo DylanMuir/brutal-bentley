@@ -4,23 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Photo review | Brutal Bentley</title>
+<title>Brutal Bentley photo review</title>
 <style>
   :root { --paper:#f5f3ee; --ink:#111; --grey:#6d6a64; --rule:#d8d4cb; --accent:#c2431f; --ok:#1f6b33;
-          --sans:"Helvetica Neue",Helvetica,Arial,sans-serif; }
+          --sans:"Helvetica Neue", Helvetica, "Nimbus Sans", "Liberation Sans", Arial, sans-serif; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font:400 15px/1.45 var(--sans); }
+  body { margin:0; background:var(--paper); color:var(--ink); font:400 1.0625rem/1.45 var(--sans); }
   header { padding: 1.5rem 2rem 0; }
-  .usage { margin: 0 0 .75rem; font-size: .85rem; color: #666; }
+  .usage { margin: 0 0 .75rem; font-size: .875rem; color: #666; }
   .usage.warn { color: #b00; }
-  h1 { font-weight:900; letter-spacing:-.05em; font-size:clamp(3rem,9vw,8rem); line-height:.85; margin:0 0 1.5rem -.06em; white-space:nowrap; }
+  h1 { font-weight:900; letter-spacing:-.05em; font-size:clamp(3.2rem,10.5vw,12rem); line-height:.85; margin:0 0 1.5rem -.06em; }
+  .site-link { display:inline-block; margin:0 0 1rem; font-weight:700; font-size:.875rem; color:var(--ink); text-decoration:none; }
+  .site-link:hover { text-decoration:underline; }
   nav.tabs { display:flex; flex-wrap:wrap; gap:0; border-bottom:2px solid var(--ink); }
-  nav.tabs button { font:700 14px var(--sans); background:none; border:0; padding:.8rem 1.1rem; cursor:pointer; border-bottom:4px solid transparent; margin-bottom:-2px; }
+  nav.tabs button { font:700 .875rem var(--sans); background:none; border:0; padding:.8rem 1.1rem; cursor:pointer; border-bottom:4px solid transparent; margin-bottom:-2px; }
   nav.tabs button.on { border-color:var(--ink); }
-  nav.tabs .n { display:inline-block; min-width:1.6em; margin-left:.35rem; padding:0 .35em; border-radius:1em; background:var(--ink); color:var(--paper); font-size:12px; text-align:center; }
+  nav.tabs .n { display:inline-block; min-width:1.6em; margin-left:.35rem; padding:0 .35em; border-radius:1em; background:var(--ink); color:var(--paper); font-size:.75rem; text-align:center; }
   .bar { display:flex; gap:.6rem; align-items:center; padding:1rem 2rem; position:sticky; top:0; background:var(--paper); z-index:5; border-bottom:1px solid var(--rule); flex-wrap:wrap; }
   .bar .sel { margin-right:auto; color:var(--grey); }
-  button.act { font:700 13px var(--sans); padding:.55rem .9rem; border:2px solid var(--ink); background:var(--ink); color:var(--paper); cursor:pointer; }
+  button.act { font:700 .875rem var(--sans); padding:.55rem .9rem; border:2px solid var(--ink); background:var(--ink); color:var(--paper); cursor:pointer; }
   button.act.ghost { background:transparent; color:var(--ink); }
   button.act.warn { background:transparent; color:var(--accent); border-color:var(--accent); }
   button.act:disabled { opacity:.35; cursor:default; }
@@ -31,41 +33,42 @@
   .card .ph img { width:100%; height:100%; object-fit:cover; display:block; }
   .card .pick { position:absolute; top:.6rem; left:.6rem; width:22px; height:22px; }
   .card .body { padding:.9rem 1rem 1rem; display:flex; flex-direction:column; gap:.35rem; flex:1; }
-  .card h3 { margin:0; font-size:17px; font-weight:800; letter-spacing:-.01em; line-height:1.2; }
+  .card h3 { margin:0; font-size:1.3rem; font-weight:900; letter-spacing:-.01em; line-height:1.2; }
   .card h3 a { color:inherit; }
-  .meta { color:var(--grey); font-size:13px; }
+  .meta { color:var(--grey); font-size:.875rem; }
   .geo.far { color:var(--accent); font-weight:700; }
   .geo.ok { color:var(--ok); font-weight:700; }
-  .claude { font-size:13px; border-left:3px solid var(--ink); padding:.3rem .6rem; background:var(--paper); }
+  .claude { font-size:.875rem; border-left:3px solid var(--ink); padding:.3rem .6rem; background:var(--paper); }
   .claude.pass { border-color:var(--ok); }
   .claude.fail { border-color:var(--accent); }
-  .cls { font-size:13px; display:flex; flex-wrap:wrap; gap:.3rem .6rem; align-items:center; }
-  .cls select { font:13px var(--sans); }
+  .cls { font-size:.875rem; display:flex; flex-wrap:wrap; gap:.3rem .6rem; align-items:center; }
+  .cls select { font:.875rem var(--sans); }
   .cls .hi { color:var(--ok); font-weight:700; }
   .cls .lo { color:var(--grey); }
   .refs { display:flex; gap:4px; margin-top:.2rem; }
   .refs img { width:56px; height:42px; object-fit:cover; }
   .btns { display:flex; gap:.4rem; flex-wrap:wrap; margin-top:auto; padding-top:.6rem; }
-  .empty { grid-column:1/-1; color:var(--grey); font-size:18px; padding:3rem 0; }
+  .empty { grid-column:1/-1; color:var(--grey); font-size:1.3rem; padding:3rem 0; }
   .busy { opacity:.5; pointer-events:none; }
   dialog { border:0; padding:0; max-width:95vw; max-height:95vh; background:#000; }
   dialog img { max-width:95vw; max-height:90vh; display:block; }
-  dialog a { color:#fff; display:block; padding:.5rem; font-size:13px; }
+  dialog a { color:#fff; display:block; padding:.5rem; font-size:.875rem; }
   .help { padding:0 2rem; color:var(--grey); max-width:60rem; }
   #debug { background:var(--paper); color:var(--ink); width:min(56rem,95vw); padding:1.5rem 2rem; }
-  #debug h2 { font-weight:900; letter-spacing:-.03em; font-size:2rem; margin:0 0 .5rem; }
+  #debug h2 { font-weight:900; letter-spacing:-.03em; font-size:1.6rem; margin:0 0 .5rem; }
   #debug h4 { margin:1.2rem 0 .3rem; }
-  #debug pre { background:#fff; border:1px solid var(--rule); padding:.6rem .8rem; white-space:pre-wrap; word-break:break-all; font-size:12.5px; margin:.3rem 0; }
+  #debug pre { background:#fff; border:1px solid var(--rule); padding:.6rem .8rem; white-space:pre-wrap; word-break:break-all; font-size:.75rem; margin:.3rem 0; }
   #debug .row { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; }
   #debug .imgs { display:flex; gap:.6rem; flex-wrap:wrap; }
-  #debug .imgs a { color:var(--ink); font-size:12px; text-align:center; text-decoration:none; }
+  #debug .imgs a { color:var(--ink); font-size:.75rem; text-align:center; text-decoration:none; }
   #debug .imgs img { width:110px; height:82px; object-fit:cover; display:block; }
   #debug a.x { color:var(--ink); display:inline; padding:0; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Photo review</h1>
+  <a class="site-link" id="site-link" href="/">&larr; Brutal Bentley site</a>
+  <h1>Brutal Bentley photo review</h1>
   <p class="usage" id="usage"></p>
   <nav class="tabs" id="tabs"></nav>
 </header>
@@ -84,6 +87,7 @@
 <dialog id="zoom"><img alt=""><a target="_blank" rel="noopener">Open original file</a></dialog>
 <script>
 const SITE = "__SITE_URL__".replace(/\/?$/, "/");
+document.getElementById("site-link").href = SITE;
 const TABS = [
   ["queue", "Queue", "New photos taken within range of their building, or with no location. Include them straight away, or ask Claude to compare them with the page's existing photos."],
   ["geolocate_fail", "Geolocate fail", "Photos whose location puts them further from the building than expected. Check them yourself or send them to Claude."],
@@ -278,7 +282,7 @@ async function debug(id) {
     <h4>2. Or paste into Claude Desktop</h4>
     <p class="meta">Save or drag in these images in this order, then paste the prompt. Desktop adds its own instructions and does not enforce the answer format, so expect close but not identical results.</p>
     <div class="imgs">${imgs.map((c, i) => { const u = `data:${c.source.media_type};base64,${c.source.data}`; return `<a href="${u}" download="${esc(b.image_names[i])}"><img src="${u}" alt="">${esc(b.image_names[i])}</a>`; }).join("")}</div>
-    <div class="row" style="margin-top:.8rem"><button class="act" data-copy="">Copy prompt</button>${local ? "" : `<a class="act ghost x" style="padding:.55rem .9rem;border:2px solid var(--ink);font:700 13px var(--sans)" href="/admin/api/photos/${id}/debug?download=1">Download bundle</a>`}<span style="flex:1"></span><button class="act ghost" data-close>Close</button></div>
+    <div class="row" style="margin-top:.8rem"><button class="act" data-copy="">Copy prompt</button>${local ? "" : `<a class="act ghost x" style="padding:.55rem .9rem;border:2px solid var(--ink);font:700 .875rem var(--sans)" href="/admin/api/photos/${id}/debug?download=1">Download bundle</a>`}<span style="flex:1"></span><button class="act ghost" data-close>Close</button></div>
     <details><summary class="meta">Show prompt</summary><pre>${esc(b.prompt_markdown)}</pre></details>`;
 }
 async function copy(btn, s) {

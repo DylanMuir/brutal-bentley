@@ -1121,7 +1121,7 @@ def write_home(bpages, apages, map_counts):
             "tints": TINTS}
     body = f"""
 <section class="home-hero">
-  <h1 class="bleed giant">Bentley<br>Built</h1>
+  <h1 class="bleed giant">Brutal<br>Bentley</h1>
   <p class="home-lede">A walking guide to the architecture of Curtin University's Bentley campus: {map_counts[0]} buildings, from the off-form concrete of the 1960s Western Australian Institute of Technology to the glass and timber of today, and {map_counts[1]} works of public art and gardens between them.</p>
 </section>
 <section class="home-map">
