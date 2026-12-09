@@ -183,3 +183,16 @@ Still to do in the dashboard or CLI (Dylan):
 4. R2 `bentley-photos`: confirm public access (r2.dev and custom domains) is off.
 5. Optional: create a Turnstile widget and follow `backend/README.md`, "Turnstile".
 6. Anthropic: a monthly spend limit on the workspace that holds the API key. Cloudflare: a $1 budget alert.
+
+## Rescan (9 December 2026, evening)
+
+Rescanned at `3896cfb`, two commits after the fixes (`1f6a68d` type scale, home hero and admin page tidy; `3896cfb` murals 29 to 31 become stamp-tour stops). No new findings.
+
+- **Changes since the fixes.** Only `backend/src/admin.html` changed on the Worker side: a new title, CSS sizes, and a "Brutal Bentley site" link whose `href` is set from `SITE_URL` (configuration, not visitor input). `src/index.ts`, `access.ts`, `claude.ts`, `wrangler.toml` and `.github/workflows/` are unchanged. Site changes are content, CSS and tour logic in `site/build.py` and `map.js`; murals still refuse uploads (`uploads: false` in `subjects.json`).
+- **Secrets.** The two new commits and the working tree hold no keys, tokens, deploy-hook URLs or `.dev.vars`/`.wrangler` files.
+- **Build output.** A fresh build has no executable inline `<script>` (only `application/json` data blocks), no `on*=` attributes, no `javascript:` links and no iframes or embeds. External scripts are only Leaflet 1.9.4 on unpkg, with SRI. `_headers` carries the CSP and hardening headers.
+- **Dependencies.** `npm audit` on `backend/package-lock.json`: 0 vulnerabilities.
+- **Live Worker** (checked in a browser on the Mac): it runs the fixed code. `/photos` with a malformed subject returns 400 "Unknown page" (new behaviour), JSON responses carry the `default-src 'none'` CSP (the browser blocked fetches from that page because of it), and `/admin/api/counts` redirects to the Cloudflare Access login, so the Access application covers `admin/*`.
+- **Live site.** `https://brutal-bentley.pages.dev/` could not be loaded from the Mac's browser or from this environment, so the deployed `_headers` were not checked. If the Pages project is live, open the site and confirm in the browser's developer tools (Network, the page, Response headers) that `Content-Security-Policy` is present.
+
+The open dashboard steps under "Status" still apply; none of them can be checked from here.
