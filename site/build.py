@@ -15,7 +15,7 @@ Sources (see "Content sources" in the top-level README):
   essays/*.md                       context essays, attached to buildings by the essays column of buildings.csv
   artwork-pages/*.md                prose for each artwork
   buildings.csv, artworks.csv       tabular data (names, dates, architects, artists, positions)
-  sources.csv                       every cited source: {id} in building prose, [^id] in artwork prose
+  sources.csv                       every cited source, cited as [^id] in all prose
   footprints-osm.geojson            building outlines
   the photo library                 see load_library
 Nothing in the repo is written; only the output folder.
@@ -495,7 +495,8 @@ BUILDING_PAGES = ROOT / "buildings-pages"
 ARTWORK_PAGES = ROOT / "artwork-pages"
 ESSAYS = ROOT / "essays"
 INCLUDE = re.compile(r"\{\{include:\s*([a-z0-9-]+)\s*\}\}")
-TOKEN = re.compile(r"((?:\{[a-z0-9-]+\})+)")
+REFS = re.compile(r"((?:\[\^[A-Za-z0-9_-]+\])+)")  # a run of citations such as [^a][^b]
+SOURCE_HEADS = (("Primary sources", "primary"), ("Secondary sources", "secondary"), ("Further reading", "further"))
 ISSUES: list[str] = []  # style problems in the prose; reported at the end of the build
 
 
@@ -564,6 +565,43 @@ def load_essays() -> dict:
     return out
 
 
+def number_citations(text: str, order: list, sources: dict, where: str) -> str:
+    """Replace runs of [^id] references with numbered [n, m] markers, numbering sources by first use.
+
+    [^bg] marks background knowledge or inference: tracked in the source, never shown."""
+    def rep(m):
+        labels = []
+        for i in re.findall(r"\[\^([A-Za-z0-9_-]+)\]", m.group(1)):
+            if i == "bg":
+                continue
+            if i not in sources:
+                sys.exit(f"error: {where}: unknown source id [^{i}] (add it to sources.csv)")
+            if i not in order:
+                order.append(i)
+            lab = str(order.index(i) + 1)
+            if lab not in labels:
+                labels.append(lab)
+        return ("[" + ", ".join(labels) + "]") if labels else ""
+    out = REFS.sub(rep, text)
+    out = re.sub(r" +\[", " [", out)
+    return re.sub(r" +([.,;:])", r"\1", out)
+
+
+def sources_markdown(order: list, sources: dict) -> list:
+    """The numbered sources list, grouped by kind, as Markdown lines for parse_sources()."""
+    L = []
+    for head, kind in SOURCE_HEADS:
+        ids = [i for i in order if sources[i]["kind"] == kind]
+        if not ids:
+            continue
+        L.append(f"**{head}**\n")
+        for i in ids:
+            s = sources[i]
+            L.append(f"- [{order.index(i) + 1}] " + (f"[{s['title']}]({s['url']})" if s["url"] else s["title"]))
+        L.append("")
+    return L
+
+
 def building_markdown(b: dict, folder: Path, sources: dict, essays: dict) -> str:
     """Assemble one building's page, as Markdown with numbered citations, from its source files."""
     where = f"buildings-pages/{folder.name}"
@@ -577,26 +615,8 @@ def building_markdown(b: dict, folder: Path, sources: dict, essays: dict) -> str
         sys.exit(f"error: {where}/description.md: unknown sections {sorted(unknown)} (use Architect, Building, Context)")
     order: list = []
 
-    def cite_ids(text):
-        def rep(m):
-            labels = []
-            for i in re.findall(r"\{([a-z0-9-]+)\}", m.group(1)):
-                if i == "bg":
-                    continue  # background or inference: tracked in the source, not shown
-                if i not in sources:
-                    sys.exit(f"error: {where}: unknown source id {{{i}}} (add it to sources.csv)")
-                if i not in order:
-                    order.append(i)
-                lab = str(order.index(i) + 1)
-                if lab not in labels:
-                    labels.append(lab)
-            return ("[" + ", ".join(labels) + "]") if labels else ""
-        out = TOKEN.sub(rep, text)
-        out = re.sub(r" +\[", " [", out)
-        return re.sub(r" +([.,;:])", r"\1", out)
-
     def paras(text):
-        return "\n\n".join(cite_ids(x.strip()) for x in text.split("\n\n") if x.strip())
+        return "\n\n".join(number_citations(x.strip(), order, sources, where) for x in text.split("\n\n") if x.strip())
 
     n, name = b["number"], b["name"]
     L = [f"# {name}\n" if name.lower().startswith("building") else f"# Building {n}: {name}\n"]
@@ -639,23 +659,17 @@ def building_markdown(b: dict, folder: Path, sources: dict, essays: dict) -> str
         L.append(f"### {title}\n")
         L.append(paras(body) + "\n")
     L.append("## Sources\n")
-    for head, kind in (("Primary sources", "primary"), ("Secondary sources", "secondary"), ("Further reading", "further")):
-        ids = [i for i in order if sources[i]["kind"] == kind]
-        if not ids:
-            continue
-        L.append(f"**{head}**\n")
-        for i in ids:
-            s = sources[i]
-            L.append(f"- [{order.index(i) + 1}] " + (f"[{s['title']}]({s['url']})" if s["url"] else s["title"]))
-        L.append("")
+    L += sources_markdown(order, sources)
     L.append("**Notes.** Numbers in square brackets refer to the sources above. "
              "Photographs are from Wikimedia Commons under the licences shown. "
              "Distances and directions in the \"On site\" notes are approximate. "
              "The context essays under \"Architectural and historical context\" are shared by all buildings of the same period or type.\n")
     text = "\n".join(L)
     check_style(text, where)
-    if "{" in text or "}" in text:
+    if re.search(r"[{}]", INCLUDE.sub("", text)):
         ISSUES.append(f"{where}: unresolved brace")
+    if "[^" in text:
+        ISSUES.append(f"{where}: unresolved citation")
     return text
 
 
@@ -664,19 +678,16 @@ ART_NOTES_INTRO = ("Primary sources are those published by Curtin University, th
 
 
 def artwork_markdown(a: dict, path: Path, sources: dict) -> str:
-    """One artwork's page as Markdown: title from artworks.csv, prose from its file, footnotes from sources.csv."""
+    """One artwork's page as Markdown: title from artworks.csv, prose from its file with numbered citations,
+    and a Sources section built from sources.csv, as on building pages."""
     where = f"artwork-pages/{path.name}"
     body = path.read_text().rstrip()
     check_style(body, where)
-    keys = list(dict.fromkeys(re.findall(r"\[\^([A-Za-z0-9_-]+)\]", body)))
-    unknown = [k for k in keys if k not in sources]
-    if unknown:
-        sys.exit(f"error: {where}: unknown source ids {unknown} (add them to sources.csv)")
-    out = [f"# {a['title']}", "", body, "", "## Notes", "", ART_NOTES_INTRO, ""]
-    for k in keys:
-        s = sources[k]
-        link = f" <{s['url']}>" if s["url"] else ""
-        out.append(f"[^{k}]: {s['title']}.{link} *{'Primary' if s['kind'] == 'primary' else 'Secondary'} source.*")
+    order: list = []
+    body = number_citations(body, order, sources, where)
+    if "[^" in body:
+        ISSUES.append(f"{where}: unresolved citation")
+    out = [f"# {a['title']}", "", body, "", "## Sources", ""] + sources_markdown(order, sources)
     return "\n".join(out) + "\n"
 
 
@@ -900,27 +911,20 @@ def build_artworks(art_data, buildings_pages, sources):
         rest = re.sub(r"<!--.*?-->", "", rest, flags=re.S)
         pre, secs = split_sections(rest)
         sec = {h: b for h, b in secs}
-        notes = sec.pop("Notes", "")
+        src_html, kinds = parse_sources(sec.pop("Sources", ""))
         photos_md = sec.pop("Photographs", "")
         listen = sec.pop("Listen", "")
-        defs = "\n".join(l for l in notes.splitlines() if l.startswith("[^"))
-        notes_intro = "\n".join(l for l in notes.splitlines() if not l.startswith("[^")).strip()
-        kinds = {}
-        for l in defs.splitlines():
-            m = re.match(r"\[\^([^\]]+)\]:", l)
-            if m:
-                kinds[m.group(1)] = "secondary" if "Secondary source" in l else "primary"
         curated, visitors = library_photos("artwork", aid)
         photos = [{"name": ph.get("title") or "Photograph", "by": ph.get("credit") or "unknown",
                    "lic": ph.get("licence") or "licence unknown", "licurl": ph.get("licence_url") or "",
                    "page": ph.get("source_url") or ph["url"], "img": ph["url"], "match": ph.get("match") or "possible"}
                   for ph in curated]
-        # Notes, Photographs and Listen are drawn by write_artwork in their own sections.
+        # Sources, Photographs and Listen are drawn by write_artwork in their own sections.
         prose_secs = [(h, b) for h, b in secs if h in sec and b.strip()]
         specific = sum(words(b) for _, b in prose_secs) + words(pre)
         score = specific + 150 * min(len(photos) + len(visitors), 3)
-        pages.append({"id": aid, "title": title, "a": a, "pre": pre.strip(), "secs": prose_secs, "defs": defs,
-                      "notes_intro": notes_intro, "photos": photos, "visitors": visitors, "listen": listen.strip(), "kinds": kinds,
+        pages.append({"id": aid, "title": title, "a": a, "pre": pre.strip(), "secs": prose_secs, "src_html": src_html,
+                      "photos": photos, "visitors": visitors, "listen": listen.strip(), "kinds": kinds,
                       "score": score, "specific_words": specific})
     for p in pages:
         write_artwork(p, buildings_pages)
@@ -963,17 +967,8 @@ def write_artwork(p, bpages):
   {f'<p class="hero-cap">{credit(hero)}{" <span class=tinted-note>Shown tinted.</span>" if can_tint(hero) else ""}</p>' if hero else ''}
 </section>""")
 
-    body_md = p["pre"] + "\n\n" + "\n\n".join(f"## {h}\n\n{b}" for h, b in p["secs"]) + "\n\n" + p["defs"]
-    body_html = md(body_md)
-    for fid, kind in p["kinds"].items():
-        body_html = body_html.replace(f'href="#fn:{fid}"', f'href="#fn:{fid}" data-k="{kind}"')
-    # Turn the footnote list into the sources section.
-    fn = ""
-    m = re.search(r'<div class="footnote">.*</div>\s*$', body_html, re.S)
-    if m:
-        fn = m.group(0)
-        body_html = body_html[: m.start()]
-        fn = re.sub(r"<li id=\"fn:([^\"]+)\"", lambda mm: f'<li id="fn:{mm.group(1)}" class="src-{p["kinds"].get(mm.group(1), "primary")}"', fn)
+    body_md = p["pre"] + "\n\n" + "\n\n".join(f"## {h}\n\n{b}" for h, b in p["secs"])
+    body_html = md(cite(body_md, p["kinds"]))
     pre_html, _, rest_html = body_html.partition("<h2")
     rest_html = "<h2" + rest_html if rest_html else ""
     # Map long section names to short display heads.
@@ -1027,10 +1022,10 @@ def write_artwork(p, bpages):
                      "artist's work, so only the artist can license it.</p></div></section>")
     else:
         parts.append(upload_block("artwork", p["id"], p["title"], lat, lon, 120.0))
-    intro = md(p["notes_intro"]) if p["notes_intro"] else ""
-    parts.append(f'<section class="sources-sec art-sources"><h2 class="bleed-h">Sources</h2>{intro}{fn}'
+    further = ' <span class="c c-further">3</span> further reading' if "further" in p["kinds"].values() else ""
+    parts.append(f'<section class="sources-sec art-sources"><h2 class="bleed-h">Sources</h2>{md(ART_NOTES_INTRO)}{p["src_html"]}'
                  '<p class="legend"><span class="c c-primary">1</span> primary source '
-                 '<span class="c c-secondary">2</span> secondary source</p></section>')
+                 f'<span class="c c-secondary">2</span> secondary source{further}</p></section>')
 
     parts.append(visitor_json(p["visitors"]))
     html_out = page(f"{p['title']} | {SITE_NAME}", "\n".join(parts), 2,

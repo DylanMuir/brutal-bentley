@@ -6,4 +6,4 @@ Building 605 houses Curtin's Financial Services in Technology Park Bentley.
 
 ## Building
 
-The building houses the University's Financial Services {buildings-json}.
+The building houses the University's Financial Services [^buildings-json].

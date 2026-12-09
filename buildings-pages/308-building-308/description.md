@@ -6,4 +6,4 @@ Building 308 is a teaching building in the science precinct off Hayman Road.
 
 ## Building
 
-The building is used for teaching {buildings-json}.
+The building is used for teaching [^buildings-json].

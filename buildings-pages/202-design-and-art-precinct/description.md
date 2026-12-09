@@ -6,7 +6,7 @@ Building 202 is the centrepiece of the Design and Art Precinct, rebuilt in 2019-
 
 ## Building
 
-{{include: design-art-precinct-building}} The remodelled eastern end has a new front entrance facing the Creative Quarter {photos}.
+{{include: design-art-precinct-building}} The remodelled eastern end has a new front entrance facing the Creative Quarter [^photos].
 
 ## Context
 

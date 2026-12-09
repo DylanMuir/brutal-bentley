@@ -1,1 +1,1 @@
-**Finding it.** Building 154 stands near the north-eastern corner of the Bentley campus, between Koorliny Way and Hayman Road, about 30 metres north-east of Building 408 {osm}. Its footprint is about 40 by 34 metres {osm}.
+**Finding it.** Building 154 stands near the north-eastern corner of the Bentley campus, between Koorliny Way and Hayman Road, about 30 metres north-east of Building 408 [^osm]. Its footprint is about 40 by 34 metres [^osm].

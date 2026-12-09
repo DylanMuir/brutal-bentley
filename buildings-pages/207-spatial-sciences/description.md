@@ -6,4 +6,4 @@ Building 207 houses spatial sciences within the engineering precinct.
 
 ## Building
 
-The building houses Spatial Sciences, the discipline of surveying, geodesy and geographic information science {buildings-json}{bg}.
+The building houses Spatial Sciences, the discipline of surveying, geodesy and geographic information science [^buildings-json][^bg].

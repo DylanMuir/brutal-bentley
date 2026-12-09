@@ -6,4 +6,4 @@ Building 209 houses teaching for the Faculty of Humanities.
 
 ## Building
 
-The building houses humanities teaching {buildings-json}.
+The building houses humanities teaching [^buildings-json].

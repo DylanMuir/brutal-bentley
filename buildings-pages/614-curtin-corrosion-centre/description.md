@@ -6,4 +6,4 @@ Building 614 houses the Curtin Corrosion Centre in Technology Park Bentley.
 
 ## Building
 
-The building houses the Curtin Corrosion Centre, which researches the corrosion of materials in industry {buildings-json}{bg}.
+The building houses the Curtin Corrosion Centre, which researches the corrosion of materials in industry [^buildings-json][^bg].

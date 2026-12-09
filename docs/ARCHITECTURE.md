@@ -104,8 +104,8 @@ flowchart LR
 
 - **Buildings:** `buildings-pages/<number>-<slug>/description.md` (lead, Architect, Building, Context) and `on-site.md` (walking notes). Passages shared by several buildings are in `buildings-pages/shared/` and pulled in with `{{include: name}}`.
 - **Essays:** `essays/<key>.md`, the shared period and type essays; `buildings.csv` says which appear on each building.
-- **Artworks:** `artwork-pages/<id>.md`, footnoted with `[^source_id]`.
-- Citations are source ids (`{id}` in building prose) looked up in `sources.csv`. `{bg}` tags mark background knowledge and are never rendered. Formats are in "Content sources" in the top-level README.
+- **Artworks:** `artwork-pages/<id>.md`.
+- All prose cites with Markdown footnote references, `[^source-id]`, looked up in `sources.csv`; the build numbers them by first use and lists the sources by kind, the same way on building and artwork pages. `[^bg]` marks background knowledge and is never rendered. Formats are in "Content sources" in the top-level README.
 
 ### 3. Photo library
 

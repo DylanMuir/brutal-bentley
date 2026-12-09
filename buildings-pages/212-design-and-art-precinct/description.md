@@ -6,7 +6,7 @@ Building 212 completes the Design and Art Precinct, a group of 1970s studio buil
 
 ## Building
 
-{{include: design-art-precinct-building}} Building 212 stands behind Building 202, with a side entrance in brick {photos}.
+{{include: design-art-precinct-building}} Building 212 stands behind Building 202, with a side entrance in brick [^photos].
 
 ## Context
 

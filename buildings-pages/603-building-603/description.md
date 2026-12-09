@@ -6,4 +6,4 @@ Building 603 is a Curtin-occupied building in Technology Park Bentley.
 
 ## Building
 
-It is one of the Technology Park buildings occupied by Curtin {buildings-json}.
+It is one of the Technology Park buildings occupied by Curtin [^buildings-json].

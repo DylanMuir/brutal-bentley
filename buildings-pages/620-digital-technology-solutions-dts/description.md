@@ -6,4 +6,4 @@ Building 620 houses part of Digital and Technology Solutions, Curtin's IT servic
 
 ## Building
 
-The building is used by Digital and Technology Solutions {buildings-json}.
+The building is used by Digital and Technology Solutions [^buildings-json].

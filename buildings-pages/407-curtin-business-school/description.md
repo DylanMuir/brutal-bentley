@@ -6,4 +6,4 @@ Building 407 is part of the Curtin Business School group.
 
 ## Building
 
-The building houses teaching for the Curtin Business School {buildings-json}.
+The building houses teaching for the Curtin Business School [^buildings-json].

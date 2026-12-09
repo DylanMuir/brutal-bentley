@@ -6,4 +6,4 @@ Building 501 houses the School of Education.
 
 ## Building
 
-The building houses teaching for the School of Education {buildings-json}.
+The building houses teaching for the School of Education [^buildings-json].

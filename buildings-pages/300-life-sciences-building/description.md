@@ -6,4 +6,4 @@ The Life Sciences Building stands on Hayman Road at the eastern edge of the scie
 
 ## Building
 
-The building houses teaching and laboratories for the life sciences {buildings-json}.
+The building houses teaching and laboratories for the life sciences [^buildings-json].

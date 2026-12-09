@@ -25,7 +25,7 @@ Last updated 8 December 2026.
 | Map (`/map/`) | Full-screen campus map; "Near me" (tab bar) centres it on your location |
 | Buildings, Artworks | Full lists of all 99 buildings and 30 artworks and gardens |
 | Building pages | Lead, at a glance, architect, building, "On site: what to look for", architectural and historical context essays, photographs, a small map, nearby art, photo upload, numbered sources |
-| Artwork pages | Lead, at a glance, the work, the artist (gardens: the garden, designers and custodians), Curtin's audio description, map, photo upload (not for murals), footnoted sources |
+| Artwork pages | Lead, at a glance, the work, the artist (gardens: the garden, designers and custodians), Curtin's audio description, map, photo upload (not for murals), numbered sources |
 | Tour (`/tour/`) | Stamp-collecting tour (below) |
 | About | How sources are marked, photo credits, fonts, visitor photo terms, the tour cookie |
 
@@ -88,7 +88,7 @@ All prose is Markdown and all tables are CSV. `site/build.py` assembles every pa
 | `research-sources.csv` | Sources and images found while compiling `buildings.csv` and `artworks.csv`, tagged primary or not (not shown on the site) |
 | `photos/curated.csv` | Curated photos (Commons, Flickr); see [Photo library](#photo-library) |
 
-**Citations.** Building prose cites with `{source-id}`, artwork prose with Markdown footnotes `[^source_id]`; both look the id up in `sources.csv`. Building citations are numbered by first use and listed by kind; artwork footnotes are listed in order of use. `{bg}` marks background knowledge or inference: kept for tracking, never shown.
+**Citations.** All prose (buildings, shared passages, essays and artworks) cites with Markdown footnote references, `[^source-id]`, placed where the citation belongs (several in a row, as in `[^a][^b]`, make one citation). The build looks each id up in `sources.csv`, numbers sources by first use on the page, draws them as `[1, 2]` markers and lists them under Sources, grouped by kind. Do not write footnote definitions: the build makes the Sources list. `[^bg]` marks background knowledge or inference: kept for tracking, never shown.
 
 **Checks.** The build stops on an unknown source id, include, essay, building or artwork, and warns about em or en dashes and banned phrasing.
 
@@ -149,7 +149,7 @@ Everything rendered on the website is client-facing. Research notes belong in th
 
 - No researcher-facing text on any page: no source conflicts, coverage gaps, "not confirmed" or "unverified" notes, suggestions to contact Curtin Archives or the John Curtin Gallery, or remarks about what was or was not found. Where a fact is unknown, leave it out (empty table rows and empty architect sections are dropped). Where sources conflict, use the best primary source and log the conflict below.
 - Ordinary hedges that a visitor can read ("probably designed by the PWD", "a visitor's guide describes...") are fine.
-- `{bg}` in the prose sources marks background knowledge or inference. It is kept in the Markdown for tracking and is not rendered.
+- `[^bg]` in the prose sources marks background knowledge or inference. It is kept in the Markdown for tracking and is not rendered.
 - Keep citations, footnotes and photo credits.
 - No em-dashes; no "is not X. It is Y" or "Not because" phrasing (the build warns about these). Say "Bentley campus", never "Main campus".
 
@@ -217,7 +217,7 @@ Moved here from the public pages on 7 December 2026. The best single lead for bu
 
 ### Background statements
 
-Statements tagged `{bg}` in `buildings-pages/` and `essays/` (170) come from general knowledge or inference, mostly in the period essays and a few biographical details. Five "further reading" titles were cited but not consulted: Apperly, Irving and Reynolds (1989), Banham (1966), Frampton (1983), Venturi (1966), Jencks (1977).
+Statements tagged `[^bg]` in `buildings-pages/` and `essays/` (170) come from general knowledge or inference, mostly in the period essays and a few biographical details. Five "further reading" titles were cited but not consulted: Apperly, Irving and Reynolds (1989), Banham (1966), Frampton (1983), Venturi (1966), Jencks (1977).
 
 ### Not searched
 

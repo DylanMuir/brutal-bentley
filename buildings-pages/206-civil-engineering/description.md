@@ -6,4 +6,4 @@ Building 206 houses civil engineering.
 
 ## Building
 
-The building houses teaching and laboratories for civil engineering {buildings-json}. It is built in the red brick of the engineering group {photos}.
+The building houses teaching and laboratories for civil engineering [^buildings-json]. It is built in the red brick of the engineering group [^photos].

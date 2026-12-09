@@ -6,4 +6,4 @@ Building 400 houses the Curtin School of Population Health.
 
 ## Building
 
-The building houses the Curtin School of Population Health {buildings-json}.
+The building houses the Curtin School of Population Health [^buildings-json].

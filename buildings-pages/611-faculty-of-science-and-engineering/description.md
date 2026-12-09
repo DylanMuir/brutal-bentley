@@ -6,4 +6,4 @@ Building 611 is a Technology Park building occupied by Curtin's Faculty of Scien
 
 ## Building
 
-The building is one of several in Technology Park Bentley used by the Faculty of Science and Engineering {buildings-json}.
+The building is one of several in Technology Park Bentley used by the Faculty of Science and Engineering [^buildings-json].
