@@ -722,10 +722,6 @@ def building_markdown(b: dict, folder: Path, sources: dict, essays: dict) -> str
         L.append(paras(body) + "\n")
     L.append("## Sources\n")
     L += sources_markdown(order, sources)
-    L.append("**Notes.** Numbers in square brackets refer to the sources above. "
-             "Photographs are from Wikimedia Commons under the licences shown. "
-             "Distances and directions in the \"On site\" notes are approximate. "
-             "The context essays under \"Architectural and historical context\" are shared by all buildings of the same period or type.\n")
     text = "\n".join(L)
     check_style(text, where)
     if re.search(r"[{}]", INCLUDE.sub("", text)):
@@ -1084,7 +1080,7 @@ def write_artwork(p, bpages):
         # A photo of a mural copies the muralist's work, which a visitor cannot license to us
         # (Copyright Act 1968 s65 covers sculptures in public places, not murals).
         parts.append('<section class="upload-closed" id="photos"><h2 class="bleed-h">Photos</h2><div class="upload-inner">'
-                     '<p class="upload-lede">We do not take visitor photos of murals. A photograph of a mural reproduces the '
+                     '<p class="upload-lede upload-note">We do not accept visitor photos of murals. A photograph of a mural reproduces the '
                      "artist's work, so only the artist can license it.</p></div></section>")
     else:
         parts.append(upload_block("artwork", p["id"], p["title"], lat, lon, 120.0))

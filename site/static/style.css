@@ -22,7 +22,7 @@
   --sans: "Helvetica Neue", Helvetica, "Nimbus Sans", "Liberation Sans", Arial, sans-serif;
   /* Building numbers. Curtin's signs use Curtin Sansa Soft Pro, a commercial typeface;
      Quicksand (SIL OFL) is a free stand-in with soft, rounded numerals. */
-  --hero: clamp(5rem, 31.23vw, 36.61rem);  /* home hero and footer word */
+  --hero: clamp(5.125rem, 32.01vw, 37.53rem);  /* home hero and footer word */
   --sign: "Bentley Sign", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
@@ -204,6 +204,7 @@ li.src-secondary .src-n { color: var(--secondary); }
 .upload, .upload-closed { margin: 0 0 8rem; }
 .upload-inner { margin-left: 50%; max-width: var(--measure); }
 .upload-lede { font-size: 1.3rem; line-height: 1.35; }
+.upload-lede.upload-note { font-size: 1.0625rem; line-height: 1.6; }
 .upload-pick { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0; }
 .btn { display: inline-block; cursor: pointer; background: var(--ink); color: var(--paper); border: 2px solid var(--ink);
        font: 700 1.0625rem var(--sans); padding: .85rem 1.4rem; border-radius: 0; }
