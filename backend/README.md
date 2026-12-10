@@ -84,7 +84,7 @@ UPLOAD_ENDPOINT=http://localhost:8787 python3 site/build.py
 python3 -m http.server -d _site 8000
 ```
 
-`UPLOAD_ENDPOINT` points this one build at the local Worker without changing `site/config.json`. Build again without it before you commit or push, or just let Cloudflare Pages build the real site.
+`UPLOAD_ENDPOINT` points this one build at the local Worker without changing `site/config.json`. Build again without it before you commit or push, or just let Workers Builds build the real site.
 
 ### 5. Send a photo
 
@@ -155,7 +155,7 @@ The second command prints a block containing `database_id = "..."`. Copy that ID
 
 ### 4. Tell it where the site is
 
-In `wrangler.toml`, set `SITE_URL` to the published site's address, with the trailing slash. For the Cloudflare Pages site that is `https://brutal-bentley.pages.dev/` (or its custom domain); see "Deploying to Cloudflare Pages" in the top-level README. The Worker reads `assets/subjects.json` from there, and accepts uploads only from that origin.
+In `wrangler.toml`, set `SITE_URL` to the published site's address, with the trailing slash. For the live site that is `https://bentley.dylan-muir.com/`; see "Deploying with Workers Builds" in the top-level README. The Worker reads `assets/subjects.json` from there, and accepts uploads only from that origin.
 
 ### 5. Create the table
 
@@ -205,7 +205,7 @@ Now `<address>/admin` sends you to a Cloudflare login page, which emails you a o
 
 ### 9. Switch uploads on in the site
 
-In `site/config.json`, set `upload_endpoint` to the Worker's address, with no trailing slash, then commit and push. Cloudflare Pages rebuilds the site, and the tour pages show the upload form's send button and any approved photos.
+In `site/config.json`, set `upload_endpoint` to the Worker's address, with no trailing slash, then commit and push. Workers Builds rebuilds the site, and the tour pages show the upload form's send button and any approved photos.
 
 ### Day to day
 
@@ -232,7 +232,7 @@ The code is `site/static/photos.js`.
 
 Optional, and recommended once the site is public. Cloudflare Turnstile is free and asks most visitors nothing ([Turnstile](https://developers.cloudflare.com/turnstile/get-started/)).
 
-1. In the dashboard, **Turnstile > Add widget**: name `Brutal Bentley uploads`, hostname `brutal-bentley.pages.dev` (and any custom domain), mode **Managed**. Copy the **site key** and the **secret key**.
+1. In the dashboard, **Turnstile > Add widget**: name `Brutal Bentley uploads`, hostname `bentley.dylan-muir.com`, mode **Managed**. Copy the **site key** and the **secret key**.
 2. Put the site key in `site/config.json` as `"turnstile_sitekey"` and push, so the upload form shows the widget.
 3. Once that build is live: `npx wrangler secret put TURNSTILE_SECRET` and paste the secret key. From then on the Worker refuses uploads without a valid token (HTTP 403), and checks that it was solved on the site's hostname.
 

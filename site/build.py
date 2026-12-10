@@ -251,7 +251,7 @@ LEAFLET_HEAD = (
 # ------------------------------------------------------------ security headers
 
 def write_headers():
-    """_headers for Cloudflare Pages (developers.cloudflare.com/pages/configuration/headers/): a Content
+    """_headers for the site Worker's static assets (developers.cloudflare.com/workers/static-assets/headers/): a Content
     Security Policy and the usual hardening headers on every page. The pages run no inline JavaScript
     (page data sits in <script type="application/json"> blocks), so scripts come only from this site,
     Leaflet's pinned copy on unpkg and Cloudflare Turnstile. Inline styles stay allowed: the pages use
@@ -284,9 +284,9 @@ def write_headers():
         "  Referrer-Policy: strict-origin-when-cross-origin",
         "  Permissions-Policy: camera=(self), geolocation=(self), microphone=(), payment=(), usb=()",
         "  Cross-Origin-Opener-Policy: same-origin",
-        # Keep preview deployments (<hash>.<project>.pages.dev) out of search results; Cloudflare's example.
-        # The production <project>.pages.dev address stays indexable while it is the site's only address.
-        "https://:version.:project.pages.dev/*",
+        # The site's address is the custom domain bentley.dylan-muir.com. Keep its workers.dev address
+        # (<worker>.<account>.workers.dev) out of search results; Cloudflare's example.
+        "https://:worker.:subdomain.workers.dev/*",
         "  X-Robots-Tag: noindex",
     ]
     (OUT / "_headers").write_text("\n".join(rules) + "\n")

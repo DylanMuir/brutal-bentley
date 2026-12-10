@@ -196,3 +196,13 @@ Rescanned at `3896cfb`, two commits after the fixes (`1f6a68d` type scale, home 
 - **Live site.** `https://brutal-bentley.pages.dev/` could not be loaded from the Mac's browser or from this environment, so the deployed `_headers` were not checked. If the Pages project is live, open the site and confirm in the browser's developer tools (Network, the page, Response headers) that `Content-Security-Policy` is present.
 
 The open dashboard steps under "Status" still apply; none of them can be checked from here.
+
+## Hosting change (10 December 2026)
+
+Cloudflare no longer offers separate Pages projects, so the site is now the static-assets Worker `brutal-bentley` at `https://bentley.dylan-muir.com/` (custom domain), deployed by Workers Builds; the photo Worker gets its own Workers Builds project (see "Deploying with Workers Builds" in the README). What that changes in this review:
+
+- **Security headers.** Workers static assets read the same `_headers` file ([static assets headers](https://developers.cloudflare.com/workers/static-assets/headers/)). The site Worker has no script, so every response gets them. The two `pages.dev` `X-Robots-Tag` rules are replaced by one for `*.workers.dev`, so search engines index only the custom domain.
+- **Previews** (replaces the Pages access-policy step above). `wrangler.jsonc` and `backend/wrangler.toml` set `preview_urls = false`, and preview builds are off in both projects, so no branch or version gets a public address.
+- **`SITE_URL`** now names `https://bentley.dylan-muir.com/`, which the upload origin check and CORS need. Before this it still named `brutal-bentley.pages.dev`, so uploads from the live site were refused (fail closed).
+- **Turnstile.** If a widget exists, its hostname list must be `bentley.dylan-muir.com`.
+- **CI.** The daily workflow is now `daily-rebuild.yml`, unchanged apart from the secret name (`CF_DEPLOY_HOOK`, a Workers Builds deploy hook). The backend build applies D1 migrations with the build's API token, which needs D1 edit access and nothing more.

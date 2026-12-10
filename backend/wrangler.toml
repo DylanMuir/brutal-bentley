@@ -21,7 +21,7 @@ crons = ["30 18 * * *"]
 
 [vars]
 # Where the static site lives (for CORS and for assets/subjects.json).
-SITE_URL = "https://brutal-bentley.pages.dev/"
+SITE_URL = "https://bentley.dylan-muir.com/"
 # Cloudflare Access: your team domain and the Application Audience (AUD) tag of
 # the Access application that protects /admin. Admin is closed until both are set.
 ACCESS_TEAM_DOMAIN = "https://jolly-firefly-cbab.cloudflareaccess.com"

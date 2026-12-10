@@ -29,7 +29,7 @@ To try photo uploads against a local photo backend, build with `UPLOAD_ENDPOINT=
 
 ## Notes
 
-- **Deploy.** Cloudflare Pages builds and publishes on every push to `main` (build command `pip install "markdown==3.11.4" && python site/build.py _site`, output `_site`); setup is in "Deploying to Cloudflare Pages" in the top-level README. All links are relative, so it works at any address or path.
+- **Deploy.** Cloudflare Workers Builds builds and deploys on every push to `main` (build command `pip install "markdown==3.11.4" && python site/build.py _site`, deploy `npx wrangler deploy`, which serves `_site` as set in the root `wrangler.jsonc`); setup is in "Deploying with Workers Builds" in the top-level README. All links are relative, so it works at any address or path.
 - **Selected pages.** Each page gets a score: words of building-specific prose (shared context essays excluded), plus 120 per photo (up to 4) and 200 if the architect is named. The home page draws 4 at random from the top quarter of buildings with photos and the top half of artworks.
 - **Citations.** Numbered references are drawn as black (primary), outlined red (secondary) or grey (further reading). Artwork pages use the same scheme. `[^bg]` markers and other research notes are never shown; see "Editorial rules for public pages" in the top-level README.
 - **Images.** Photographs come from the photo library. Curated ones are hotlinked from Wikimedia Commons and Flickr; visitor photos are served by the backend. Images under a No Derivatives licence are never tinted; tinted ones say "Shown tinted" in the credit.
