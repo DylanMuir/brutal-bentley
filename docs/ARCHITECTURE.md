@@ -174,9 +174,9 @@ A Cloudflare Worker in TypeScript, deployed with Wrangler. Nothing runs until it
 
 | What | Where | How |
 |---|---|---|
-| Static site | Worker `brutal-bentley` (static assets only), Workers Builds from the private repo | Config `wrangler.jsonc` (assets `_site`). Build command `pip install "markdown==3.11.4" && python site/build.py _site`, deploy `npx wrangler deploy`, build variable `SKIP_DEPENDENCY_INSTALL=1`, watch paths exclude `backend/*`. Setup in "Deploying with Workers Builds" in the top-level README |
+| Static site | Worker `brutal-bentley` (static assets only), Workers Builds from the private repo | Config `wrangler.toml` (assets `_site`; `workers.dev` and preview URLs off, so the custom domain `bentley.dylan-muir.com` is the only address). Build command `pip install "markdown==3.11.4" && python site/build.py _site`, deploy `npx wrangler deploy`, build variable `SKIP_DEPENDENCY_INSTALL=1`, watch paths exclude `backend/*`. Workers Logs on. Setup in "Deploying with Workers Builds" in the top-level README |
 | Triggers | Workers Builds, GitHub Actions | Each push to `main` builds and deploys whichever Worker's watch paths it touches; preview builds are off. `.github/workflows/daily-rebuild.yml` POSTs the site Worker's deploy hook (secret `CF_DEPLOY_HOOK`) daily at 19:00 UTC (3 am Perth) so newly approved photos are built in without a push |
-| Photo backend | Worker `brutal-bentley-photos`, Workers Builds (root directory `backend`) | Deploy `npx wrangler d1 migrations apply bentley-photos --remote && npx wrangler deploy`, watch paths `backend/*`; `npm run deploy` by hand still works. Secrets `ANTHROPIC_API_KEY`, `IP_SALT` |
+| Photo backend | Worker `brutal-bentley-photos`, Workers Builds (root directory `backend`) | Deploy `npx wrangler d1 migrations apply bentley-photos --remote && npx wrangler deploy`, watch paths `backend/*`; Workers Logs on; `npm run deploy` by hand still works. Secrets `ANTHROPIC_API_KEY`, `IP_SALT` |
 
 The research scripts are run by hand and their outputs committed; the site build runs only `site/build.py`.
 

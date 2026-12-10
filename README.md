@@ -78,13 +78,13 @@ Cloudflare no longer offers separate Pages projects in the dashboard, so the sit
 | | Site | Photo backend |
 |---|---|---|
 | Worker | `brutal-bentley` | `brutal-bentley-photos` |
-| Config | `wrangler.jsonc` (repo root) | `backend/wrangler.toml` |
+| Config | `wrangler.toml` (repo root) | `backend/wrangler.toml` |
 | Root directory | (blank, the repo root) | `backend` |
 | Build command | `pip install "markdown==3.11.4" && python site/build.py _site` | (blank) |
 | Deploy command | `npx wrangler deploy` | `npx wrangler d1 migrations apply bentley-photos --remote && npx wrangler deploy` |
 | Build watch paths | include `*`, exclude `backend/*` | include `backend/*` |
 | Preview builds | off | off |
-| Address | `https://bentley.dylan-muir.com/` (custom domain; also `https://brutal-bentley.dylan-personal-b09.workers.dev/`, marked noindex) | `https://brutal-bentley-photos.dylan-personal-b09.workers.dev/` |
+| Address | `https://bentley.dylan-muir.com/` (custom domain only; `workers.dev` off) | `https://brutal-bentley-photos.dylan-personal-b09.workers.dev/` |
 
 **One-time setup** (Cloudflare dashboard, **Workers & Pages**):
 
@@ -97,11 +97,13 @@ From then on a new migration is just a new numbered file in `backend/migrations/
 
 **Security headers.** The build writes `_site/_headers` (`write_headers()` in `site/build.py`). The site Worker has no script, so every response is a static asset and gets these headers: a Content-Security-Policy (scripts only from the site itself, Leaflet's pinned copy on unpkg and Cloudflare Turnstile; no inline JavaScript), `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy` ([Cloudflare: static assets headers](https://developers.cloudflare.com/workers/static-assets/headers/)). Headers do not apply to responses a Worker script builds, so if the site Worker ever gains a script, set them there. If you add a script, image host or API, add it to the CSP. Page data reaches the scripts as `<script type="application/json">` blocks read by `site/static/site.js`. The security review is `docs/SECURITY-REVIEW.md`.
 
+**Logs.** Both configs turn on Workers Logs (`[observability]`, every request, invocation logs on), viewable in each Worker's **Observability** tab and kept 7 days ([Cloudflare: Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/)). The site Worker has no script, and the docs don't say whether pure static-asset requests are logged, so expect little there.
+
 **Previews.** Both Workers set `preview_urls = false` and have preview builds turned off, so no branch or version gets a public address. If previews are ever turned on, they are public unless protected with Cloudflare Access, and uploads would not work from them, since the backend accepts uploads only from `SITE_URL` ([Cloudflare: previews](https://developers.cloudflare.com/workers/previews/)).
 
 **Daily rebuild.** In the site Worker, **Settings > Builds > Deploy Hooks**, create a hook (name `daily`, branch `main`). POSTing to its URL starts a build; it needs no other authentication, so treat it as a secret ([Cloudflare: deploy hooks](https://developers.cloudflare.com/workers/ci-cd/builds/deploy-hooks/)). Save it in GitHub as the repository secret `CF_DEPLOY_HOOK`; `.github/workflows/daily-rebuild.yml` POSTs to it every day at 3 am Perth time, and on demand from the Actions tab. To rebuild by hand: `curl -X POST "<hook URL>"`.
 
-**Custom domain.** The site's address is `bentley.dylan-muir.com`, a custom domain on the `brutal-bentley` Worker. Uploads work only from there: the backend's `SITE_URL` names it, and the backend refuses uploads from any other origin, including the site's `workers.dev` address. If the address ever changes, `SITE_URL` in `backend/wrangler.toml` in the same push, so the backend accepts uploads from the new address and reads `assets/subjects.json` from it.
+**Custom domain.** The site's address is `bentley.dylan-muir.com`, a custom domain on the `brutal-bentley` Worker. Uploads work only from there: the backend's `SITE_URL` names it, and the backend refuses uploads from any other origin. The site's `workers.dev` address is off (`workers_dev = false` in `wrangler.toml`), so the custom domain must stay attached to the Worker (**Settings > Domains & Routes**): attach it before the first deploy with this setting, or the site has no address. If the address ever changes, change `SITE_URL` in `backend/wrangler.toml` in the same push, so the backend accepts uploads from the new address and reads `assets/subjects.json` from it.
 
 **Notes.**
 - Removing the GitHub App's access stops new builds; the last deployment stays online.

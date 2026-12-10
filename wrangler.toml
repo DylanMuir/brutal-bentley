@@ -1,0 +1,29 @@
+# The site Worker: serves the static site built into _site/ by site/build.py. No Worker script,
+# only static assets, so _site/_headers applies to every response
+# (developers.cloudflare.com/workers/static-assets/headers/).
+# Workers Builds (connected to this repo) runs, from the repo root:
+#   build:  pip install "markdown==3.11.4" && python site/build.py _site
+#   deploy: npx wrangler deploy
+# The photo backend in backend/ is a separate Worker with its own wrangler.toml and its own
+# Workers Builds project (root directory backend/). See README "Deploy".
+name = "brutal-bentley"
+compatibility_date = "2026-12-01"
+
+# The site's only address is the custom domain bentley.dylan-muir.com, attached to this Worker
+# in the dashboard (Settings > Domains & Routes). Attach it before deploying with this off, or
+# the site has no address at all.
+workers_dev = false
+# Preview URLs would give every uploaded version its own public address; nothing here needs them.
+preview_urls = false
+
+[assets]
+directory = "./_site"
+
+# Workers Logs (developers.cloudflare.com/workers/observability/logs/workers-logs/): every
+# request is logged (head_sampling_rate 1), kept 7 days, viewable under Observability.
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+invocation_logs = true

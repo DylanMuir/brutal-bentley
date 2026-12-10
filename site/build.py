@@ -284,10 +284,8 @@ def write_headers():
         "  Referrer-Policy: strict-origin-when-cross-origin",
         "  Permissions-Policy: camera=(self), geolocation=(self), microphone=(), payment=(), usb=()",
         "  Cross-Origin-Opener-Policy: same-origin",
-        # The site's address is the custom domain bentley.dylan-muir.com. Keep its workers.dev address
-        # (<worker>.<account>.workers.dev) out of search results; Cloudflare's example.
-        "https://:worker.:subdomain.workers.dev/*",
-        "  X-Robots-Tag: noindex",
+        # No noindex rule: the site's only address is bentley.dylan-muir.com; its workers.dev address
+        # and preview URLs are off (wrangler.toml).
     ]
     (OUT / "_headers").write_text("\n".join(rules) + "\n")
 

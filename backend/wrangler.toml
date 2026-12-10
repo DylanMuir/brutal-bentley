@@ -15,6 +15,16 @@ rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
 workers_dev = true
 preview_urls = false
 
+# Workers Logs (developers.cloudflare.com/workers/observability/logs/workers-logs/): console output
+# and one invocation log per request, all requests (head_sampling_rate 1), kept 7 days. The Worker
+# logs only errors, Turnstile refusals and purge counts; keep secrets and raw IPs out of logs.
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+invocation_logs = true
+
 # Daily at 18:30 UTC (2:30 am Perth): delete the files of rejected and long-unreviewed photos (purge()).
 [triggers]
 crons = ["30 18 * * *"]
