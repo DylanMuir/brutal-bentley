@@ -225,6 +225,7 @@ Moved here from the public pages on 7 December 2026. The best single lead for bu
 ### Photographs and on-site notes
 
 - No openly licensed photograph found for 003, 004 (exterior; only the plaque), 107, 110, 125A, 127, 154, 155, 203, 405, 510 and most Technology Park buildings. Their appearance is not described.
+- Building 216 name: shown as "Engineering Pavilion" at Dylan's direction (10 Dec 2026). Curtin's campus map and access map v26.1 (Feb 2026) list 216 as "Lyn Beazley Academy" and 215 as "Engineering Pavilion"; TRCB calls 216 "Engineering Building 216"; OpenStreetMap labels 216 "Engineering Pavilion". 215 and 216 now share a name on the site; 215's name is unconfirmed.
 - Photos too low-resolution to describe materials: 210, 211, 212, 213, 216. The single photo of 206 does not show which parts are 206.
 - Kurrajong Village photos (114, 118, 128, 136) do not identify individual houses.
 - Photo licences for 420 and 433 are inferred from the Commons category (photographer's usual CC BY-SA 4.0); check before relying on them.
