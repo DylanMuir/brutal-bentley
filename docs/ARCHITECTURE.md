@@ -100,12 +100,12 @@ flowchart LR
 
 | File | Contents |
 |---|---|
-| `buildings.csv` | 99 buildings: number, name, use, zone, dates, architects, short "At a glance" values, which context essays to show, heritage, notes |
+| `buildings.csv` | 100 buildings: number, name, use, zone, dates, architects, short "At a glance" values, which context essays to show, heritage, notes |
 | `artworks.csv` | 31 artworks and gardens: tour numbers, type, artist, year, medium, location, coordinates, audio link, notes |
 | `sources.csv` | Every source cited on the site, by id, with kind (primary, secondary, further reading), title and URL |
 | `research-sources.csv` | Sources and images found while compiling the two tables above (not shown on the site) |
 | `photos/curated.csv` | Openly licensed photos from Commons and Flickr, imported into the photo library |
-| `footprints-osm.geojson` | 333 OpenStreetMap outlines matched to 96 buildings, made by `scripts/osm_footprints.py` (OSM API, shapely) |
+| `footprints-osm.geojson` | 333 OpenStreetMap outlines matched to 97 buildings, made by `scripts/osm_footprints.py` (OSM API, shapely) |
 
 ### 2. Prose (Markdown)
 

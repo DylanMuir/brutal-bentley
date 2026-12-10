@@ -23,7 +23,7 @@ Last updated 8 December 2026.
 |---|---|
 | Home | Campus map with buildings and artworks marked, plus four random "Selected buildings" and "Selected artworks", drawn on each visit from the richest pages only (see "Selected pages" in `site/README.md`) |
 | Map (`/map/`) | Full-screen campus map; "Near me" (tab bar) centres it on your location |
-| Buildings, Artworks | Full lists of all 99 buildings and 30 artworks and gardens |
+| Buildings, Artworks | Full lists of all 100 buildings and 31 artworks and gardens |
 | Building pages | Lead, at a glance, architect, building, "On site: what to look for", architectural and historical context essays, photographs, a small map, nearby art, photo upload, numbered sources |
 | Artwork pages | Lead, at a glance, the work, the artist (gardens: the garden, designers and custodians), Curtin's audio description, map, photo upload (not for murals), numbered sources |
 | Tour (`/tour/`) | Stamp-collecting tour (below) |
@@ -33,7 +33,7 @@ Design: large bold Helvetica headings bleeding off the page, lots of white space
 
 ### Stamp tour
 
-Visitors start a tour, then press "Collect stamp" on each building or artwork page. There are 130 stamps: 99 buildings and all 31 artworks. Each artwork has a site number (`num`): audio tour stops keep 1-25, Spiritual Garden is 26, the small WAIT logo by the Koi Pond 27, the large WAIT logo sculpture 28 and the three 2016 murals left off Curtin's 2026 tour 29-31 (Dylan, 9 Dec 2026: they are full tour stops on this site). Stamps show only a ring and the number: buildings a double ring in Bentley Sign, artworks a dotted ring in Helvetica, inked in the page's period colour.
+Visitors start a tour, then press "Collect stamp" on each building or artwork page. There are 131 stamps: 100 buildings and all 31 artworks. Each artwork has a site number (`num`): audio tour stops keep 1-25, Spiritual Garden is 26, the small WAIT logo by the Koi Pond 27, the large WAIT logo sculpture 28 and the three 2016 murals left off Curtin's 2026 tour 29-31 (Dylan, 9 Dec 2026: they are full tour stops on this site). Stamps show only a ring and the number: buildings a double ring in Bentley Sign, artworks a dotted ring in Helvetica, inked in the page's period colour.
 
 State is one cookie, `bb_tour` (`1|<start yyyymmdd>|<name>|<key>.<day base36>~...`, keys `b<number>` or `a<artwork id>`), set only when a tour starts. There is no backend and no location check (honour system). Code: `site/static/tour.js` and `collect_block`, `INKS` and `write_tour` in `site/build.py`.
 
@@ -176,7 +176,7 @@ Use `--local` instead of `--remote` for the database `npm run dev` uses. The scr
 
 ## Data and content
 
-**Buildings (`buildings.csv`).** 99 entries: 71 indexed Bentley campus buildings (4 in the Exchange precinct), 7 student residences, 6 unnamed map labels (117, 125A, 127, 153, 154, 155), B316 (under construction, due 2027) and 14 Curtin buildings in Technology Park. Numbers, names, uses and grid references are from the Curtin Perth Campus Map v26 (19 Jan 2026). Every research source (`research-sources.csv`) is tagged primary (Curtin, Curtin Archives, Curtin Properties, inHerit, plaques) or secondary (architects, builders, AIA, ArchitectureAU, Business News, Wikipedia). Sources searched: all Curtin Archives and 50 Years posts; every Curtin Properties project and news page; Curtin news; Curtin's history timeline (`sources/curtin-history-timeline.md`); inHerit (places 14873 whole campus, 27333 Perth Hockey Stadium, 03523, 02021 Technology Park; nothing on the State Register).
+**Buildings (`buildings.csv`).** 100 entries: 71 indexed Bentley campus buildings (4 in the Exchange precinct), the Yarning Circle (S51, added 10 Dec 2026 at Dylan's request), 7 student residences, 6 unnamed map labels (117, 125A, 127, 153, 154, 155), B316 (under construction, due 2027) and 14 Curtin buildings in Technology Park. Numbers, names, uses and grid references are from the Curtin Perth Campus Map v26 (19 Jan 2026). Every research source (`research-sources.csv`) is tagged primary (Curtin, Curtin Archives, Curtin Properties, inHerit, plaques) or secondary (architects, builders, AIA, ArchitectureAU, Business News, Wikipedia). Sources searched: all Curtin Archives and 50 Years posts; every Curtin Properties project and news page; Curtin news; Curtin's history timeline (`sources/curtin-history-timeline.md`); inHerit (places 14873 whole campus, 27333 Perth Hockey Stadium, 03523, 02021 Technology Park; nothing on the State Register).
 
 **Building pages (`buildings-pages/`).** About 1,000 words each in an academic register, cited `[n]` to a list split into primary, secondary and further reading. Opening dates from plaques photographed on Commons: 004 (1997), 108 (2011), 201 (26 Mar 1971), 204 (Nov 1974), 205 (6 May 1977), 211 (4 Aug 1994), 304 (7 Dec 2016), 311 (26 Jul 1980), 312 (15 Jun 1990), 401 (17 Nov 1972), 408 (10 Jun 2005). The "On site" notes were compiled from Commons photographs, plaques and OpenStreetMap, not a site visit.
 
@@ -184,7 +184,7 @@ Use `--local` instead of `--remote` for the database `npm run dev` uses. The scr
 
 **Artworks (`artworks.csv`, `artwork-pages/`).** The 25 stops on Curtin's 2026 audio tour map, the Spiritual Garden, the two WAIT logos (a small one by the Koi Pond and the large sculpture by Jack Finney Lake) and 3 murals from the 2021 map that are gone from the 2026 one (`status: removed_from_tour`; the site no longer treats them differently, the status only orders their numbers last). 16 murals and (H)EARTH come from FORM's PUBLIC Campus 2016 festival. Coordinates come from the tour map georeferenced against OSM (median error about 15 m). Howard Taylor dates are from John Curtin Gallery pages. The goo.gl links printed on the tour maps are dead; audio links point to Curtin's SoundCloud playlist.
 
-**Footprints (`footprints-osm.geojson`).** 333 OSM polygons (ODbL 1.0: credit "© OpenStreetMap contributors" with a link to openstreetmap.org/copyright; share modified data under ODbL). Matches 96 of the 99 buildings: 83 by OSM tags, 13 by georeferencing the campus map PDF (`list_match: campus-map-v26`, with `match_confidence`: high for 217, 601, 603, 605, 610, 611, 614, 616, 619, 620; medium for 602 and 125A; low for 604). MazeMap (campus 296) has better outlines, but its terms prohibit extraction without a written agreement.
+**Footprints (`footprints-osm.geojson`).** 333 OSM polygons (ODbL 1.0: credit "© OpenStreetMap contributors" with a link to openstreetmap.org/copyright; share modified data under ODbL). Matches 97 of the 100 buildings: 84 by OSM tags (including S51, way 952509578 "S51 - Yarning Circle"), 13 by georeferencing the campus map PDF (`list_match: campus-map-v26`, with `match_confidence`: high for 217, 601, 603, 605, 610, 611, 614, 616, 619, 620; medium for 602 and 125A; low for 604). MazeMap (campus 296) has better outlines, but its terms prohibit extraction without a written agreement.
 
 ## Editorial rules for public pages
 
@@ -258,6 +258,14 @@ Moved here from the public pages on 7 December 2026. The best single lead for bu
 - **WAIT logo:** two objects, two pages. The small logo on the wall of Building 102 beside the Koi Pond (`wait-logo`) is located from Dylan's site visit; a photo is to come. The large sculpture (`wait-logo-sculpture`) is positioned from Dylan's Apple Maps mark (8 Dec 2026), georeferenced to about 20-30 m; no Curtin source gives its location. Maker, fabrication date and material of both unknown; the Archives article dates the large sculpture only by a c.1979 photo. David Walker's birth date and jewellery practice not found.
 - **Gardens:** no designer or establishment date for the Edible, Japanese, Malaysian, Mediterranean, Native, Shade or Spiritual gardens. The Japanese Garden's 1972 date comes from the Hidden Treasures map without a source. The Malaysian Garden's naming reading is general knowledge. James Giddy (Spiritual Garden murals) not researched. The Japanese-to-Spiritual Garden "sound walk" link on the map is dead and has no audio track.
 - **Not yet in the dataset:** other Curtin public art, e.g. Robert Juniper's Seedlings, Anne Neil's Murmur, Janet Laurence's CLIFF, Walter Jack's Other Views, the Exchange works, Tree Forms, Transitions.
+
+### Yarning Circle (S51) and the Whadjuk Nyungar Boodja essay
+
+- **Number:** S51, as OpenStreetMap labels it ("S51 - Yarning Circle"); confirmed by Dylan, 10 Dec 2026. The Curtin campus map v26 was not checked for it. No map grid reference recorded.
+- **Sources:** facts come from Curtin Properties, Curtin media releases (2018, 2020), Curtin's history timeline and the Greater Curtin Master Plan Part B (2014). Designer, dates 2019-2021, collaborators, awards (AILA 2022, Good Design 2023) and the plant count come from UDLA's own project page and its Landezine entry (secondary). The 10 m size is from the OSM outline.
+- **No photographs** of S51 in the photo library; the on-site notes are from Curtin's description, not photos or a visit.
+- **Essay `essays/country.md`:** Noongar sources used are Kaartdijin Noongar (SWALSC) and the WA Government settlement pages. The song line account is limited to what Curtin has published (John Curtin Gallery public art page; master plan record of Dr Noel Nannup and Violet Newman, 9 Aug 2012). Not consulted: the Living Knowledge Stream Guidelines themselves (not public), the Whadjuk Aboriginal Corporation, and Whadjuk Elders directly. Before relying on the essay publicly, ask Curtin's Centre for Aboriginal Studies or a Whadjuk Elder to review it. The master plan gives the Djeran season as "Djugeron"; the essay says "autumn" instead.
+- **Spellings vary** (Whadjuk/Wadjuk/Whadjug; Nyungar/Noongar/Nyoongar; Djiridji/Djridi/Djiridi). The essay title uses "Whadjuk Nyungar" (Dylan's wording); quoted names keep each source's spelling.
 
 ### Background statements
 

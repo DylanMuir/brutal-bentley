@@ -60,12 +60,13 @@ TINTS = {
     "sport": ("#2a1a06", "#f1dca0"),         # ochre
     "art": ("#2a0f1e", "#f0cfd9"),           # rose, for artworks
     "garden": ("#14240f", "#dbe8c2"),        # leaf, for gardens
+    "country": ("#2e1209", "#ecc8a8"),       # red ochre, for the Whadjuk Nyungar Boodja essay
 }
 # Stamp ink for each tint: the colours of a desk stamp pad, not the photo tints.
 INKS = {
     "wait": "#a8361c", "late20": "#9c1f2e", "contemporary": "#1f4d93", "exchange": "#4a3a96",
     "residences": "#2c6a42", "techpark": "#11676b", "services": "#2b2b2b", "sport": "#b0591a",
-    "art": "#b0204e", "garden": "#3b7a2a",
+    "art": "#b0204e", "garden": "#3b7a2a", "country": "#8a2f12",
 }
 TOUR_TOTAL = 0  # set in main(): every building and artwork
 
@@ -78,6 +79,7 @@ ESSAY_KEYS = {
     "Technology Park Bentley": "techpark",
     "The working campus": "services",
     "Sport and recreation": "sport",
+    "Whadjuk Nyungar Boodja": "country",
 }
 
 # Changes whenever a static file changes, so browsers fetch the new CSS and JS after a deploy.
@@ -142,8 +144,11 @@ def commons_width(url: str, width: int) -> str:
 # ----------------------------------------------------------------- geometry
 
 def ring_centroid(ring):
+    # Work relative to the first vertex: raw lon/lat products lose precision on small rings.
+    x0, y0 = ring[0]
     a = cx = cy = 0.0
     for (x1, y1), (x2, y2) in zip(ring, ring[1:] + ring[:1]):
+        x1, y1, x2, y2 = x1 - x0, y1 - y0, x2 - x0, y2 - y0
         f = x1 * y2 - x2 * y1
         a += f
         cx += (x1 + x2) * f
@@ -151,7 +156,7 @@ def ring_centroid(ring):
     if abs(a) < 1e-15:
         xs, ys = zip(*ring)
         return sum(xs) / len(xs), sum(ys) / len(ys), 0.0
-    return cx / (3 * a), cy / (3 * a), abs(a) / 2
+    return x0 + cx / (3 * a), y0 + cy / (3 * a), abs(a) / 2
 
 
 def metres(lat1, lon1, lat2, lon2):
@@ -200,7 +205,9 @@ def page(title: str, body: str, depth: int, *, desc: str = "", extra_head: str =
     foot = (
         '<footer class="site-foot"><div class="foot-big" aria-hidden="true">Bentley</div>'
         '<p>An architectural guide to the buildings and public art of Curtin University\'s Bentley campus. '
-        'An independent project, not published by Curtin University. '
+        'Bentley campus stands on the lands of the Whadjuk Nyungar people. '
+        'We pay our respects to Elders past and present as Custodians and Owners of these lands. '
+        'Brutal Bentley is an independent project, not published by Curtin University. '
         'Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). '
         f'Photographs are credited where they appear. <a href="{up}about/index.html">Sources and credits</a>.</p>'
         f'{admin_link()}</footer>'
@@ -750,8 +757,13 @@ def artwork_markdown(a: dict, path: Path, sources: dict) -> str:
 
 # ------------------------------------------------------------- buildings
 
+def bkey(num: str):
+    """Building order: S-numbered structures (the Yarning Circle, S51) first, at Dylan's request, then by number."""
+    return (not num.startswith("S"), len(re.sub(r"\D", "", num.split("-", 1)[0])), num)
+
+
 def building_folders():
-    return sorted(d for d in BUILDING_PAGES.iterdir() if d.is_dir() and re.match(r"\d", d.name))
+    return sorted((d for d in BUILDING_PAGES.iterdir() if d.is_dir() and re.match(r"S?\d", d.name)), key=lambda d: bkey(d.name))
 
 
 def build_buildings(buildings, artworks_by_bldg, locs, art_slugs, sources, essay_texts):
@@ -926,7 +938,7 @@ def write_building(p, arts, art_slugs, all_pages):
                  '<span class="c c-secondary">2</span> secondary source '
                  '<span class="c c-further">3</span> further reading</p></section>')
 
-    nums = sorted(all_pages)
+    nums = sorted(all_pages, key=bkey)
     i = nums.index(p["num"])
     prev_p, next_p = all_pages[nums[i - 1]], all_pages[nums[(i + 1) % len(nums)]]
     parts.append(f'<nav class="pager"><a href="../{esc(prev_p["slug"])}/index.html"><span>Previous</span>{esc(prev_p["num"])} {esc(prev_p["name"])}</a>'
@@ -1167,7 +1179,7 @@ def write_lists(bpages, apages, buildings):
                 + "</a></li>")
         rows.append("</ol>")
     body = (f'<section class="list-head"><h1 class="bleed giant">Buildings</h1>'
-            f'<p class="home-lede">All {len(bpages)} buildings on the Bentley campus and in Technology Park, by number, as listed on the Curtin Perth Campus Map v26 (January 2026).</p></section>'
+            '</section>'
             f'<section class="list-body">{"".join(rows)}</section>')
     (OUT / "buildings").mkdir(exist_ok=True)
     (OUT / "buildings" / "index.html").write_text(page(f"Buildings | {SITE_NAME}", body, 1, body_class="list"))
@@ -1189,7 +1201,7 @@ def write_lists(bpages, apages, buildings):
             + "</a></li>")
     rows.append("</ol>")
     body = (f'<section class="list-head"><h1 class="bleed giant">Artworks</h1>'
-            f'<p class="home-lede">Murals, sculpture and gardens. Numbers 1 to 25 follow the stops on Curtin\'s 2026 audio tour of the campus.</p></section>'
+            f'<p class="home-lede">Murals, sculpture and gardens.</p></section>'
             f'<section class="list-body">{"".join(rows)}</section>')
     (OUT / "artworks").mkdir(exist_ok=True)
     (OUT / "artworks" / "index.html").write_text(page(f"Artworks | {SITE_NAME}", body, 1, body_class="list"))
@@ -1199,7 +1211,7 @@ def write_tour(bpages, apages):
     items = {
         "buildings": [{"k": "b", "id": p["num"], "num": p["num"], "title": p["name"], "sub": "Building",
                        "ink": INKS[p["tint"]], "href": f"../buildings/{p['slug']}/index.html"}
-                      for p in sorted(bpages, key=lambda p: (len(re.sub(r"\D", "", p["num"])), p["num"]))],
+                      for p in sorted(bpages, key=lambda p: bkey(p["num"]))],
         "artworks": [{"k": "a", "id": p["id"], "num": p["a"].get("num") or "", "title": p["title"],
                       "sub": (p["a"].get("type") or "artwork").capitalize(),
                       "ink": INKS["garden" if p["a"].get("type") == "garden" else "art"],

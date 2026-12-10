@@ -1,0 +1,5 @@
+**Finding it.** The Yarning Circle is on the north-western side of the campus, just east of Jack Finney Lake and close to the John Curtin Gallery [^news-yarning-2020][^properties-yarning]. It lies about 200 metres west of the Gallery (Building 200A) and some 350 metres south of Curtin Stadium and the Dome (Building 111), with Kent Street a short walk to the south-west [^osm].
+
+**What to look for.** Look up into the canopy, a woven mesh of steel reinforcing bar that filters the sunlight onto the seats below [^properties-yarning]. The seats are rammed earth, laid in two rings, an inner circle and a wider outer one [^properties-yarning]. In the planting around it, the zamias and balga (grass trees) are the plants of the Djiridji song line that the site follows [^udla-yarning][^properties-yarning].
+
+**Visiting.** The Yarning Circle is open to all staff, students and the community [^news-yarning-2020]. It is used for teaching and ceremony, so visitors should give way to any group gathered there and treat it as a place for listening and conversation [^bg].

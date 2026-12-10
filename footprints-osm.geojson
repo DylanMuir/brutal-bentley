@@ -14228,10 +14228,10 @@
     "osm_levels": null,
     "curtin_number": "S51",
     "number_source_tag": "name",
-    "list_number": null,
-    "list_match": null,
-    "match_confidence": null,
-    "list_name": null,
+    "list_number": "S51",
+    "list_match": "exact",
+    "match_confidence": "high",
+    "list_name": "Yarning Circle",
     "area": "Bentley campus",
     "osm_last_edit": "2024-06-14T04:01:12Z"
    }

@@ -55,7 +55,7 @@ The timeline confirmed one [bg] statement outright (Curtin FM's standing as a co
 
 ## Leads not used yet
 
-- **Yarning Circle** (opened November 2020) and the **Carrolup Centre for Truth-telling** (establishment ceremony November 2020) are on the Bentley campus but have no building or artwork entry in this dataset.
+- **Carrolup Centre for Truth-telling** (establishment ceremony November 2020) is on the Bentley campus but has no building or artwork entry in this dataset. (The Yarning Circle, opened at the same ceremony, is now building S51.)
 - **Computer Centre** (opened 1971): building number not identified.
 - **Curtin College** (founded 1999 at the Perth campus) now occupies part of Building 420.
 - The timeline links to further chapters ("Curtin University of Technology", "The renaming of Curtin University") that were not read for this pass.
